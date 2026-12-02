@@ -14,14 +14,17 @@ which links to every faculty schedule page.
 
 1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and collects links to `.xlsx`/`.xls` files,
    detecting the form of study (by table column) and the document kind (by link text).
-2. Fetch — _work in progress_.
+2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:
+   - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
+   - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
+   - `raw/manifest.json` keeps each URL's ETag and the history of its content hashes.
 3. Parse — _work in progress_.
 
 ## Running
 
 ```bash
 dotnet test                                   # tests against saved pages, no network
-dotnet run --project src/Paraplan.Parsers.Vsu # live crawl of the site
+dotnet run --project src/Paraplan.Parsers.Vsu # crawl the site and fetch files into raw/
 ```
 
 Exit code `1` means at least one page failed to download or parse, or nothing was found.
