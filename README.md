@@ -25,3 +25,9 @@ dotnet run --project src/Paraplan.Parsers.Vsu # live crawl of the site
 ```
 
 Exit code `1` means at least one page failed to download or parse, or nothing was found.
+
+## CI
+
+- **CI** (`.github/workflows/ci.yml`) — builds and runs tests on every push to `master`/`dev` and on pull requests.
+- **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand;
+  a failed run means the site is unreachable or its layout has changed.

@@ -1,0 +1,36 @@
+# Crawls the live site to catch layout changes early.
+# Unlike CI, this depends on vsu.by being reachable, so it runs on a schedule rather than on every push.
+name: Source check
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # Daily at 08:17 Minsk time (UTC+3).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Crawl vsu.by
+        run: |
+          dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release | tee discovery.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Discovery'
+            echo '```'
+            cat discovery.txt 2>/dev/null || echo 'No output.'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
