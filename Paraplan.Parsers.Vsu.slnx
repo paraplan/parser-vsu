@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Paraplan.Parsers.Vsu/Paraplan.Parsers.Vsu.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Paraplan.Parsers.Vsu.Tests/Paraplan.Parsers.Vsu.Tests.csproj" />
+  </Folder>
+</Solution>
