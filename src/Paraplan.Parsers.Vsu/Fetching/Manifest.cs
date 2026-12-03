@@ -31,6 +31,29 @@ public sealed class Manifest
 
     public ManifestEntry? Find(Uri url) => _entries.GetValueOrDefault(url.AbsoluteUri);
 
+    /// <summary>
+    /// Files seen in the most recent online run, described as they were then, with their current content hash.
+    /// A run takes minutes, so the run is everything seen within an hour of the latest sighting.
+    /// </summary>
+    public IReadOnlyList<(ScheduleFile File, string Sha256)> LatestRun()
+    {
+        if (_entries.Count == 0)
+            return [];
+
+        var cutoff = _entries.Values.Max(e => e.LastSeen) - TimeSpan.FromHours(1);
+        return _entries
+            .Where(e => e.Value.LastSeen >= cutoff && e.Value.Latest is not null)
+            .Select(e => (ToFile(e.Key, e.Value), e.Value.Latest!))
+            .ToList();
+    }
+
+    private static ScheduleFile ToFile(string url, ManifestEntry entry) => new(
+        new Faculty(entry.Faculty, entry.FacultyName.Length > 0 ? entry.FacultyName : entry.Faculty),
+        entry.Title,
+        new Uri(url),
+        entry.StudyForm,
+        entry.Kind);
+
     /// <summary>Records that <paramref name="file"/> was downloaded, with its current ETag and content hash.</summary>
     public void Record(ScheduleFile file, string? etag, string sha256, DateTimeOffset now)
     {
@@ -48,6 +71,7 @@ public sealed class Manifest
             _entries[key] = entry = new ManifestEntry { FirstSeen = now };
 
         entry.Faculty = file.Faculty.Slug;
+        entry.FacultyName = file.Faculty.Name;
         entry.Title = file.Title;
         entry.StudyForm = file.StudyForm;
         entry.Kind = file.Kind;
@@ -68,6 +92,7 @@ public sealed class Manifest
 public sealed class ManifestEntry
 {
     public string Faculty { get; set; } = "";
+    public string FacultyName { get; set; } = "";
     public string Title { get; set; } = "";
     public StudyForm StudyForm { get; set; }
     public ScheduleKind Kind { get; set; }

@@ -23,7 +23,15 @@ jobs:
 
       - name: Crawl vsu.by
         run: |
-          dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release | tee discovery.txt
+          dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release -- --output parsed.json | tee discovery.txt
+
+      - name: Upload parsed data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsed
+          path: parsed.json
+          if-no-files-found: ignore
 
       - name: Summary
         if: always()

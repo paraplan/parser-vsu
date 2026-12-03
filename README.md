@@ -27,11 +27,23 @@ which links to every faculty schedule page.
 ## Running
 
 ```bash
-dotnet test                                   # tests against saved pages, no network
-dotnet run --project src/Paraplan.Parsers.Vsu # crawl, fetch into ./raw and parse
+dotnet test                                    # tests against saved pages and files, no network
+dotnet run --project src/Paraplan.Parsers.Vsu  # crawl the site, fetch new files and parse everything
 ```
 
-Exit code `1` means at least one page failed to download or parse, or nothing was found.
+Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
+
+| Option | Description |
+|---|---|
+| `-d`, `--data <dir>` | Directory with downloaded files and the manifest. Default: `raw/` in the repository root. |
+| `--offline` | Parse the files downloaded by the last run, without going online. Handy when working on a parser. |
+| `-o`, `--output <file>` | Write the parsed data to a JSON file. |
+
+```bash
+dotnet run --project src/Paraplan.Parsers.Vsu -- --offline --output parsed.json
+```
+
+Exit code `1` means at least one page failed to download or parse, the parsed data is implausible, or nothing was found.
 
 ## Testing
 
@@ -62,5 +74,6 @@ Live data has no expected result, so instead of snapshots the program runs **pla
 
 - **CI** (`.github/workflows/ci.yml`) — builds and runs tests on every push to `master`/`dev` and on pull requests;
   on failure, uploads the received snapshots as an artifact.
-- **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand;
+- **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand,
+  uploading the parsed data as the `parsed` artifact;
   a failed run means the site is unreachable, its layout has changed, or the parsed data is implausible.
