@@ -34,6 +34,17 @@ up to three times with growing delays, so a single hiccup of the site does not f
    All text goes through `Text`: escaping left over in the source is removed, quotes become «», Latin look-alikes
    inside Cyrillic words are fixed, and people are written as «Фамилия И. О.».
 
+4. **Merge** — files overlap, so the parser merges them before handing anything over (`Merger`):
+   - **classes:** a day of a group is never assembled from two files. Of the files covering it, the one with the
+     **narrower period** wins (a weekly change beats a monthly schedule), then the **newer version**. Identical files,
+     like one export uploaded under several names, simply merge; two different files that cannot be told apart are
+     flagged as `AMBIGUOUS`;
+   - **sessions:** entries from all files are combined without duplicates; an entry at the same time as a class of the
+     same group is dropped, since the class schedule covers a narrower period;
+   - **the past** is dropped by default: the output starts today, Minsk time (`--include-past` keeps it).
+
+   Every choice is printed and written to the JSON as `decisions`.
+
 ## Running
 
 ```bash
@@ -47,7 +58,8 @@ Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
 |---|---|
 | `-d`, `--data <dir>` | Directory with downloaded files and the manifest. Default: `raw/` in the repository root. |
 | `--offline` | Parse the files downloaded by the last run, without going online. Handy when working on a parser. |
-| `-o`, `--output <file>` | Write the parsed data to a JSON file. |
+| `--include-past` | Keep days before today. By default the output starts today, Minsk time. |
+| `-o`, `--output <file>` | Write the merged schedule (and where it came from) to a JSON file. |
 
 ```bash
 dotnet run --project src/Paraplan.Parsers.Vsu -- --offline --output parsed.json

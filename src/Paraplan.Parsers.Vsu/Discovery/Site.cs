@@ -7,6 +7,12 @@ public static class Site
     /// <summary>The «Расписание занятий и экзаменов» page that links to every faculty schedule page.</summary>
     public static readonly Uri ScheduleIndex = new(Root, "studentam/raspisanie-zanyatij.html");
 
+    /// <summary>The university's time zone: «today» and «past» are counted in it, wherever the parser runs.</summary>
+    public static readonly TimeZoneInfo TimeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Minsk");
+
+    public static DateOnly Today(TimeProvider? time = null) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime((time ?? TimeProvider.System).GetUtcNow(), TimeZone).DateTime);
+
     public static bool Owns(Uri url) =>
         url.Host.Equals("www.vsu.by", StringComparison.OrdinalIgnoreCase) ||
         url.Host.Equals("vsu.by", StringComparison.OrdinalIgnoreCase);

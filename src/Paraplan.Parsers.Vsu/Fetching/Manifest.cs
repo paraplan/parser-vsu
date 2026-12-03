@@ -35,7 +35,7 @@ public sealed class Manifest
     /// Files seen in the most recent online run, described as they were then, with their current content hash.
     /// A run takes minutes, so the run is everything seen within an hour of the latest sighting.
     /// </summary>
-    public IReadOnlyList<(ScheduleFile File, string Sha256)> LatestRun()
+    public IReadOnlyList<(ScheduleFile File, string Sha256, DateTimeOffset Published)> LatestRun()
     {
         if (_entries.Count == 0)
             return [];
@@ -43,7 +43,7 @@ public sealed class Manifest
         var cutoff = _entries.Values.Max(e => e.LastSeen) - TimeSpan.FromHours(1);
         return _entries
             .Where(e => e.Value.LastSeen >= cutoff && e.Value.Latest is not null)
-            .Select(e => (ToFile(e.Key, e.Value), e.Value.Latest!))
+            .Select(e => (ToFile(e.Key, e.Value), e.Value.Latest!, e.Value.Published))
             .ToList();
     }
 
@@ -59,7 +59,10 @@ public sealed class Manifest
         var entry = Touch(file, now);
         entry.ETag = etag;
         if (entry.History.LastOrDefault() != sha256)
+        {
             entry.History.Add(sha256);
+            entry.UpdatedAt = now;
+        }
     }
 
     /// <summary>Records that <paramref name="file"/> is still on the site, without new content.</summary>
@@ -97,10 +100,17 @@ public sealed class ManifestEntry
     public DateTimeOffset FirstSeen { get; set; }
     public DateTimeOffset LastSeen { get; set; }
 
+    /// <summary>When the current version appeared; unset in manifests written before it was tracked.</summary>
+    public DateTimeOffset UpdatedAt { get; set; }
+
     /// <summary>SHA-256 of every distinct version, oldest first.</summary>
     public List<string> History { get; set; } = [];
 
     /// <summary>SHA-256 of the current version.</summary>
     [JsonIgnore]
     public string? Latest => History.LastOrDefault();
+
+    /// <summary>When the current version was published, as far as we know: when we first saw it.</summary>
+    [JsonIgnore]
+    public DateTimeOffset Published => UpdatedAt != default ? UpdatedAt : FirstSeen;
 }

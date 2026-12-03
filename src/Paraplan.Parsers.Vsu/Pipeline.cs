@@ -1,18 +1,20 @@
 using System.Diagnostics;
 using System.Globalization;
 using ExcelDataReader.Exceptions;
-using Polly.Timeout;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
+using Paraplan.Parsers.Vsu.Merging;
 using Paraplan.Parsers.Vsu.Parsing;
+using Polly.Timeout;
 
 namespace Paraplan.Parsers.Vsu;
 
-/// <summary>Discovery → Fetch → Parse with console output. The result is the process exit code.</summary>
+/// <summary>Discovery → Fetch → Parse → Merge with console output. The result is the process exit code.</summary>
 /// <param name="data">Where the archive and the manifest live.</param>
 /// <param name="offline">Skip Discovery and Fetch; parse what the last run downloaded.</param>
+/// <param name="includePast">Keep days before today; by default the output starts today (Minsk time).</param>
 /// <param name="output">Where to write the parsed data as JSON, if anywhere.</param>
-internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? output)
+internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePast, FileInfo? output)
 {
     // The client's own timeout stops at response headers; this one also covers reading the body, retries included.
     private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(3);
@@ -34,10 +36,12 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             : await FromSiteAsync(manifest, archive, cancellationToken);
 
         var parsed = Parse(files);
+        var from = includePast ? (DateOnly?)null : Site.Today();
+        var merged = Merge(parsed, from);
 
         if (output is not null)
         {
-            Report.Write(output, parsed);
+            Report.Write(output, parsed, merged, from);
             Console.WriteLine($"Parsed data written to {output.FullName}.");
         }
 
@@ -112,7 +116,9 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             $"in {Format(Stopwatch.GetElapsedTime(fetchStarted))}.");
         Console.WriteLine();
 
-        return results.Select(r => new LocalFile(r.File, r.Path)).ToList();
+        return results
+            .Select(r => new LocalFile(r.File, r.Path, manifest.Find(r.File.Url)?.Published ?? DateTimeOffset.UtcNow))
+            .ToList();
     }
 
     private List<LocalFile> FromArchive(Manifest manifest, Archive archive)
@@ -120,11 +126,11 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         Stage($"Reading downloaded files from {data.FullName}");
 
         var files = new List<LocalFile>();
-        foreach (var (file, sha256) in manifest.LatestRun())
+        foreach (var (file, sha256, published) in manifest.LatestRun())
         {
             var path = archive.PathOf(sha256, Path.GetExtension(file.Url.AbsolutePath).ToLowerInvariant());
             if (File.Exists(path))
-                files.Add(new LocalFile(file, path));
+                files.Add(new LocalFile(file, path, published));
             else
                 _errors.Add($"{file.Url}: {path} is missing from the archive.");
         }
@@ -143,7 +149,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         var parseStarted = Stopwatch.GetTimestamp();
         var parsed = new List<ParsedFile>();
 
-        foreach (var (file, path) in files)
+        foreach (var (file, path, published) in files)
         {
             var fileStarted = Stopwatch.GetTimestamp();
             var sha256 = Path.GetFileNameWithoutExtension(path); // The archive names files by their hash.
@@ -153,19 +159,19 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                 {
                     case ScheduleKind.Classes:
                         var timetable = TimetableSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, sha256, timetable, null, Plausibility.Check(timetable), Error: null));
+                        parsed.Add(new ParsedFile(file, sha256, published, timetable, null, Plausibility.Check(timetable), Error: null));
                         break;
 
                     case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
                         var schedule = AssessmentSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, sha256, null, schedule, Plausibility.Check(schedule), Error: null));
+                        parsed.Add(new ParsedFile(file, sha256, published, null, schedule, Plausibility.Check(schedule), Error: null));
                         break;
                 }
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
             {
                 // Keep the file in the report too, so a broken one is visible there and not only in the log.
-                parsed.Add(new ParsedFile(file, sha256, null, null, [], ex.Message));
+                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], ex.Message));
             }
 
             if (Slow(fileStarted, SlowParse) is { Length: > 0 } slow)
@@ -183,8 +189,34 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             $"{timetables.Count} class schedules ({timetables.Sum(p => p.Timetable!.Lessons.Count)} lessons), " +
             $"{assessments.Count} credit, exam and defense schedules ({assessments.Sum(p => p.Assessments!.Assessments.Count)} entries) " +
             $"in {Format(Stopwatch.GetElapsedTime(parseStarted))}.");
+        Console.WriteLine();
 
         return parsed;
+    }
+
+    private static MergedSchedule Merge(IReadOnlyList<ParsedFile> parsed, DateOnly? from)
+    {
+        Stage(from is { } start
+            ? string.Create(CultureInfo.InvariantCulture, $"Merging files, from {start:yyyy-MM-dd} on")
+            : "Merging files, past included");
+        var started = Stopwatch.GetTimestamp();
+
+        var merged = Merger.Merge(parsed.Where(p => p.Error is null).ToList(), from);
+
+        foreach (var decision in merged.Decisions)
+        {
+            var ambiguous = decision.Contains("AMBIGUOUS", StringComparison.Ordinal);
+            if (ambiguous)
+                Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"  {decision}");
+            Console.ResetColor();
+        }
+
+        Console.WriteLine(
+            $"{merged.Groups.Count} groups, {merged.Days.Count} group days, {merged.Sessions.Count} session entries " +
+            $"in {Format(Stopwatch.GetElapsedTime(started))}.");
+        Console.WriteLine();
+        return merged;
     }
 
     /// <summary>« (slow: 3.4 s)» when the operation that started at <paramref name="started"/> took too long, otherwise empty.</summary>
@@ -204,6 +236,6 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         Console.ResetColor();
     }
 
-    /// <summary>A schedule file and where its content is on disk.</summary>
-    private sealed record LocalFile(ScheduleFile File, string Path);
+    /// <summary>A schedule file, where its content is on disk and when that version appeared on the site.</summary>
+    private sealed record LocalFile(ScheduleFile File, string Path, DateTimeOffset Published);
 }

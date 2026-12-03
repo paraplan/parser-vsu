@@ -12,6 +12,11 @@ var offline = new Option<bool>("--offline")
     Description = "Parse the files downloaded by the last run, without going online.",
 };
 
+var includePast = new Option<bool>("--include-past")
+{
+    Description = "Keep days before today. By default the output starts today, Minsk time.",
+};
+
 var output = new Option<FileInfo?>("--output", "-o")
 {
     Description = "Write the parsed data to this JSON file.",
@@ -21,13 +26,15 @@ var root = new RootCommand("Downloads and parses the schedules of Vitebsk State 
 {
     data,
     offline,
+    includePast,
     output,
 };
 
 root.SetAction((result, cancellationToken) =>
 {
     Banner.Print();
-    var pipeline = new Pipeline(result.GetValue(data)!, result.GetValue(offline), result.GetValue(output));
+    var pipeline = new Pipeline(
+        result.GetValue(data)!, result.GetValue(offline), result.GetValue(includePast), result.GetValue(output));
     return pipeline.RunAsync(cancellationToken);
 });
 
