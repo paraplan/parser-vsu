@@ -113,6 +113,25 @@ public class MergerTests
     }
 
     [Fact]
+    public void Foreign_students_of_a_group_get_a_group_of_their_own()
+    {
+        // Real master's files: the foreign students of Юриспруденция_ВЭД attend the group's classes,
+        // but have Russian as a foreign language in place of some of them.
+        var group = Timetable("magistratura-full-time-1", Minsk(2026, 11, 27, 15, 52));
+        var foreign = Timetable("magistratura-full-time-1-foreign", Minsk(2026, 11, 27, 10, 45), "Расписание 1 курс ИнГр с 30.11");
+        var monday = new DateOnly(2026, 11, 30);
+
+        var merged = Merger.Merge([group, foreign]);
+
+        var local = merged.Days.Single(d => d.Group == "Юриспруденция_ВЭД" && d.Date == monday);
+        var foreigners = merged.Days.Single(d => d.Group == "Юриспруденция_ВЭД (ИнГр)" && d.Date == monday);
+        Assert.DoesNotContain(local.Lessons, l => l.Subject == "Русский язык как иностранный");
+        Assert.Contains(foreigners.Lessons, l => l.Subject == "Русский язык как иностранный");
+        Assert.Contains(merged.Groups, g => g.Name == "ДошкОбразование_КНР"); // Only in the foreign file: keeps its name.
+        Assert.DoesNotContain(merged.Decisions, d => d.Contains(" over "));
+    }
+
+    [Fact]
     public void Older_session_schedule_moves_nothing()
     {
         var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Криминология", "Экз"));
@@ -195,8 +214,8 @@ public class MergerTests
     private static readonly Group TestGroup = new("26ДО1д", StudyForm.FullTime, 1, "Дошкольное образование", ["26ДО1д_1", "26ДО1д_2"]);
     private static readonly Faculty Pedagogy = new("pedagogicheskij-fakultet", "Педагогический факультет");
 
-    private static ParsedFile Timetable(string fixture, DateTimeOffset published) =>
-        new(File(fixture + ".xlsx", ScheduleKind.Classes), fixture, published,
+    private static ParsedFile Timetable(string fixture, DateTimeOffset published, string? title = null) =>
+        new(File(fixture + ".xlsx", ScheduleKind.Classes, title), fixture, published,
             TimetableSheet.Parse(Sheet.Load(Fixture.Timetable(fixture))), null, [], null);
 
     private static ParsedFile Synthetic(string name, DateTimeOffset published, params Lesson[] lessons) =>
@@ -222,6 +241,6 @@ public class MergerTests
     private static Assessment Entry(string subject, IReadOnlyList<string> subgroups, DateOnly? date = null) =>
         new("26ДО1д", subgroups, date ?? Day, new TimeOnly(8, 0), subject, false, ["Слепцова Л. Ю."], "ауд. 210 (ПФ)", null);
 
-    private static ScheduleFile File(string name, ScheduleKind kind) =>
-        new(Pedagogy, name, new Uri($"https://www.vsu.by/images/rasp/{name}"), kind);
+    private static ScheduleFile File(string name, ScheduleKind kind, string? title = null) =>
+        new(Pedagogy, title ?? name, new Uri($"https://www.vsu.by/images/rasp/{name}"), kind);
 }

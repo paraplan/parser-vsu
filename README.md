@@ -41,6 +41,9 @@ up to three times with growing delays, so a single hiccup of the site does not f
      **narrower period** wins (a weekly change beats a monthly schedule), then the **newer version**. Identical files,
      like one export uploaded under several names, simply merge; two different files that cannot be told apart are
      flagged as `AMBIGUOUS`;
+   - **foreign students** of a group may have a file of their own («ИнГр», «Ин. гражд.»): the group's classes with
+     Russian as a foreign language in place of some. Such a group becomes a group of its own, «Юриспруденция_ВЭД (ИнГр)»,
+     instead of competing with the group's schedule;
    - **sessions:** entries from all files are combined without duplicates. Class schedules list exams and credit tests
      too, and when the session is rescheduled the two disagree, so the **newer file** wins: a newer session schedule
      drops the class schedule's exams, credit tests and consultations of the same subject on other days. An entry at

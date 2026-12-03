@@ -1,5 +1,8 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
+using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Parsing;
+using Group = Paraplan.Parsers.Vsu.Parsing.Group;
 
 namespace Paraplan.Parsers.Vsu.Merging;
 
@@ -18,6 +21,11 @@ namespace Paraplan.Parsers.Vsu.Merging;
 /// Files with identical content (one export uploaded under several names) simply merge.
 /// </para>
 /// <para>
+/// <b>Foreign students.</b> Foreign students of a group may have a file of their own («ИнГр», «Ин. гражд.»):
+/// the group's classes, with Russian as a foreign language in place of some. Such a group keeps the group's name,
+/// so it is renamed: «Юриспруденция_ВЭД (ИнГр)». It is a different audience, not a version of the same schedule.
+/// </para>
+/// <para>
 /// <b>Sessions.</b> A session schedule lists only some days, so entries from all files are combined, without duplicates.
 /// Class schedules list exams and credit tests too («Экз», «Зач», «Конс»), and the two disagree when the session is
 /// rescheduled, so between them the newer file wins:
@@ -29,7 +37,7 @@ namespace Paraplan.Parsers.Vsu.Merging;
 /// matches, and a conflict otherwise, where the newer file stays.</item>
 /// </list>
 /// </remarks>
-public static class Merger
+public static partial class Merger
 {
     /// <summary>Versions published this close to each other cannot be told apart by age.</summary>
     private static readonly TimeSpan SameTime = TimeSpan.FromHours(1);
@@ -51,6 +59,7 @@ public static class Merger
     public static MergedSchedule Merge(IReadOnlyList<ParsedFile> files, DateOnly? from = null)
     {
         var decisions = new List<string>();
+        files = SeparateForeignStudents(files, decisions);
         var sources = files.DistinctBy(f => f.File.Url).ToDictionary(f => f.File.Url);
 
         var days = MergeDays(files, decisions).ToDictionary(d => (d.Group, d.Date));
@@ -76,6 +85,56 @@ public static class Merger
 
         return new MergedSchedule(MergeGroups(files), merged, sessions, decisions);
     }
+
+    /// <summary>Gives foreign students of a group a group of their own, see the remarks.</summary>
+    private static List<ParsedFile> SeparateForeignStudents(IReadOnlyList<ParsedFile> files, List<string> decisions)
+    {
+        var groups = files.Where(f => !ForForeignStudents(f.File)).SelectMany(GroupNames).ToHashSet();
+
+        return files.Select(file =>
+        {
+            // Groups found only in such files are foreign students' own groups («ДошкОбразование_КНР»): no clash.
+            var shared = ForForeignStudents(file.File) ? GroupNames(file).Where(groups.Contains).ToHashSet() : [];
+            if (shared.Count == 0)
+                return file;
+
+            foreach (var name in shared.Order(StringComparer.Ordinal))
+                decisions.Add($"«{name}» in «{file.File.Title}» is the group's foreign students: listed as «{ForeignStudents(name)}».");
+
+            string Rename(string name) => shared.Contains(name) ? ForeignStudents(name) : name;
+
+            return file with
+            {
+                Timetable = file.Timetable is { } timetable
+                    ? timetable with
+                    {
+                        Groups = timetable.Groups.Select(g => g with { Name = Rename(g.Name) }).ToList(),
+                        Lessons = timetable.Lessons.Select(l => l with { Group = Rename(l.Group) }).ToList(),
+                    }
+                    : null,
+                Assessments = file.Assessments is { } schedule
+                    ? schedule with
+                    {
+                        Groups = schedule.Groups.Select(g => g with { Name = Rename(g.Name) }).ToList(),
+                        Assessments = schedule.Assessments.Select(a => a with { Group = Rename(a.Group) }).ToList(),
+                    }
+                    : null,
+            };
+        }).ToList();
+    }
+
+    /// <summary>Told by the link text or the file name: «Расписание 1 курс ИнГр», «1 курс_ДФПО_Ин. гражд.xlsx».</summary>
+    private static bool ForForeignStudents(ScheduleFile file) =>
+        ForeignMarker().IsMatch(file.Title) ||
+        ForeignMarker().IsMatch(Uri.UnescapeDataString(Path.GetFileName(file.Url.AbsolutePath)));
+
+    private static string ForeignStudents(string group) => $"{group} (ИнГр)";
+
+    private static IEnumerable<string> GroupNames(ParsedFile file) =>
+        (file.Timetable?.Groups ?? file.Assessments?.Groups ?? []).Select(g => g.Name);
+
+    [GeneratedRegex(@"ИнГр|ин\.\s*гражд|иностран", RegexOptions.IgnoreCase)]
+    private static partial Regex ForeignMarker();
 
     private static List<GroupDay> MergeDays(IReadOnlyList<ParsedFile> files, List<string> decisions)
     {
@@ -273,6 +332,23 @@ public static class Merger
         _ => "defense",
     };
 
+    /// <summary>Days as ranges of consecutive dates: «2026-11-30, 2026-12-02 – 2026-12-04».</summary>
+    private static string Ranges(IEnumerable<DateOnly> dates)
+    {
+        var ranges = new List<(DateOnly From, DateOnly To)>();
+        foreach (var date in dates.Distinct().Order())
+        {
+            if (ranges.Count > 0 && ranges[^1].To.AddDays(1) == date)
+                ranges[^1] = (ranges[^1].From, date);
+            else
+                ranges.Add((date, date));
+        }
+
+        return string.Join(", ", ranges.Select(r => r.From == r.To
+            ? Format($"{r.From:yyyy-MM-dd}")
+            : Format($"{r.From:yyyy-MM-dd} – {r.To:yyyy-MM-dd}")));
+    }
+
     private static string Dates(IEnumerable<DateOnly> dates) =>
         string.Join(", ", dates.Order().Select(d => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
 
@@ -319,7 +395,7 @@ public static class Merger
     {
         var groups = slots.Select(s => s.Group).Distinct().ToList();
         var who = groups.Count <= 3 ? string.Join(", ", groups) : $"{groups.Count} groups";
-        var when = Format($"{slots.Min(s => s.Date):yyyy-MM-dd} – {slots.Max(s => s.Date):yyyy-MM-dd}");
+        var when = Ranges(slots.Select(s => s.Date));
 
         return reason == Identical
             ? $"{who}, {when}: «{winner.File.Title}» and «{loser.File.Title}» are identical."
