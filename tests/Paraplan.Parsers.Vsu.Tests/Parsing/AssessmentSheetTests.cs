@@ -12,6 +12,8 @@ public class AssessmentSheetTests
     [InlineData("yuridicheskij-part-time-credits-1", AssessmentKind.Credit, 2, 12)]
     [InlineData("fakultet-gumanitarnogo-znaniya-i-kommunikacij-credits-25rgf", AssessmentKind.Credit, 2, 2)]
     [InlineData("fakultet-gumanitarnogo-znaniya-i-kommunikacij-practice-2", AssessmentKind.Credit, 1, 1)]
+    [InlineData("fakultet-gumanitarnogo-znaniya-i-kommunikacij-defenses-bf", AssessmentKind.Defense, 1, 3)]
+    [InlineData("sotsialnoj-pedagogiki-i-psikhologii-defenses", AssessmentKind.Defense, 4, 6)]
     public void Reads_every_group_and_assessment(string fixture, AssessmentKind kind, int groups, int assessments)
     {
         var schedule = Parse(fixture);
@@ -110,6 +112,55 @@ public class AssessmentSheetTests
     public void Drops_program_length_from_specialty()
     {
         Assert.Equal("Психология", Parse("sotsialnoj-pedagogiki-i-psikhologii-exams-1").Groups[0].Specialty);
+    }
+
+    [Fact]
+    public void Reads_note_after_time()
+    {
+        var defense = Parse("fakultet-gumanitarnogo-znaniya-i-kommunikacij-defenses-bf").Assessments[0];
+
+        Assert.StartsWith("Защита курсовой работы по учебным дисциплинам модулей", defense.Subject);
+        Assert.Equal("ауд. 630", defense.Room);
+        Assert.Equal(new TimeOnly(8, 0), defense.Start);
+        Assert.Equal("в соответствии с графиком защиты кафедры белорусской и русской филологии", defense.Note);
+        Assert.Empty(defense.Teachers);
+    }
+
+    [Fact]
+    public void Treats_subgroup_repeating_group_as_no_subgroups()
+    {
+        var schedule = Parse("fakultet-gumanitarnogo-znaniya-i-kommunikacij-defenses-bf");
+
+        Assert.Empty(schedule.Groups.Single().Subgroups);
+        Assert.All(schedule.Assessments, a => Assert.Empty(a.Subgroups));
+    }
+
+    [Fact]
+    public void Reads_date_without_leading_zero()
+    {
+        var defense = Parse("sotsialnoj-pedagogiki-i-psikhologii-defenses").Assessments[0];
+
+        Assert.Equal(new DateOnly(2026, 12, 9), defense.Date);
+        Assert.Equal("23СПиПО1д", defense.Group);
+        Assert.Equal("ауд. 35 (ФСП, ФФКиС)", defense.Room);
+        Assert.Null(defense.Note);
+    }
+
+    [Fact]
+    public void Reads_legacy_xls()
+    {
+        var path = Fixture.Assessment("fakultet-gumanitarnogo-znaniya-i-kommunikacij-defenses-io", ".xls");
+        var schedule = AssessmentSheet.Parse(Sheet.Load(path));
+
+        Assert.Equal(AssessmentKind.Defense, schedule.Kind);
+        Assert.Equal(new[] { "ауд. 613", "ауд. 531" }, schedule.Assessments.Select(a => a.Room));
+        Assert.All(schedule.Assessments, a =>
+        {
+            Assert.Equal("23ИО1д", a.Group);
+            Assert.Equal(new DateOnly(2026, 12, 21), a.Date);
+            Assert.Equal(new TimeOnly(13, 5), a.Start);
+            Assert.Equal("в соответствии с графиком защиты кафедры истории и культурного наследия", a.Note);
+        });
     }
 
     [Fact]

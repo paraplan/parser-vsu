@@ -22,6 +22,10 @@ internal static partial class GroupHeader
             if (name.Length == 0 || subgroup is "")
                 continue;
 
+            // Some files repeat the group name in the subgroup row: the group is not split.
+            if (subgroup == name)
+                subgroup = null;
+
             slots[column] = new Slot(name, subgroup);
 
             if (!subgroups.TryGetValue(name, out var list))

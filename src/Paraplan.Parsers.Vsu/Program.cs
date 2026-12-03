@@ -72,7 +72,7 @@ foreach (var result in results)
                 timetables++;
                 break;
 
-            case ScheduleKind.Credits or ScheduleKind.Exams:
+            case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
                 assessments += AssessmentSheet.Parse(Sheet.Load(result.Path)).Assessments.Count;
                 assessmentSchedules++;
                 break;
@@ -89,7 +89,7 @@ foreach (var error in errors)
 
 var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
 Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}).");
-Console.WriteLine($"{timetables} class schedules ({lessons} lessons), {assessmentSchedules} credit and exam schedules ({assessments} entries).");
+Console.WriteLine($"{timetables} class schedules ({lessons} lessons), {assessmentSchedules} credit, exam and defense schedules ({assessments} entries).");
 Console.WriteLine($"{errors.Count} errors.");
 
 // A non-zero exit code tells CI that something is wrong with the source.

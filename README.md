@@ -21,8 +21,8 @@ which links to every faculty schedule page.
 3. **Parse** — one parser per layout; every faculty exports both from the same system:
    - `TimetableSheet` — weekly class schedules: groups and lessons with time, type, teacher and room,
      including part-time and the English-language schedules of the Faculty for Foreign Citizens;
-   - `AssessmentSheet` — credit and exam schedules: one cell per entry with subject, teachers,
-     room and start time; consultations before exams are marked.
+   - `AssessmentSheet` — credit, exam and coursework defense schedules: one cell per entry with
+     subject, teachers, room, start time and an optional note; consultations before exams are marked.
 
 ## Running
 

@@ -3,20 +3,20 @@ using System.Text.RegularExpressions;
 
 namespace Paraplan.Parsers.Vsu.Parsing;
 
-/// <summary>Parses a credit or exam schedule sheet. Every VSU faculty exports it from the same system.</summary>
+/// <summary>Parses a credit, exam or coursework defense schedule. Every VSU faculty exports them from the same system.</summary>
 /// <remarks>
 /// <code>
 ///  7  РАСПИСАНИЕ ЭКЗАМЕНОВ                                           ← kind
 /// 12  A: Дата   B: 1 курс                 D: 1 курс                  ← course
 /// 13            B: Психология (8сем)      D: …                       ← specialty
 /// 14            B: 26Пс1д                 D: 26Пс2д                  ← group
-/// 15            B: 26Пс1д_1  C: 26Пс1д_2  D: 26Пс2д_1                ← subgroup (some files have none)
+/// 15            B: 26Пс1д_1  C: 26Пс1д_2  D: 26Пс2д_1                ← subgroup (missing or repeating the group in some files)
 /// 16  A: 04.01.2027 Понедельник   B: Консульт. Деятельность практического психолога
 ///                                    ст.преп. Каратерзи В. А.
 ///                                    ауд. 13 (ФСП, ФФКиС), 14:40
 /// </code>
 /// One row per day; a day may take several rows when its date cell is left empty below.
-/// Everything about an assessment is in one cell: subject, teachers, room and start time.
+/// Everything about an assessment is in one cell: subject, teachers, room, start time and sometimes a note.
 /// Signatures below the table («Декан …», «Согласовано») end it.
 /// </remarks>
 public static partial class AssessmentSheet
@@ -76,7 +76,7 @@ public static partial class AssessmentSheet
                 {
                     assessments.Add(new Assessment(
                         group, subgroups, date!.Value, entry.Start, entry.Subject,
-                        entry.IsConsultation, entry.Teachers, entry.Room));
+                        entry.IsConsultation, entry.Teachers, entry.Room, entry.Note));
                 }
             }
         }
@@ -86,7 +86,8 @@ public static partial class AssessmentSheet
 
     /// <summary>
     /// «Консульт. Общая психология доц. Бахмат Е. М. ауд. 38 (ФСП, ФФКиС), 14:40»:
-    /// start time at the end, room from the last «ауд.», teachers by their initials, subject before them.
+    /// the last time in the cell, a note after it, room from the last «ауд.» before it,
+    /// teachers by their initials and the subject before them.
     /// Works the same whether the parts are on separate lines or on one.
     /// </summary>
     private static Entry ParseEntry(string text)
@@ -94,9 +95,13 @@ public static partial class AssessmentSheet
         var rest = text;
 
         TimeOnly? start = null;
-        if (Time().Match(rest) is { Success: true } time)
+        string? note = null;
+        if (Time().Matches(rest) is { Count: > 0 } times)
         {
+            var time = times[^1];
             start = new TimeOnly(int.Parse(time.Groups["hour"].Value), int.Parse(time.Groups["minute"].Value));
+            note = rest[(time.Index + time.Length)..].Squash().TrimStart(',', ' ');
+            note = note.Length > 0 ? note : null;
             rest = rest[..time.Index];
         }
 
@@ -123,29 +128,32 @@ public static partial class AssessmentSheet
             isConsultation,
             teachers.Select(m => m.Groups["name"].Value.Squash()).ToList(),
             room,
-            start);
+            start,
+            note);
     }
 
-    /// <summary>«04.01.2027 Понедельник» → 2027-01-04.</summary>
+    /// <summary>«04.01.2027 Понедельник» or «9.12.2026 Среда» → a date.</summary>
     private static DateOnly? DateOf(string text) =>
         Date().Match(text) is { Success: true } match
-            ? DateOnly.ParseExact(match.Value, "dd.MM.yyyy", CultureInfo.InvariantCulture)
+            ? DateOnly.ParseExact(match.Value, "d.MM.yyyy", CultureInfo.InvariantCulture)
             : null;
 
     private static AssessmentKind KindOf(string title) =>
-        title.Contains("ЭКЗАМЕН", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Exam
+        title.Contains("ЗАЩИТ", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Defense
+        : title.Contains("ЭКЗАМЕН", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Exam
         : title.Contains("ЗАЧ", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Credit
         : throw Invalid($"Unknown kind in «{title}».");
 
     private static InvalidDataException Invalid(string message) => new($"Unexpected assessment layout: {message}");
 
-    private sealed record Entry(string Subject, bool IsConsultation, IReadOnlyList<string> Teachers, string? Room, TimeOnly? Start);
+    private sealed record Entry(
+        string Subject, bool IsConsultation, IReadOnlyList<string> Teachers, string? Room, TimeOnly? Start, string? Note);
 
-    [GeneratedRegex(@"^\d{2}\.\d{2}\.\d{4}")]
+    [GeneratedRegex(@"^\d{1,2}\.\d{2}\.\d{4}")]
     private static partial Regex Date();
 
-    // «14:40» or «11.30» at the very end.
-    [GeneratedRegex(@"(?<hour>\d{1,2})[:.](?<minute>\d{2})\s*$")]
+    // «14:40» or «11.30», not part of a longer number.
+    [GeneratedRegex(@"(?<!\d)(?<hour>\d{1,2})[:.](?<minute>\d{2})(?!\d)")]
     private static partial Regex Time();
 
     // An optional academic title, then «Фамилия И. О.»; the second initial is sometimes lowercase («М.ф.»).
