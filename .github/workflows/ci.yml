@@ -8,16 +8,23 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch or pull request makes the running check pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
 
       - name: Test
         run: dotnet test --configuration Release
@@ -26,7 +33,7 @@ jobs:
       # Download this artifact to compare them without running the tests locally.
       - name: Upload snapshot differences
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: received-snapshots
           path: "**/*.received.*"

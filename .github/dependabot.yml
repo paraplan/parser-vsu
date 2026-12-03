@@ -1,0 +1,19 @@
+# Weekly pull requests to dev that update the workflow actions and the NuGet packages.
+# Updates are grouped, so each ecosystem gives at most one pull request a week.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      packages:
+        patterns: ["*"]
