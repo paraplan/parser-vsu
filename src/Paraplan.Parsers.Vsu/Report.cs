@@ -80,7 +80,7 @@ public static class Report
                 d.Source,
                 Lessons = d.Lessons.Select(l => new
                 {
-                    l.Number, l.Start, l.End, l.Subgroups, l.Subject, l.Type, l.Teacher, l.Room,
+                    l.Number, l.Start, l.End, l.Subgroups, l.Audience, l.Subject, l.Type, l.Teacher, l.Room,
                 }),
             }),
             Sessions = merged.Sessions.Select(s => new

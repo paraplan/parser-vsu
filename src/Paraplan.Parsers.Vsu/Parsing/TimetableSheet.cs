@@ -53,8 +53,19 @@ public static partial class TimetableSheet
             header.StudyForm,
             ParseDay(week.Groups["from"].Value),
             ParseDay(week.Groups["to"].Value),
-            groups,
+            WithAudiences(groups, lessons),
             lessons);
+    }
+
+    /// <summary>Gives each group the parts its classes name («нем», «подгр. 2»), so a student can tell which are theirs.</summary>
+    private static List<Group> WithAudiences(List<Group> groups, List<Lesson> lessons)
+    {
+        var audiences = lessons
+            .Where(l => l.Audience is not null)
+            .GroupBy(l => l.Group)
+            .ToDictionary(g => g.Key, g => (IReadOnlyList<string>)g.Select(l => l.Audience!).Distinct().Order(StringComparer.Ordinal).ToList());
+
+        return groups.Select(g => audiences.TryGetValue(g.Name, out var list) ? g with { Audiences = list } : g).ToList();
     }
 
     private static List<Lesson> ReadLessons(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
@@ -88,22 +99,27 @@ public static partial class TimetableSheet
                 if (text.Length == 0 || !sheet.IsAnchor(row, column))
                     continue;
 
-                var (subject, type) = SplitType(text);
-                var teacher = NullIfEmpty(Text.People(sheet[row + 1, column]));
-                var room = NullIfEmpty(Text.Clean(sheet[row + 2, column]));
+                var parts = ClassCell.Read(text, sheet[row + 1, column], sheet[row + 2, column]);
                 foreach (var (group, subgroups) in GroupHeader.Attendees(slots, sheet.AreaOf(row, column)))
-                    lessons.Add(new Lesson(group, subgroups, day, number, start, end, subject, type, teacher, room));
+                {
+                    for (var i = 0; i < parts.Count; i++)
+                    {
+                        var part = parts[i];
+
+                        // «A / B» over a cell spanning two subgroups, with no word on who is who: in column order.
+                        IReadOnlyList<string> attending = parts.Count > 1 && parts.Count == subgroups.Count && parts.All(p => p.Audience is null)
+                            ? [subgroups[i]]
+                            : subgroups;
+
+                        lessons.Add(new Lesson(
+                            group, attending, day, number, start, end, part.Subject, part.Type, part.Teacher, part.Room, part.Audience));
+                    }
+                }
             }
         }
 
         return lessons;
     }
-
-    /// <summary>«Педагогика (Лек)» → («Педагогика», «Лек»). Parentheses with a dot belong to the subject: «Физ.культура(спец.группа)».</summary>
-    private static (string Subject, string? Type) SplitType(string text) =>
-        SubjectWithType().Match(text) is { Success: true } match
-            ? (Text.Clean(match.Groups["subject"].Value), Text.Clean(match.Groups["type"].Value))
-            : (Text.Clean(text), null);
 
     /// <summary>A date in the title: «30.11.2026».</summary>
     private static DateOnly ParseDay(string text) =>
@@ -111,8 +127,6 @@ public static partial class TimetableSheet
 
     private static IEnumerable<int> GroupColumns(Sheet sheet) =>
         Enumerable.Range(FirstGroupColumn, Math.Max(0, sheet.ColumnCount - FirstGroupColumn + 1));
-
-    private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
     private static InvalidDataException Invalid(string message) => new($"Unexpected timetable layout: {message}");
 
@@ -129,6 +143,4 @@ public static partial class TimetableSheet
     [GeneratedRegex(@"(?<!\d)(?<start>(?:[01]?\d|2[0-3]):[0-5]\d)\s*[-–—]\s*(?<!\d)(?<end>(?:[01]?\d|2[0-3]):[0-5]\d)(?!\d)")]
     private static partial Regex Time();
 
-    [GeneratedRegex(@"^(?<subject>.*?)\s*\((?<type>[^().]+)\)$")]
-    private static partial Regex SubjectWithType();
 }

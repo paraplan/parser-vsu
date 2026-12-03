@@ -222,6 +222,92 @@ public class TimetableSheetTests
         Assert.Equal(new DateOnly(2026, 12, 1), Assert.Single(timetable.Lessons).Date);
     }
 
+    [Fact]
+    public void Splits_alternatives_in_parentheses_into_parts_of_the_group()
+    {
+        var lessons = OneClass("Иностранный язык (ПЗ, англ1 / фр)", "Балло Ю.А. / Дорофеенко М. Л.", "ауд. 535 / ауд. Периодика (холл)");
+
+        Assert.Collection(lessons,
+            l => Assert.Equal(("Иностранный язык", "ПЗ", "англ1", "Балло Ю. А.", "ауд. 535"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
+            l => Assert.Equal(("Иностранный язык", "ПЗ", "фр", "Дорофеенко М. Л.", "ауд. Периодика (холл)"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
+    }
+
+    [Fact]
+    public void Splits_two_classes_side_by_side_and_shares_a_single_room()
+    {
+        var lessons = OneClass(
+            "Иностранный язык (пз, нем) /Основы информационных технологий (Лаб, подгр2)", "Турковская Е.В. / Молодечкина А. А.", "ауд. 302");
+
+        Assert.Collection(lessons,
+            l => Assert.Equal(("Иностранный язык", "пз", "нем", "Турковская Е. В.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
+            l => Assert.Equal(("Основы информационных технологий", "Лаб", "подгр. 2", "Молодечкина А. А.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
+    }
+
+    [Theory]
+    [InlineData("Иностранный язык (ПЗ, англ, подгр3 / нем)", "англ, подгр. 3", "нем")]
+    [InlineData("Основы ИТ (лаб, 6 подгр)/Основы ИТ (лаб., 3 подгр)", "подгр. 6", "подгр. 3")]
+    public void Writes_the_same_subgroup_the_same_way(string subject, string first, string second)
+    {
+        var lessons = OneClass(subject, "Балло Ю. А. / Алимпиева Е.В.", "ауд. 319/308");
+
+        Assert.Equal(new[] { first, second }, lessons.Select(l => l.Audience));
+        Assert.Equal(new[] { "ауд. 319", "ауд. 308" }, lessons.Select(l => l.Room)); // «ауд.» is written once.
+    }
+
+    [Fact]
+    public void Keeps_a_slash_inside_parentheses_and_a_class_without_parts_whole()
+    {
+        var lesson = Assert.Single(OneClass(
+            "Harmony and polyphony (lecture)", "Hodchenkova-Dubina O.V.", "Academic building No. 2, room 315 (Chekhov street 11/44)"));
+
+        Assert.Equal("Academic building No. 2, room 315 (Chekhov street 11/44)", lesson.Room);
+        Assert.Null(lesson.Audience);
+    }
+
+    [Fact]
+    public void Gives_parts_to_subgroups_in_column_order_when_the_cell_does_not_say()
+    {
+        var lessons = OneClass("Химия (Лаб) / Физика (Лаб)", "Иванов И. И. / Петров П. П.", "ауд. 1 / ауд. 2", subgroups: ["26ДО1д_1", "26ДО1д_2"]);
+
+        Assert.Equal(new[] { "26ДО1д_1", "26ДО1д_2" }, lessons.Select(l => Assert.Single(l.Subgroups)));
+        Assert.Equal(new[] { "Химия", "Физика" }, lessons.Select(l => l.Subject));
+    }
+
+    [Fact]
+    public void Lists_the_parts_a_group_has()
+    {
+        // Real master's file: lab subgroups of «Основы информационных технологий» and language groups.
+        var timetable = Parse("magistratura-full-time-1");
+
+        var npd = timetable.Groups.Single(g => g.Name == "НПД");
+        Assert.Contains("подгр. 6", npd.Audiences!);
+        Assert.Contains(timetable.Lessons, l => l is { Group: "НПД", Audience: "подгр. 3", Teacher: "Сипаков И. Е.", Room: "ауд. 308" });
+    }
+
+    /// <summary>A class schedule with one class in it; the class may span several subgroups.</summary>
+    private static List<Lesson> OneClass(string subject, string teacher, string room, string[]? subgroups = null)
+    {
+        subgroups ??= ["26ДО1д"];
+        string[] padding = ["", "", ""];
+        var width = subgroups.Length;
+
+        var sheet = Sheet.FromRows(
+            [
+                ["РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ (30.11.2026 - 05.12.2026)"],
+                [.. padding, .. Enumerable.Repeat("1 курс", width)],
+                [.. padding, .. Enumerable.Repeat("Дошкольное образование", width)],
+                [.. padding, .. Enumerable.Repeat("26ДО1д", width)],
+                [.. padding, .. subgroups],
+                ["Понедельник", "30 ноября 2026 г.", "1", subject],
+                ["", "", "(08:00-09:25)", teacher],
+                ["", "", "", room],
+            ],
+            // The class is one cell over all the subgroups.
+            [new Area(6, 4, 6, 3 + width), new Area(7, 4, 7, 3 + width), new Area(8, 4, 8, 3 + width)]);
+
+        return TimetableSheet.Parse(sheet).Lessons.ToList();
+    }
+
     /// <summary>The smallest class schedule: one group, one class.</summary>
     private static Sheet Week(string title, object day, string time) => Sheet.FromRows(
     [

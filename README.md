@@ -30,7 +30,10 @@ up to three times with growing delays, so a single hiccup of the site does not f
    a week), since link texts mislead: «Расписание сессии» may be a week of classes. Every faculty exports both
    layouts from the same system:
    - `TimetableSheet` — weekly class schedules: groups and lessons with time, type, teacher and room,
-     including part-time and the English-language schedules of the Faculty for Foreign Citizens;
+     including part-time and the English-language schedules of the Faculty for Foreign Citizens. A class may be
+     for a part of the group only, «Иностранный язык (ПЗ, нем)», or several parts may share one cell with «/»
+     between them, «Иностранный язык (ПЗ, англ1 / фр)»: `ClassCell` splits such a cell into a class per part,
+     each with its own teacher and room, and names the part as the lesson's `Audience` («нем», «подгр. 3»);
    - `AssessmentSheet` — credit, exam and coursework defense schedules: one cell per entry with
      subject, teachers, room, start time and an optional note; consultations before exams are marked.
 

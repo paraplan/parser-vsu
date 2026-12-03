@@ -383,7 +383,7 @@ public static partial class Merger
         string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
 
     private static string Key(Lesson l) => Format(
-        $"{l.Number}|{l.Start:HH:mm}|{l.End:HH:mm}|{string.Join(',', l.Subgroups)}|{l.Subject}|{l.Type}|{l.Teacher}|{l.Room}");
+        $"{l.Number}|{l.Start:HH:mm}|{l.End:HH:mm}|{string.Join(',', l.Subgroups)}|{l.Audience}|{l.Subject}|{l.Type}|{l.Teacher}|{l.Room}");
 
     private static string Key(Assessment a) => Format(
         $"{a.Group}|{a.Date:yyyy-MM-dd}|{a.Start:HH:mm}|{string.Join(',', a.Subgroups)}|{a.Subject.ToLowerInvariant()}|{a.IsConsultation}");
