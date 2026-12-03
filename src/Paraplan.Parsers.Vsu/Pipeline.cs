@@ -118,7 +118,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
 
         var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
         Console.WriteLine(
-            $"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}) " +
+            $"{crawl.Faculties.Count} schedule pages, {crawl.Files.Count} files ({counts}) " +
             $"in {Format(Stopwatch.GetElapsedTime(fetchStarted))}.");
         Console.WriteLine();
 

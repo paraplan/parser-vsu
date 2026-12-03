@@ -7,7 +7,10 @@ namespace Paraplan.Parsers.Vsu.Parsing;
 /// Дневная форма получения образования
 /// </code>
 /// </summary>
-/// <param name="Faculty">As written after «Факультет:», e.g. «Педагогический»; the English schedules name it in full.</param>
+/// <param name="Faculty">
+/// As written after «Факультет:», e.g. «Педагогический»; the English schedules name it in full;
+/// master's schedules say «Магистратура» instead.
+/// </param>
 internal sealed record FileHeader(string? Faculty, StudyForm StudyForm)
 {
     /// <summary>Reads column A above <paramref name="tableRow"/>.</summary>
@@ -21,7 +24,8 @@ internal sealed record FileHeader(string? Faculty, StudyForm StudyForm)
             var text = sheet[row, 1];
             if (text.StartsWith("Факультет:", StringComparison.OrdinalIgnoreCase))
                 faculty = Text.Label(text["Факультет:".Length..]);
-            else if (text.StartsWith("The faculty", StringComparison.OrdinalIgnoreCase))
+            else if (text.StartsWith("The faculty", StringComparison.OrdinalIgnoreCase) ||
+                     text.Equals("Магистратура", StringComparison.OrdinalIgnoreCase))
                 faculty = Text.Label(text);
             else if (text.Contains("форма получения образования", StringComparison.OrdinalIgnoreCase) ||
                      text.EndsWith("education", StringComparison.OrdinalIgnoreCase))

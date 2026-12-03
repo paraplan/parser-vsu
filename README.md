@@ -8,7 +8,8 @@ Schedules are published as Excel files on faculty pages:
 `https://www.vsu.by/universitet/fakultety/<slug>/raspisanie.html`.
 The list of faculties is not hard-coded: it is read from
 [`/studentam/raspisanie-zanyatij.html`](https://www.vsu.by/studentam/raspisanie-zanyatij.html),
-which links to every faculty schedule page.
+which links to every faculty schedule page. Master's programmes are not on that list: their schedules live on
+[a page of their own](https://www.vsu.by/magistrantam-i-aspirantam/magistrantam/raspisanie.html), laid out the same way.
 
 ## Stages
 
@@ -16,7 +17,7 @@ All requests go through `Http`, which retries transient failures (HTTP 5xx, 408,
 up to three times with growing delays, so a single hiccup of the site does not fail a run.
 
 
-1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and collects links to `.xlsx`/`.xls` files,
+1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and the master's page, and collects links to `.xlsx`/`.xls` files,
    detecting the document kind by link text. The form of study is *not* taken from the page: faculties put
    part-time files into the full-time column and back.
 2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:

@@ -20,6 +20,7 @@ public class StudyFormTests
     [InlineData("Дневная форма получения образования", StudyForm.FullTime)]
     [InlineData("Заочная форма получения образования", StudyForm.PartTime)]
     [InlineData("Full-time education", StudyForm.FullTime)]
+    [InlineData("Дистанционная форма получения образования", StudyForm.PartTime)]
     [InlineData("Факультет: Педагогический", StudyForm.Unknown)]
     public void Reads_file_header(string text, StudyForm expected)
     {

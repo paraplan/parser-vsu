@@ -18,6 +18,8 @@ namespace Paraplan.Parsers.Vsu.Parsing;
 /// A class takes three rows: subject with its type, teacher, room. A cell merged over several
 /// subgroup columns is one class for all of them, possibly across groups.
 /// Rows are found by content rather than by fixed numbers, so shifted headers do not break parsing.
+/// The header is anchored on the course row: group names do not always follow a pattern
+/// (master's groups are «Психология», «Биология_1», «Психология_Дист2»).
 /// </remarks>
 public static partial class TimetableSheet
 {
@@ -34,13 +36,13 @@ public static partial class TimetableSheet
         if (!week.Success)
             throw Invalid($"Week not found in «{sheet[titleRow, 1]}».");
 
-        var subgroupRow = sheet.FindRow(titleRow + 1, row => GroupColumns(sheet).Any(c => Subgroup().IsMatch(sheet[row, c])))
-            ?? throw Invalid("Subgroup row («…_1», «…_2») not found.");
+        var courseRow = sheet.FindRow(titleRow + 1, row => GroupColumns(sheet).Any(c => Course().IsMatch(sheet[row, c])))
+            ?? throw Invalid("Course row («1 курс» / «1 year») not found.");
 
         var header = FileHeader.Read(sheet, titleRow);
         var (groups, slots) = GroupHeader.Read(
-            sheet, FirstGroupColumn, subgroupRow - 3, subgroupRow - 2, subgroupRow - 1, subgroupRow, header.StudyForm);
-        var lessons = ReadLessons(sheet, subgroupRow + 1, slots);
+            sheet, FirstGroupColumn, courseRow, courseRow + 1, courseRow + 2, courseRow + 3, header.StudyForm);
+        var lessons = ReadLessons(sheet, courseRow + 4, slots);
 
         return new Timetable(
             header.Faculty,
@@ -135,8 +137,8 @@ public static partial class TimetableSheet
     [GeneratedRegex(@"(?<from>\d{2}\.\d{2}\.\d{4})\s*[-–—]\s*(?<to>\d{2}\.\d{2}\.\d{4})")]
     private static partial Regex Week();
 
-    [GeneratedRegex(@"_\d+$")]
-    private static partial Regex Subgroup();
+    [GeneratedRegex(@"^\d+\s*(курс|year)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex Course();
 
     [GeneratedRegex(@"(?<start>\d{1,2}:\d{2})\s*[-–—]\s*(?<end>\d{1,2}:\d{2})")]
     private static partial Regex Time();

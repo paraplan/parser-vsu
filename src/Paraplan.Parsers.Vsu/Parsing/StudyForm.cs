@@ -7,7 +7,10 @@ public enum StudyForm
     Unknown,
     /// <summary>ДФПО, «дневная форма получения образования»; groups end with «д» (26ДО1д).</summary>
     FullTime,
-    /// <summary>ЗФПО, «заочная форма получения образования»; groups end with «з» or «зс» (23ПИнж1з, 26Пр1зс).</summary>
+    /// <summary>
+    /// ЗФПО, «заочная форма получения образования»; groups end with «з» or «зс» (23ПИнж1з, 26Пр1зс).
+    /// Includes the distance form («дистанционная»), which the Code on Education treats as a kind of part-time study.
+    /// </summary>
     PartTime,
 }
 
@@ -27,13 +30,14 @@ public static partial class StudyForms
             }
             : StudyForm.Unknown;
 
-    /// <summary>From a file header: «Дневная форма получения образования», «Full-time education», «Заочная …».</summary>
+    /// <summary>From a file header: «Дневная форма получения образования», «Full-time education», «Заочная …», «Дистанционная …».</summary>
     public static StudyForm FromHeader(string text) =>
-        text.Contains("дневн", StringComparison.OrdinalIgnoreCase) || text.Contains("full-time", StringComparison.OrdinalIgnoreCase)
-            ? StudyForm.FullTime
-            : text.Contains("заочн", StringComparison.OrdinalIgnoreCase) || text.Contains("part-time", StringComparison.OrdinalIgnoreCase)
-                ? StudyForm.PartTime
-                : StudyForm.Unknown;
+        Mentions(text, "дневн", "full-time") ? StudyForm.FullTime
+        : Mentions(text, "заочн", "part-time", "дистанц", "distance") ? StudyForm.PartTime
+        : StudyForm.Unknown;
+
+    private static bool Mentions(string text, params string[] words) =>
+        words.Any(word => text.Contains(word, StringComparison.OrdinalIgnoreCase));
 
     // Year, specialty letters, group number, then the form suffix: 23 ПИнж 1 з; an optional tail after «_».
     [GeneratedRegex(@"^\d{2}\D+?\d+(?<suffix>[а-яё]+)(?:_|$)")]

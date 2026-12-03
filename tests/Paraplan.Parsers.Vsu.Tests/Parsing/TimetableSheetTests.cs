@@ -163,5 +163,35 @@ public class TimetableSheetTests
         Assert.Throws<InvalidDataException>(() => TimetableSheet.Parse(Sheet.Load(Fixture.Assessment("pedagogicheskij-credits-1"))));
     }
 
+    [Fact]
+    public void Reads_masters_groups_whatever_their_names()
+    {
+        // Master's groups are named after the program, with or without a number: «Психология», «Биология_1».
+        var timetable = Parse("magistratura-full-time-1");
+
+        Assert.Equal("Магистратура", timetable.Faculty);
+        Assert.Equal(15, timetable.Groups.Count);
+        Assert.All(timetable.Groups, g => Assert.Equal(StudyForm.FullTime, g.StudyForm));
+        Assert.All(timetable.Groups, g => Assert.Equal(1, g.Course));
+
+        var psychology = timetable.Groups.Single(g => g.Name == "Психология");
+        Assert.Equal("Психология", psychology.Specialty);
+        Assert.Empty(psychology.Subgroups);
+        Assert.Equal(new[] { "Информатика и ТП_1" }, timetable.Groups.Single(g => g.Name == "Информатика и ТП").Subgroups);
+        Assert.Empty(timetable.Groups.Single(g => g.Name == "Биология_1").Subgroups);
+        Assert.NotEmpty(timetable.Lessons);
+    }
+
+    [Fact]
+    public void Reads_distance_schedule_without_subgroup_names()
+    {
+        // The distance form has no «…_1» anywhere: groups like «Психология_Дист2» repeat in the subgroup row.
+        var timetable = Parse("magistratura-distance-2");
+
+        Assert.Equal(5, timetable.Groups.Count);
+        Assert.Contains(timetable.Groups, g => g.Name == "Психология_Дист2" && g.Course == 2 && g.StudyForm == StudyForm.PartTime);
+        Assert.NotEmpty(timetable.Lessons);
+    }
+
     private static Timetable Parse(string fixture) => TimetableSheet.Parse(Sheet.Load(Fixture.Timetable(fixture)));
 }

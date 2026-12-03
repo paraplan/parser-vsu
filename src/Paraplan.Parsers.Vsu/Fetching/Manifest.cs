@@ -48,7 +48,7 @@ public sealed class Manifest
     }
 
     private static ScheduleFile ToFile(string url, ManifestEntry entry) => new(
-        new Faculty(entry.Faculty, entry.FacultyName.Length > 0 ? entry.FacultyName : entry.Faculty),
+        Faculty.Of(entry.Faculty, entry.FacultyName.Length > 0 ? entry.FacultyName : entry.Faculty),
         entry.Title,
         new Uri(url),
         entry.Kind);
