@@ -65,6 +65,18 @@ public class MergerTests
     }
 
     [Fact]
+    public void Says_when_an_archived_version_stands_in()
+    {
+        // The download failed, so the pipeline passed the version from the last run.
+        var file = Synthetic("week.xlsx", Monday, Lesson("Педагогика")) with { FetchError = "HTTP 502" };
+
+        var merged = Merger.Merge([file]);
+
+        Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
+        Assert.Contains(merged.Decisions, d => d.Contains("could not be downloaded (HTTP 502)") && d.Contains("2026-11-30"));
+    }
+
+    [Fact]
     public void Day_without_classes_stays_empty()
     {
         var file = Synthetic("week.xlsx", Monday, Lesson("Педагогика"));

@@ -13,6 +13,9 @@ namespace Paraplan.Parsers.Vsu;
 /// <param name="Published">When this version of the file appeared on the site; the newer one wins a tie.</param>
 /// <param name="Problems">Plausibility problems; empty when the data looks right.</param>
 /// <param name="Error">Why the file could not be parsed; null when it was.</param>
+/// <param name="FetchError">
+/// Why the latest download failed, when an earlier version from the archive stands in; null when the file is fresh.
+/// </param>
 public sealed record ParsedFile(
     ScheduleFile File,
     string Sha256,
@@ -20,7 +23,8 @@ public sealed record ParsedFile(
     Timetable? Timetable,
     AssessmentSchedule? Assessments,
     IReadOnlyList<string> Problems,
-    string? Error);
+    string? Error,
+    string? FetchError = null);
 
 /// <summary>Writes the result as JSON: for review, CI artifacts and, later, the backend contract.</summary>
 /// <remarks>
@@ -62,6 +66,7 @@ public static class Report
                 f.Sha256,
                 f.Published,
                 f.Error,
+                f.FetchError,
                 Problems = f.Problems.Count > 0 ? f.Problems : null,
                 Groups = (f.Timetable?.Groups ?? f.Assessments?.Groups)?.Count,
                 Lessons = f.Timetable?.Lessons.Count,

@@ -59,6 +59,10 @@ public static partial class Merger
     public static MergedSchedule Merge(IReadOnlyList<ParsedFile> files, DateOnly? from = null)
     {
         var decisions = new List<string>();
+
+        foreach (var file in files.Where(f => f.FetchError is not null))
+            decisions.Add(Format($"«{file.File.Title}» could not be downloaded ({file.FetchError}); the version of {file.Published:yyyy-MM-dd} is used."));
+
         files = SeparateForeignStudents(files, decisions);
         var sources = files.DistinctBy(f => f.File.Url).ToDictionary(f => f.File.Url);
 

@@ -80,6 +80,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
         var fetchStarted = Stopwatch.GetTimestamp();
         var fetcher = new Fetcher(http, archive, manifest);
         var results = new List<FetchResult>();
+        var fallbacks = new List<LocalFile>();
 
         try
         {
@@ -102,7 +103,19 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
                                                (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
                     {
                         _errors.Add($"{file.Url}: {ex.Message}");
-                        status = "Error";
+
+                        // Without the file, a weekly change would silently lose to the monthly schedule:
+                        // the version from the last run is better than nothing, and the merge says it is used.
+                        if (Archived(manifest, archive, file) is { } path)
+                        {
+                            manifest.Touch(file, DateTimeOffset.UtcNow); // Still linked on the site.
+                            fallbacks.Add(new LocalFile(file, path, manifest.Find(file.Url)!.Published, ex.Message));
+                            status = "Error, kept";
+                        }
+                        else
+                        {
+                            status = "Error";
+                        }
                     }
 
                     Console.WriteLine($"  {status,-11} [{file.Kind,-8}] {file.Title}{Slow(fileStarted, SlowDownload)}");
@@ -116,7 +129,10 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
             manifest.Save();
         }
 
-        var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
+        var statuses = results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}").ToList();
+        if (fallbacks.Count > 0)
+            statuses.Add($"{fallbacks.Count} failed, kept from the archive");
+        var counts = string.Join(", ", statuses);
         Console.WriteLine(
             $"{crawl.Faculties.Count} schedule pages, {crawl.Files.Count} files ({counts}) " +
             $"in {Format(Stopwatch.GetElapsedTime(fetchStarted))}.");
@@ -124,7 +140,18 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
 
         return results
             .Select(r => new LocalFile(r.File, r.Path, manifest.Find(r.File.Url)?.Published ?? DateTimeOffset.UtcNow))
+            .Concat(fallbacks)
             .ToList();
+    }
+
+    /// <summary>Where the archive keeps the last downloaded version of <paramref name="file"/>; null when it has none.</summary>
+    private static string? Archived(Manifest manifest, Archive archive, ScheduleFile file)
+    {
+        if (manifest.Find(file.Url)?.Latest is not { } sha256)
+            return null;
+
+        var path = archive.PathOf(sha256, Path.GetExtension(file.Url.AbsolutePath).ToLowerInvariant());
+        return File.Exists(path) ? path : null;
     }
 
     private List<LocalFile> FromArchive(Manifest manifest, Archive archive)
@@ -134,11 +161,10 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
         var files = new List<LocalFile>();
         foreach (var (file, sha256, published) in manifest.LatestRun())
         {
-            var path = archive.PathOf(sha256, Path.GetExtension(file.Url.AbsolutePath).ToLowerInvariant());
-            if (File.Exists(path))
+            if (Archived(manifest, archive, file) is { } path)
                 files.Add(new LocalFile(file, path, published));
             else
-                _errors.Add($"{file.Url}: {path} is missing from the archive.");
+                _errors.Add($"{file.Url}: version {sha256} is missing from the archive.");
         }
 
         if (files.Count == 0)
@@ -155,7 +181,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
         var parseStarted = Stopwatch.GetTimestamp();
         var parsed = new List<ParsedFile>();
 
-        foreach (var (file, path, published) in files)
+        foreach (var (file, path, published, fetchError) in files)
         {
             // The academic calendar is a big sheet and certainly not a schedule: not worth loading.
             if (file.Kind == ScheduleKind.Calendar)
@@ -171,12 +197,12 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
                 {
                     case Layout.Classes:
                         var timetable = TimetableSheet.Parse(sheet);
-                        parsed.Add(new ParsedFile(file, sha256, published, timetable, null, Plausibility.Check(timetable), Error: null));
+                        parsed.Add(new ParsedFile(file, sha256, published, timetable, null, Plausibility.Check(timetable), null, fetchError));
                         break;
 
                     case Layout.Session:
                         var schedule = AssessmentSheet.Parse(sheet);
-                        parsed.Add(new ParsedFile(file, sha256, published, null, schedule, Plausibility.Check(schedule), Error: null));
+                        parsed.Add(new ParsedFile(file, sha256, published, null, schedule, Plausibility.Check(schedule), null, fetchError));
                         break;
 
                     // A link that does not say what it is («Подгруппы по кандидатскому») and is not a schedule: fine.
@@ -196,7 +222,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
                 var error = ex is InvalidDataException or IOException or ExcelReaderException
                     ? ex.Message
                     : $"{ex.GetType().Name}: {ex.Message}"; // Unexpected: most likely a parser bug, worth the type.
-                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], error));
+                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], error, fetchError));
             }
 
             if (Slow(fileStarted, SlowParse) is { Length: > 0 } slow)
@@ -262,5 +288,6 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
     }
 
     /// <summary>A schedule file, where its content is on disk and when that version appeared on the site.</summary>
-    private sealed record LocalFile(ScheduleFile File, string Path, DateTimeOffset Published);
+    /// <param name="FetchError">Why this run could not download it, when the archived version stands in.</param>
+    private sealed record LocalFile(ScheduleFile File, string Path, DateTimeOffset Published, string? FetchError = null);
 }
