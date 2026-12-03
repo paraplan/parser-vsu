@@ -1,0 +1,23 @@
+﻿{
+  Title: РАСПИСАНИЕ ДИФФЕРЕНЦИРОВАННОГО ЗАЧЕТА ПО ПРАКТИКЕ,
+  Groups: [
+    {
+      Name: 25БФ1д,
+      Course: 2,
+      Specialty: Белорусская филология
+    }
+  ],
+  Assessments: [
+    {
+      Group: 25БФ1д,
+      Date: 2026-11-24,
+      Start: 2:40 PM,
+      Subject: Адаптационно-педагогическая,
+      IsConsultation: false,
+      Teachers: [
+        Дедова Е.С.
+      ],
+      Room: ауд. 607
+    }
+  ]
+}

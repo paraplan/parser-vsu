@@ -1,23 +1,46 @@
-using Paraplan.Parsers.Vsu.Discovery;
+using System.CommandLine;
+using Paraplan.Parsers.Vsu;
 
-using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-http.DefaultRequestHeaders.UserAgent.ParseAdd("ParaplanParser/0.1 (+https://github.com/paraplan/parser-vsu)");
-
-var result = await new Crawler(http).CrawlAsync();
-
-foreach (var faculty in result.Faculties)
+var data = new Option<DirectoryInfo>("--data", "-d")
 {
-    var files = result.Files.Where(f => f.Faculty == faculty).ToList();
-    Console.WriteLine($"{faculty.Name} [{faculty.Slug}] ({files.Count})");
-    foreach (var file in files)
-        Console.WriteLine($"  [{file.StudyForm,-8}] [{file.Kind,-8}] {file.Title}");
-    Console.WriteLine();
+    Description = "Directory with downloaded files and the manifest.",
+    DefaultValueFactory = _ => new DirectoryInfo(Path.Combine(RepositoryRoot(), "raw")),
+};
+
+var offline = new Option<bool>("--offline")
+{
+    Description = "Parse the files downloaded by the last run, without going online.",
+};
+
+var output = new Option<FileInfo?>("--output", "-o")
+{
+    Description = "Write the parsed data to this JSON file.",
+};
+
+var root = new RootCommand("Downloads and parses the schedules of Vitebsk State University (vsu.by).")
+{
+    data,
+    offline,
+    output,
+};
+
+root.SetAction((result, cancellationToken) =>
+{
+    Banner.Print();
+    var pipeline = new Pipeline(result.GetValue(data)!, result.GetValue(offline), result.GetValue(output));
+    return pipeline.RunAsync(cancellationToken);
+});
+
+return await root.Parse(args).InvokeAsync();
+
+// The directory with the .slnx file, so Rider and `dotnet run` share one raw/ no matter where they start.
+static string RepositoryRoot()
+{
+    for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+    {
+        if (dir.EnumerateFiles("*.slnx").Any())
+            return dir.FullName;
+    }
+
+    return Environment.CurrentDirectory;
 }
-
-foreach (var error in result.Errors)
-    Console.Error.WriteLine($"ERROR {error.Page}: {error.Message}");
-
-Console.WriteLine($"{result.Faculties.Count} faculties, {result.Files.Count} files, {result.Errors.Count} errors.");
-
-// A non-zero exit code tells CI that something is wrong with the source.
-return result.Errors.Count == 0 && result.Files.Count > 0 ? 0 : 1;

@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  discovery:
+  source:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -21,16 +21,27 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Crawl vsu.by
+      # `shell: bash` adds pipefail: without it the step takes tee's exit code and never fails.
+      # `2>&1` puts errors (written to stderr) into the log file and the summary too.
+      - name: Crawl, fetch and parse vsu.by
+        shell: bash
         run: |
-          dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release | tee discovery.txt
+          dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release -- --output parsed.json 2>&1 | tee run.log
+
+      - name: Upload parsed data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsed
+          path: parsed.json
+          if-no-files-found: ignore
 
       - name: Summary
         if: always()
         run: |
           {
-            echo '### Discovery'
+            echo '### Source check'
             echo '```'
-            cat discovery.txt 2>/dev/null || echo 'No output.'
+            cat run.log 2>/dev/null || echo 'No output.'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

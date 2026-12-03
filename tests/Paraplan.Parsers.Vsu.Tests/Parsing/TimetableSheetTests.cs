@@ -1,0 +1,128 @@
+using Paraplan.Parsers.Vsu.Parsing;
+
+namespace Paraplan.Parsers.Vsu.Tests.Parsing;
+
+/// <remarks>Expected values were taken from the same files with an independent openpyxl script.</remarks>
+public class TimetableSheetTests
+{
+    [Theory]
+    [InlineData("pedagogicheskij-full-time-1", 5, 121)]
+    [InlineData("obucheniya-inostrannykh-grazhdan-full-time-1", 5, 95)]
+    [InlineData("yuridicheskij-part-time", 16, 112)]
+    [InlineData("fizicheskoj-kultury-i-sporta-full-time", 16, 431)]
+    public void Reads_every_group_and_lesson(string fixture, int groups, int lessons)
+    {
+        var timetable = Parse(fixture);
+
+        Assert.Equal(groups, timetable.Groups.Count);
+        Assert.Equal(lessons, timetable.Lessons.Count);
+    }
+
+    [Fact]
+    public void Reads_week_from_title()
+    {
+        var timetable = Parse("yuridicheskij-part-time");
+
+        Assert.Equal(new DateOnly(2026, 12, 7), timetable.From);
+        Assert.Equal(new DateOnly(2026, 12, 12), timetable.To);
+    }
+
+    [Fact]
+    public void Reads_group_header()
+    {
+        var groups = Parse("pedagogicheskij-full-time-1").Groups;
+
+        var preschool = groups[0];
+        Assert.Equal("26ДО1д", preschool.Name);
+        Assert.Equal(1, preschool.Course);
+        Assert.Equal("Дошкольное образование", preschool.Specialty);
+        Assert.Equal(new[] { "26ДО1д_1", "26ДО1д_2" }, preschool.Subgroups);
+
+        Assert.Equal(new[] { "26НО2д_1" }, groups.Single(g => g.Name == "26НО2д").Subgroups);
+    }
+
+    [Fact]
+    public void Reads_groups_with_three_subgroups()
+    {
+        var group = Parse("yuridicheskij-part-time").Groups.Single(g => g.Name == "26Пр1зс");
+
+        Assert.Equal(new[] { "26Пр1зс_1", "26Пр1зс_2", "26Пр1зс_3" }, group.Subgroups);
+    }
+
+    [Fact]
+    public void Reads_lesson_for_whole_group()
+    {
+        var lesson = Parse("pedagogicheskij-full-time-1").Lessons[0];
+
+        Assert.Equal("26ДО1д", lesson.Group);
+        Assert.Equal(new[] { "26ДО1д_1", "26ДО1д_2" }, lesson.Subgroups);
+        Assert.Equal(new DateOnly(2026, 11, 30), lesson.Date);
+        Assert.Equal(1, lesson.Number);
+        Assert.Equal(new TimeOnly(8, 0), lesson.Start);
+        Assert.Equal(new TimeOnly(9, 25), lesson.End);
+        Assert.Equal("Дошкольная педагогика", lesson.Subject);
+        Assert.Equal("Лек", lesson.Type);
+        Assert.Equal("Слепцова Л. Ю.", lesson.Teacher);
+        Assert.Equal("ауд. 210 (ПФ)", lesson.Room);
+    }
+
+    [Fact]
+    public void Reads_separate_lessons_for_subgroups()
+    {
+        var lessons = Parse("fizicheskoj-kultury-i-sporta-full-time").Lessons
+            .Where(l => l.Group == "26ОФК2д" && l.Date == new DateOnly(2026, 11, 30) && l.Number == 1)
+            .ToList();
+
+        Assert.Equal(2, lessons.Count);
+        Assert.Equal(new[] { "26ОФК2д_1" }, lessons[0].Subgroups);
+        Assert.Equal("Биохимия", lessons[0].Subject);
+        Assert.Equal("Кацнельсон Е. И.", lessons[0].Teacher);
+
+        Assert.Equal(new[] { "26ОФК2д_2" }, lessons[1].Subgroups);
+        Assert.Equal("Анатомия", lessons[1].Subject);
+        Assert.Equal("Малах О. Н.", lessons[1].Teacher);
+    }
+
+    [Fact]
+    public void Takes_class_times_from_the_file()
+    {
+        // The Faculty of Pedagogy has its own bell schedule after the 5th class.
+        var sixth = Parse("pedagogicheskij-full-time-1").Lessons.First(l => l.Number == 6);
+
+        Assert.Equal(new TimeOnly(16, 15), sixth.Start);
+        Assert.Equal(new TimeOnly(17, 40), sixth.End);
+    }
+
+    [Fact]
+    public void Keeps_parentheses_with_a_dot_in_subject()
+    {
+        var lesson = Parse("pedagogicheskij-full-time-1").Lessons.First(l => l.Subject.StartsWith("Физ.культура"));
+
+        Assert.Equal("Физ.культура(спец.группа)", lesson.Subject);
+        Assert.Null(lesson.Type);
+    }
+
+    [Fact]
+    public void Reads_english_timetable()
+    {
+        var timetable = Parse("obucheniya-inostrannykh-grazhdan-full-time-1");
+
+        Assert.Equal(new DateOnly(2026, 11, 30), timetable.From);
+        Assert.Equal("Design of object-spatial environment", timetable.Groups[0].Specialty);
+
+        var lesson = timetable.Lessons.First(l => l.Type == "lecture");
+        Assert.Equal(new DateOnly(2026, 11, 30), lesson.Date);
+        Assert.Equal("26ПИнж1д_АНГЛ", lesson.Group);
+        Assert.Equal("Fundamentals of software engineering", lesson.Subject);
+        Assert.Equal("Academic building No. 1, room 408 (33 Moskovsky Avenue)", lesson.Room);
+    }
+
+    [Fact]
+    public void Rejects_other_layouts()
+    {
+        // A credit schedule: «РАСПИСАНИЕ ЗАЧЁТОВ» without a week in the title and a different table.
+        Assert.Throws<InvalidDataException>(() => TimetableSheet.Parse(Sheet.Load(Fixture.Assessment("pedagogicheskij-credits-1"))));
+    }
+
+    private static Timetable Parse(string fixture) => TimetableSheet.Parse(Sheet.Load(Fixture.Timetable(fixture)));
+}

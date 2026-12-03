@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Paraplan.Parsers.Vsu.Discovery;
+namespace Paraplan.Parsers.Vsu;
 
 internal static partial class StringExtensions
 {

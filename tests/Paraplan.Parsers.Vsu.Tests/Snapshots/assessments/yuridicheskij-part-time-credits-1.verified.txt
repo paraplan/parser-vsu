@@ -1,0 +1,212 @@
+﻿{
+  Title: РАСПИСАНИЕ ЗАЧЁТОВ,
+  Groups: [
+    {
+      Name: 26Пр1зс,
+      Course: 1,
+      Specialty: Правоведение,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ]
+    },
+    {
+      Name: 26Пр2зс,
+      Course: 1,
+      Specialty: Правоведение,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ]
+    }
+  ],
+  Assessments: [
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-10,
+      Start: 9:35 AM,
+      Subject: Профессиональная культура специалиста,
+      IsConsultation: false,
+      Teachers: [
+        Макрицкий М. В.
+      ],
+      Room: ауд. 134
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-10,
+      Start: 1:05 PM,
+      Subject: Профессиональная культура специалиста,
+      IsConsultation: false,
+      Teachers: [
+        Макрицкий М. В.
+      ],
+      Room: ауд. 128
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-13,
+      Start: 6:10 PM,
+      Subject: Юридическая этика,
+      IsConsultation: false,
+      Teachers: [
+        Шантырева Е. А.
+      ],
+      Room: ауд. 629
+    },
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-14,
+      Start: 6:10 PM,
+      Subject: Римское частное право,
+      IsConsultation: false,
+      Teachers: [
+        Забегулина С. М.
+      ],
+      Room: ауд. 320
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-14,
+      Start: 2:40 PM,
+      Subject: Политология,
+      IsConsultation: false,
+      Teachers: [
+        Шрамук Е. П.
+      ],
+      Room: ауд. 517
+    },
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-16,
+      Start: 7:45 PM,
+      Subject: История политических и правовых учений,
+      IsConsultation: false,
+      Teachers: [
+        Сухарев А. А.
+      ],
+      Room: ауд. 317
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-17,
+      Start: 11:30 AM,
+      Subject: История политических и правовых учений,
+      IsConsultation: false,
+      Teachers: [
+        Сухарев А. А.
+      ],
+      Room: ауд. 128
+    },
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-19,
+      Start: 7:45 PM,
+      Subject: Политология,
+      IsConsultation: false,
+      Teachers: [
+        Шрамук Е. П.
+      ],
+      Room: ауд. 317
+    },
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-21,
+      Start: 2:40 PM,
+      Subject: Юридическая этика,
+      IsConsultation: false,
+      Teachers: [
+        Шантырева Е. А.
+      ],
+      Room: ауд. 138
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-21,
+      Start: 2:40 PM,
+      Subject: Римское частное право,
+      IsConsultation: false,
+      Teachers: [
+        Забегулина С. М.
+      ],
+      Room: ауд. 320
+    },
+    {
+      Group: 26Пр1зс,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ],
+      Date: 2026-10-22,
+      Start: 11:30 AM,
+      Subject: Социология,
+      IsConsultation: false,
+      Teachers: [
+        Голубев В. А.
+      ],
+      Room: ауд. 320
+    },
+    {
+      Group: 26Пр2зс,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ],
+      Date: 2026-10-24,
+      Start: 2:40 PM,
+      Subject: Социология,
+      IsConsultation: false,
+      Teachers: [
+        Голубев В. А.
+      ],
+      Room: ауд. 320
+    }
+  ]
+}

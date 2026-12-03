@@ -1,0 +1,816 @@
+﻿{
+  Title: РАСПИСАНИЕ ЗАЧЁТОВ,
+  Groups: [
+    {
+      Name: 26ДО1д,
+      Course: 1,
+      Specialty: Дошкольное образование,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ]
+    },
+    {
+      Name: 26МО1д,
+      Course: 1,
+      Specialty: Музыкальное образование,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ]
+    },
+    {
+      Name: 26НО1д,
+      Course: 1,
+      Specialty: Начальное образование,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ]
+    },
+    {
+      Name: 26НО2д,
+      Course: 1,
+      Specialty: Начальное образование,
+      Subgroups: [
+        26НО2д_1
+      ]
+    },
+    {
+      Name: 26СПиИО1д,
+      Course: 1,
+      Specialty: Специальное и инклюзивное образование,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ]
+    }
+  ],
+  Assessments: [
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-10-27,
+      Start: 1:05 PM,
+      Subject: Возрастная физиология и школьная гигиена,
+      IsConsultation: false,
+      Teachers: [
+        Шаврова Е. В.
+      ],
+      Room: ауд. 111 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-10-27,
+      Start: 2:40 PM,
+      Subject: Возрастная физиология и школьная гигиена,
+      IsConsultation: false,
+      Teachers: [
+        Шаврова Е. В.
+      ]
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-10-28,
+      Start: 1:05 PM,
+      Subject: Возрастная физиология и школьная гигиена,
+      IsConsultation: false,
+      Teachers: [
+        Шаврова Е. В.
+      ],
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-24,
+      Start: 1:05 PM,
+      Subject: Общая и социальная психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ],
+      Room: ауд. 313 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-11-24,
+      Start: 4:35 PM,
+      Subject: Общая и социальная психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ]
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-24,
+      Start: 2:40 PM,
+      Subject: Общая и социальная психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ]
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-08,
+      Start: 11:30 AM,
+      Subject: Основы педагогики,
+      IsConsultation: false,
+      Teachers: [
+        Слепцова Л. Ю.
+      ],
+      Room: ауд. 320 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-09,
+      Start: 1:05 PM,
+      Subject: Основы педиатрии,
+      IsConsultation: false,
+      Teachers: [
+        Крестьянинова Т. Ю.
+      ],
+      Room: ауд. 211 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-16,
+      Start: 11:30 AM,
+      Subject: Основы педагогики,
+      IsConsultation: false,
+      Teachers: [
+        Слепцова Л. Ю.
+      ],
+      Room: ауд. 211 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-16,
+      Start: 2:40 PM,
+      Subject: Основы педагогики,
+      IsConsultation: false,
+      Teachers: [
+        Слепцова Л. Ю.
+      ]
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-17,
+      Start: 2:40 PM,
+      Subject: Организация взаимодействия и общения в образовательном процессе,
+      IsConsultation: false,
+      Teachers: [
+        Вакушенко Т. Д.
+      ],
+      Room: ауд. 208 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 2:40 PM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ]
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 4:35 PM,
+      Subject: Зарубежная музыка,
+      IsConsultation: false,
+      Teachers: [
+        Полозова Ф. В.
+      ],
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 1:05 PM,
+      Subject: Безопасность жизнедеятельности человека,
+      IsConsultation: false,
+      Teachers: [
+        Кацнельсон Е. И.
+      ],
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 2:40 PM,
+      Subject: Безопасность жизнедеятельности человека,
+      IsConsultation: false,
+      Teachers: [
+        Кацнельсон Е. И.
+      ],
+      Room: ауд. 211 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 4:35 PM,
+      Subject: Безопасность жизнедеятельности человека,
+      IsConsultation: false,
+      Teachers: [
+        Кацнельсон Е. И.
+      ]
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 11:30 AM,
+      Subject: Практикум по изобразительной деятельности,
+      IsConsultation: false,
+      Teachers: [
+        Щепеткова Н. В.
+      ],
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 4:35 PM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ],
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 11:30 AM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ],
+      Room: ауд. 212 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 1:05 PM,
+      Subject: Практикум по изобразительной деятельности,
+      IsConsultation: false,
+      Teachers: [
+        Щепеткова Н. В.
+      ]
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 2:40 PM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ]
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 1:05 PM,
+      Subject: Основы психологии и педагогики,
+      IsConsultation: false,
+      Teachers: [
+        Бумаженко Н. И.
+      ],
+      Room: ауд. 209 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 2:40 PM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ],
+      Room: ауд. Тренажёрный зал (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 4:35 PM,
+      Subject: Основы психологии и педагогики,
+      IsConsultation: false,
+      Teachers: [
+        Бумаженко Н. И.
+      ]
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-28,
+      Start: 11:30 AM,
+      Subject: Организация творческих проектов в школе,
+      IsConsultation: false,
+      Teachers: [
+        Сусед-Виличинская Ю. С.
+      ],
+      Room: ауд. 311 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-28,
+      Start: 1:05 PM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Иванова Т. Н.
+      ]
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-28,
+      Start: 11:30 AM,
+      Subject: Информационные технологии в образовании,
+      IsConsultation: false,
+      Teachers: [
+        Борисова А. С.
+      ],
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-28,
+      Start: 11:30 AM,
+      Subject: Информационные технологии в образовании,
+      IsConsultation: false,
+      Teachers: [
+        Гончарова В. В.
+      ],
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-28,
+      Start: 2:40 PM,
+      Subject: Организация творческих проектов в школе,
+      IsConsultation: false,
+      Teachers: [
+        Сусед-Виличинская Ю. С.
+      ]
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1
+      ],
+      Date: 2026-12-29,
+      Start: 4:35 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Толкачёва К. Ю.
+      ],
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Грушова Л. Д.
+      ],
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1
+      ],
+      Date: 2026-12-29,
+      Start: 4:35 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Малышева К. И.
+      ],
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 4:35 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Грушова Л. Д.
+      ],
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Толкачёва К. Ю.
+      ],
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Малышева К. И.
+      ],
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Алексеевич Е. В.
+      ],
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Кац Я. С.
+      ],
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 6:10 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Грушова Л. Д.
+      ]
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 8:00 AM,
+      Subject: Безопасность жизнедеятельности человека,
+      IsConsultation: false,
+      Teachers: [
+        Кацнельсон Е. И.
+      ]
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 9:35 AM,
+      Subject: Теория музыки и сольфеджио,
+      IsConsultation: false,
+      Teachers: [
+        Оруп Т. В.
+      ],
+      Room: ауд. 315 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 9:35 AM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ],
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-30,
+      Start: 1:05 PM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ],
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 2:40 PM,
+      Subject: Изобразительное искусство и художественный труд,
+      IsConsultation: false,
+      Teachers: [
+        Белая В. И.
+      ]
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 11:30 AM,
+      Subject: Теория музыки и сольфеджио,
+      IsConsultation: false,
+      Teachers: [
+        Оруп Т. В.
+      ]
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-30,
+      Start: 2:40 PM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Позняк В. Е.
+      ]
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 4:35 PM,
+      Subject: Изобразительное искусство и художественный труд,
+      IsConsultation: false,
+      Teachers: [
+        Белая В. И.
+      ],
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2027-01-04,
+      Start: 2:40 PM,
+      Subject: Выразительное чтение,
+      IsConsultation: false,
+      Teachers: [
+        Карпенко Н. А.
+      ],
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2027-01-04,
+      Start: 11:30 AM,
+      Subject: Основы естествознания,
+      IsConsultation: false,
+      Teachers: [
+        Шаматульская Е. В.
+      ],
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2027-01-04,
+      Start: 1:05 PM,
+      Subject: Основы естествознания,
+      IsConsultation: false,
+      Teachers: [
+        Шаматульская Е. В.
+      ]
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2027-01-05,
+      Start: 8:00 AM,
+      Subject: Основы естествознания,
+      IsConsultation: false,
+      Teachers: [
+        Шаматульская Е. В.
+      ],
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2027-01-05,
+      Start: 9:35 AM,
+      Subject: Выразительное чтение,
+      IsConsultation: false,
+      Teachers: [
+        Карпенко Н. А.
+      ],
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2027-01-05,
+      Start: 9:35 AM,
+      Subject: Основы естествознания,
+      IsConsultation: false,
+      Teachers: [
+        Шаматульская Е. В.
+      ],
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2027-01-05,
+      Start: 11:30 AM,
+      Subject: Выразительное чтение,
+      IsConsultation: false,
+      Teachers: [
+        Карпенко Н. А.
+      ]
+    }
+  ]
+}

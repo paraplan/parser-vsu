@@ -14,20 +14,66 @@ which links to every faculty schedule page.
 
 1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and collects links to `.xlsx`/`.xls` files,
    detecting the form of study (by table column) and the document kind (by link text).
-2. Fetch — _work in progress_.
-3. Parse — _work in progress_.
+2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:
+   - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
+   - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
+   - `raw/manifest.json` keeps each URL's ETag and the history of its content hashes.
+3. **Parse** — one parser per layout; every faculty exports both from the same system:
+   - `TimetableSheet` — weekly class schedules: groups and lessons with time, type, teacher and room,
+     including part-time and the English-language schedules of the Faculty for Foreign Citizens;
+   - `AssessmentSheet` — credit, exam and coursework defense schedules: one cell per entry with
+     subject, teachers, room, start time and an optional note; consultations before exams are marked.
 
 ## Running
 
 ```bash
-dotnet test                                   # tests against saved pages, no network
-dotnet run --project src/Paraplan.Parsers.Vsu # live crawl of the site
+dotnet test                                    # tests against saved pages and files, no network
+dotnet run --project src/Paraplan.Parsers.Vsu  # crawl the site, fetch new files and parse everything
 ```
 
-Exit code `1` means at least one page failed to download or parse, or nothing was found.
+Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
+
+| Option | Description |
+|---|---|
+| `-d`, `--data <dir>` | Directory with downloaded files and the manifest. Default: `raw/` in the repository root. |
+| `--offline` | Parse the files downloaded by the last run, without going online. Handy when working on a parser. |
+| `-o`, `--output <file>` | Write the parsed data to a JSON file. |
+
+```bash
+dotnet run --project src/Paraplan.Parsers.Vsu -- --offline --output parsed.json
+```
+
+Exit code `1` means at least one page failed to download or parse, the parsed data is implausible, or nothing was found.
+
+## Testing
+
+Tests run against **fixtures**: frozen copies of real pages and files from the site in
+`tests/Paraplan.Parsers.Vsu.Tests/Fixtures/`. They never touch the network.
+
+- **Rule tests** check specific cases: a lesson for the whole group, a day spanning two rows, a legacy `.xls`, …
+- **Snapshot tests** ([Verify](https://github.com/VerifyTests/Verify)) compare the *whole* parse result of every
+  fixture with an approved snapshot in `tests/Paraplan.Parsers.Vsu.Tests/Snapshots/`. Fixtures never change,
+  so a snapshot changes only when the parser does — and the change is visible as a diff in the pull request.
+
+When a snapshot test fails, Verify writes a `*.received.txt` next to the `*.verified.txt` (and opens a diff tool
+locally). If the new result is right, accept it by renaming `.received.txt` to `.verified.txt`:
+
+```bash
+find tests -name "*.received.txt" -exec sh -c 'mv "$1" "${1%.received.txt}.verified.txt"' _ {} \;
+```
+
+Review every changed snapshot before committing: an unexpected change in a fixture you did not touch is a regression.
+
+**Adding a fixture:** copy the file from `raw/objects/…` into `Fixtures/`, add it to `SnapshotTests`, run the tests,
+review the received snapshot and accept it.
+
+Live data has no expected result, so instead of snapshots the program runs **plausibility checks**
+(`Plausibility`: lessons inside the week, start before end, non-empty schedules, …). Implausible data fails the run.
 
 ## CI
 
-- **CI** (`.github/workflows/ci.yml`) — builds and runs tests on every push to `master`/`dev` and on pull requests.
-- **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand;
-  a failed run means the site is unreachable or its layout has changed.
+- **CI** (`.github/workflows/ci.yml`) — builds and runs tests on every push to `master`/`dev` and on pull requests;
+  on failure, uploads the received snapshots as an artifact.
+- **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand,
+  uploading the parsed data as the `parsed` artifact;
+  a failed run means the site is unreachable, its layout has changed, or the parsed data is implausible.

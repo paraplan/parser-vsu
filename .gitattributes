@@ -1,0 +1,2 @@
+# Verify snapshots: same bytes on every OS, so diffs show only real changes.
+*.verified.txt text eol=lf working-tree-encoding=UTF-8
