@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Globalization;
 using ExcelDataReader.Exceptions;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
@@ -248,7 +247,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
     private static MergedSchedule Merge(IReadOnlyList<ParsedFile> parsed, DateOnly? from)
     {
         Stage(from is { } start
-            ? string.Create(CultureInfo.InvariantCulture, $"Merging files, from {start:yyyy-MM-dd} on")
+            ? $"Merging files, from {start:yyyy-MM-dd} on"
             : "Merging files, past included");
         var started = Stopwatch.GetTimestamp();
 
@@ -277,8 +276,8 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
     /// <summary>«850 ms» or «3.8 s».</summary>
     private static string Format(TimeSpan elapsed) =>
         elapsed.TotalSeconds < 1
-            ? string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalMilliseconds:0} ms")
-            : string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalSeconds:0.0} s");
+            ? $"{elapsed.TotalMilliseconds:0} ms"
+            : $"{elapsed.TotalSeconds:0.0} s";
 
     private static void Stage(string title)
     {

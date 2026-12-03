@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Parsing;
@@ -61,7 +60,7 @@ public static partial class Merger
         var decisions = new List<string>();
 
         foreach (var file in files.Where(f => f.FetchError is not null))
-            decisions.Add(Format($"«{file.File.Title}» could not be downloaded ({file.FetchError}); the version of {file.Published:yyyy-MM-dd} is used."));
+            decisions.Add($"«{file.File.Title}» could not be downloaded ({file.FetchError}); the version of {file.Published:yyyy-MM-dd} is used.");
 
         files = SeparateForeignStudents(files, decisions);
         var sources = files.DistinctBy(f => f.File.Url).ToDictionary(f => f.File.Url);
@@ -84,7 +83,7 @@ public static partial class Merger
             sessions = sessions.Where(s => s.Assessment.Date >= start).ToList();
 
             if (pastDays + pastSessions > 0)
-                decisions.Add(Format($"Skipped {pastDays} group days and {pastSessions} session entries before {start:yyyy-MM-dd}."));
+                decisions.Add($"Skipped {pastDays} group days and {pastSessions} session entries before {start:yyyy-MM-dd}.");
         }
 
         return new MergedSchedule(MergeGroups(files), merged, sessions, decisions);
@@ -294,7 +293,7 @@ public static partial class Merger
 
             var classes = sources[day.Source];
             var conflict =
-                Format($"{assessment.Group} {assessment.Date:yyyy-MM-dd} {assessment.Start:HH:mm}: ") +
+                $"{assessment.Group} {assessment.Date:yyyy-MM-dd} {assessment.Start:HH:mm}: " +
                 $"the session schedule says «{assessment.Subject}», the class schedule says «{clashing[0].Subject}»; ";
 
             if (file.Published - classes.Published >= SameTime)
@@ -349,12 +348,12 @@ public static partial class Merger
         }
 
         return string.Join(", ", ranges.Select(r => r.From == r.To
-            ? Format($"{r.From:yyyy-MM-dd}")
-            : Format($"{r.From:yyyy-MM-dd} – {r.To:yyyy-MM-dd}")));
+            ? $"{r.From:yyyy-MM-dd}"
+            : $"{r.From:yyyy-MM-dd} – {r.To:yyyy-MM-dd}"));
     }
 
     private static string Dates(IEnumerable<DateOnly> dates) =>
-        string.Join(", ", dates.Order().Select(d => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
+        string.Join(", ", dates.Order().Select(d => d.ToString("yyyy-MM-dd")));
 
     /// <summary>One entry per group name; class schedules describe groups best, then newer files.</summary>
     private static List<Group> MergeGroups(IReadOnlyList<ParsedFile> files) =>
@@ -382,11 +381,11 @@ public static partial class Merger
     private static bool SameSubject(string first, string second) =>
         string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
 
-    private static string Key(Lesson l) => Format(
-        $"{l.Number}|{l.Start:HH:mm}|{l.End:HH:mm}|{string.Join(',', l.Subgroups)}|{l.Audience}|{l.Subject}|{l.Type}|{l.Teacher}|{l.Room}");
+    private static string Key(Lesson l) =>
+        $"{l.Number}|{l.Start:HH:mm}|{l.End:HH:mm}|{string.Join(',', l.Subgroups)}|{l.Audience}|{l.Subject}|{l.Type}|{l.Teacher}|{l.Room}";
 
-    private static string Key(Assessment a) => Format(
-        $"{a.Group}|{a.Date:yyyy-MM-dd}|{a.Start:HH:mm}|{string.Join(',', a.Subgroups)}|{a.Subject.ToLowerInvariant()}|{a.IsConsultation}");
+    private static string Key(Assessment a) =>
+        $"{a.Group}|{a.Date:yyyy-MM-dd}|{a.Start:HH:mm}|{string.Join(',', a.Subgroups)}|{a.Subject.ToLowerInvariant()}|{a.IsConsultation}";
 
     private static IEnumerable<DateOnly> DatesBetween(DateOnly from, DateOnly to)
     {
@@ -406,5 +405,4 @@ public static partial class Merger
             : $"{who}, {when}: «{winner.File.Title}» over «{loser.File.Title}» ({reason}).";
     }
 
-    private static string Format(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
 }

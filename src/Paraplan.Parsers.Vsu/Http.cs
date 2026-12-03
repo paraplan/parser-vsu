@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.Extensions.Http.Resilience;
 using Polly;
 using Polly.Retry;
@@ -58,8 +57,6 @@ public static class Http
     {
         var url = args.Context.GetRequestMessage()?.RequestUri?.ToString() ?? "request";
         var reason = args.Outcome.Exception?.Message ?? $"HTTP {(int)args.Outcome.Result!.StatusCode}";
-        return string.Create(
-            CultureInfo.InvariantCulture,
-            $"{url}: {reason}, retry {args.AttemptNumber + 1} of {MaxRetries} in {args.RetryDelay.TotalSeconds:0.0} s");
+        return $"{url}: {reason}, retry {args.AttemptNumber + 1} of {MaxRetries} in {args.RetryDelay.TotalSeconds:0.0} s";
     }
 }

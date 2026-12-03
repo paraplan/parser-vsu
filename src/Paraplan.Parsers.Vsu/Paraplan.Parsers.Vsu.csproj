@@ -7,6 +7,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Paraplan.Parsers.Vsu</RootNamespace>
     <Version>0.1.0</Version>
+    <!--
+      Dates, times and numbers read and print the same on every machine: «09:25», «3.8 s», «2026-12-03»,
+      whatever the system language. Cyrillic case-insensitive matching does not depend on it.
+    -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
   <ItemGroup>

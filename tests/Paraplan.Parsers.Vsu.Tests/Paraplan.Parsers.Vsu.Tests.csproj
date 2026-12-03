@@ -7,6 +7,8 @@
     <IsPackable>false</IsPackable>
     <!-- xUnit v3 test projects are executables. -->
     <OutputType>Exe</OutputType>
+    <!-- Like the parser itself, so test results do not depend on the system language. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
   <ItemGroup>
