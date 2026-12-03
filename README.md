@@ -70,6 +70,11 @@ dotnet test                                    # tests against saved pages and f
 dotnet run --project src/Paraplan.Parsers.Vsu  # crawl the site, fetch new files and parse everything
 ```
 
+At a terminal the run shows progress bars, a table of files per page and the merge decisions grouped by what needs
+a look first (`TerminalView`, built on [Spectre.Console](https://spectreconsole.net)). In CI and pipes it writes
+plain lines instead (`PlainView`), with errors as `ERROR …` on stderr and, in GitHub Actions, as annotations.
+`Pipeline` itself never writes to the console: it tells an `IView` what happened.
+
 Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
 
 | Option | Description |
@@ -78,6 +83,7 @@ Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
 | `--offline` | Parse the files downloaded by the last run, without going online. Handy when working on a parser. |
 | `--include-past` | Keep the past. By default the output starts yesterday, so today is never cut off. |
 | `-o`, `--output <file>` | Write the merged schedule (and where it came from) to a JSON file. |
+| `--plain` | Plain lines instead of progress bars and tables. The default when the output is not a terminal (CI, pipes). |
 
 ```bash
 dotnet run --project src/Paraplan.Parsers.Vsu -- --offline --output parsed.json

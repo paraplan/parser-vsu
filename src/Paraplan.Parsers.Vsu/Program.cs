@@ -1,5 +1,8 @@
 using System.CommandLine;
+using System.Text;
 using Paraplan.Parsers.Vsu;
+using Paraplan.Parsers.Vsu.Views;
+using Spectre.Console;
 
 var data = new Option<DirectoryInfo>("--data", "-d")
 {
@@ -22,19 +25,32 @@ var output = new Option<FileInfo?>("--output", "-o")
     Description = "Write the parsed data to this JSON file.",
 };
 
+var plain = new Option<bool>("--plain")
+{
+    Description = "Plain lines instead of progress bars and tables. The default when the output is not a terminal.",
+};
+
 var root = new RootCommand("Downloads and parses the schedules of Vitebsk State University (vsu.by).")
 {
     data,
     offline,
     includePast,
     output,
+    plain,
 };
 
 root.SetAction((result, cancellationToken) =>
 {
-    Banner.Print();
+    // Box drawing and Cyrillic need UTF-8; some terminals (e.g. on Windows) default to another encoding.
+    Console.OutputEncoding = Encoding.UTF8;
+
+    // Progress bars and tables only where a person watches: CI logs and pipes get plain lines.
+    IView view = result.GetValue(plain) || !AnsiConsole.Profile.Capabilities.Interactive
+        ? new PlainView()
+        : new TerminalView();
+
     var pipeline = new Pipeline(
-        result.GetValue(data)!, result.GetValue(offline), result.GetValue(includePast), result.GetValue(output));
+        view, result.GetValue(data)!, result.GetValue(offline), result.GetValue(includePast), result.GetValue(output));
     return pipeline.RunAsync(cancellationToken);
 });
 
