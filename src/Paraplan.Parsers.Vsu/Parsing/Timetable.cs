@@ -26,7 +26,7 @@ public sealed record Group(
 /// <param name="Subgroups">Subgroups that attend; all of them when the class is for the whole group.</param>
 /// <param name="Number">Class number within the day («пара»).</param>
 /// <param name="Type">
-/// Abbreviation from the parentheses after the subject: «Лек», «ПЗ», «Лаб», «Зач», «Экз», «lecture», …
+/// From the parentheses after the subject, in any spelling: «(Лек)», «(лек)», «(lecture)» are all <see cref="LessonType.Lecture"/>.
 /// Null when there is none, e.g. «Кураторский час».
 /// </param>
 /// <param name="Room">For example, «ауд. 210 (ПФ)» or «Academic building No. 2, room 111 (Chekhov street 11/44)».</param>
@@ -42,7 +42,7 @@ public sealed record Lesson(
     TimeOnly Start,
     TimeOnly End,
     string Subject,
-    string? Type,
+    LessonType? Type,
     string? Teacher,
     string? Room,
     string? Audience = null);

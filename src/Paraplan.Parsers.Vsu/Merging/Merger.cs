@@ -41,16 +41,6 @@ public static partial class Merger
     /// <summary>Versions published this close to each other cannot be told apart by age.</summary>
     private static readonly TimeSpan SameTime = TimeSpan.FromHours(1);
 
-    /// <summary>Lesson types the session schedules also cover, in Russian and English files.</summary>
-    private static readonly Dictionary<string, Slot> SlotTypes = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["Зач"] = Slot.Credit,
-        ["credit"] = Slot.Credit,
-        ["Экз"] = Slot.Exam,
-        ["exam"] = Slot.Exam,
-        ["Конс"] = Slot.Consultation,
-        ["consultation"] = Slot.Consultation,
-    };
 
     /// <param name="from">Drop everything before this day; null keeps the past.</param>
     public static MergedSchedule Merge(IReadOnlyList<ParsedFile> files, DateOnly? from = null)
@@ -236,7 +226,7 @@ public static partial class Merger
             var newest = subject.MaxBy(e => e.File.Published);
             var dates = subject.Select(e => e.Entry.Assessment.Date).ToHashSet();
             var moved = new List<DateOnly>();
-            string? type = null;
+            LessonType? type = null;
 
             foreach (var key in daysOfGroup[group])
             {
@@ -245,7 +235,7 @@ public static partial class Merger
                     continue;
 
                 bool IsStale(Lesson l) =>
-                    l.Type is { } t && SlotTypes.TryGetValue(t, out var lessonSlot) && lessonSlot == slot &&
+                    l.Type is { } t && SlotOf(t) == slot &&
                     SameSubject(l.Subject, newest.Entry.Assessment.Subject);
 
                 var stale = day.Lessons.FirstOrDefault(IsStale);
@@ -325,6 +315,15 @@ public static partial class Merger
 
     /// <summary>What a session entry is, in the terms of a class schedule's lesson type.</summary>
     private enum Slot { Credit, Exam, Consultation }
+
+    /// <summary>Lesson types the session schedules also cover.</summary>
+    private static Slot? SlotOf(LessonType type) => type switch
+    {
+        LessonType.Credit => Slot.Credit,
+        LessonType.Exam => Slot.Exam,
+        LessonType.Consultation => Slot.Consultation,
+        _ => null,
+    };
 
     private static Slot? SlotOf(SessionEntry entry) =>
         entry.Kind == AssessmentKind.Defense ? null

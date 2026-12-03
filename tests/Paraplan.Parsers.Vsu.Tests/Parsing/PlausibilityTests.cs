@@ -53,5 +53,5 @@ public class PlausibilityTests
     private static readonly Group Preschool = new("26ДО1д", StudyForm.FullTime, 1, "Дошкольное образование", ["26ДО1д_1"]);
 
     private static Lesson LessonOn(DateOnly date, TimeOnly start, TimeOnly end) =>
-        new("26ДО1д", ["26ДО1д_1"], date, 1, start, end, "Педагогика", "Лек", "Слепцова Л. Ю.", "ауд. 210 (ПФ)");
+        new("26ДО1д", ["26ДО1д_1"], date, 1, start, end, "Педагогика", LessonType.Lecture, "Слепцова Л. Ю.", "ауд. 210 (ПФ)");
 }

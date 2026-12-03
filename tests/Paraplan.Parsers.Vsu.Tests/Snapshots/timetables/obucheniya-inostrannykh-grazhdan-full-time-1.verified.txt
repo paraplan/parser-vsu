@@ -64,7 +64,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Mathemathical analysis,
-      Type: practical class,
+      Type: Practice,
       Teacher: Borodich S. M.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -78,7 +78,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Fundamentals of software engineering,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Zhuk T. D.,
       Room: Academic building No. 1, room 408 (33 Moskovsky Avenue)
     },
@@ -93,7 +93,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Musical compositions analysis,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Sharando I. L.,
       Room: Academic building No. 2, room 315 (Chekhov street 11/44)
     },
@@ -107,7 +107,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Fundamentals of software engineering,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Zhuk T. D.,
       Room: Academic building No. 1, room 406 (33 Moskovsky Avenue)
     },
@@ -122,7 +122,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Criminal law (general part),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 141 (33 Moskovsky Avenue)
     },
@@ -136,7 +136,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Academic painting,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Bogdanova Yu. A.,
       Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
     },
@@ -150,7 +150,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Academic drawing,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kuzmich D. N.,
       Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
     },
@@ -165,7 +165,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Harmony and polyphony,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Hodchenkova-Dubina O. V.,
       Room: Academic building No. 2, room 206 (Chekhov street 11/44)
     },
@@ -180,7 +180,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Civil law (part 1),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Borbotko P. V.,
       Room: Academic building No. 1, room 616 (33 Moskovsky Avenue)
     },
@@ -194,7 +194,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Academic painting,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Bogdanova Yu. A.,
       Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
     },
@@ -208,7 +208,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Academic drawing,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kuzmich D. N.,
       Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
     },
@@ -223,7 +223,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Harmony and polyphony,
-      Type: practical class,
+      Type: Practice,
       Teacher: Hodchenkova-Dubina O. V.,
       Room: Academic building No. 2, room 213 (Chekhov street 11/44)
     },
@@ -238,7 +238,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Civil law (part 2),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Borbotko P. V.,
       Room: Academic building No. 1, room 616 (33 Moskovsky Avenue)
     },
@@ -252,7 +252,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Academic drawing,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kuzmich D. N.,
       Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
     },
@@ -266,7 +266,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Academic painting,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Bogdanova Yu. A.,
       Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
     },
@@ -281,7 +281,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Methods of musical education,
-      Type: practical class,
+      Type: Practice,
       Teacher: Krivets A. A.,
       Room: Academic building No. 2, room 111 (Chekhov street 11/44)
     },
@@ -295,7 +295,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Academic drawing,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kuzmich D. N.,
       Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
     },
@@ -309,7 +309,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Academic painting,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Bogdanova Yu. A.,
       Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
     },
@@ -324,7 +324,7 @@
       Start: 08:00,
       End: 09:25,
       Subject: Pedagogy,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Amasovich N. V.,
       Room: Academic building No. 2, room 305 (Chekhov street 11/44)
     },
@@ -338,7 +338,7 @@
       Start: 08:00,
       End: 09:25,
       Subject: Algebra and number theory,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Grinevskaya A. A.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -352,7 +352,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Color science and coloristics,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
     },
@@ -367,7 +367,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Musical and pedagogical design,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Malashenko Ya. N.,
       Room: Academic building No. 2, room 304 (Chekhov street 11/44)
     },
@@ -381,7 +381,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Philosophy,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Golubev V. A.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -395,7 +395,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Discrete mathematics,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Osipov A. V.,
       Room: Academic building No. 1, room 124 (33 Moskovsky Avenue)
     },
@@ -409,7 +409,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Plastic modeling,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Zhuk E. Yu.,
       Room: Academic building No. 1, room 306 (33 Moskovsky Avenue)
     },
@@ -424,7 +424,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Fundamentals of psychology and pedagogy,
-      Type: practical class,
+      Type: Practice,
       Teacher: Shved M. V.,
       Room: Academic building No. 2, room 205 (Chekhov street 11/44)
     },
@@ -451,7 +451,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Databases,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Molodechkin N. A.,
       Room: Academic building No. 1, room 321 (33 Moskovsky Avenue)
     },
@@ -466,7 +466,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Professional culture of a specialist,
-      Type: practical class,
+      Type: Practice,
       Teacher: Sorotokina E. V.,
       Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
     },
@@ -481,7 +481,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Choral class,
-      Type: practical class,
+      Type: Practice,
       Teacher: Orup T. V.,
       Room: Academic building No. 2, room 212 (Chekhov street 11/44)
     },
@@ -495,7 +495,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Analytical geometry,
-      Type: practical class,
+      Type: Practice,
       Teacher: Podoksenov M. N.,
       Room: Academic building No. 1, room 618 (33 Moskovsky Avenue)
     },
@@ -509,7 +509,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Fundamentals of business and law in the field of information and communication technologies,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Pavlysh E. V.,
       Room: Academic building No. 1, room 301 (33 Moskovsky Avenue)
     },
@@ -524,7 +524,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Constitutional law,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Rayemskaya E. D.,
       Room: Academic building No. 1, room 521 (33 Moskovsky Avenue)
     },
@@ -538,7 +538,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Databases,
-      Type: credit,
+      Type: Credit,
       Teacher: Molodechkin N. A.,
       Room: Academic building No. 1, room 313 (33 Moskovsky Avenue)
     },
@@ -553,7 +553,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Court organization,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Stryk P. A.,
       Room: Academic building No. 1, room 320 (33 Moskovsky Avenue)
     },
@@ -567,7 +567,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -582,7 +582,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Civil law (part 1),
-      Type: practical class,
+      Type: Practice,
       Teacher: Borbotko P. V.,
       Room: Academic building No. 1, room 630 (33 Moskovsky Avenue)
     },
@@ -596,7 +596,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Computer techology in design-engineering,
-      Type: practical class,
+      Type: Practice,
       Teacher: Sergeeva A. A.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -611,7 +611,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Professional culture of a specialist,
-      Type: credit,
+      Type: Credit,
       Teacher: Semenova N. S.,
       Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
     },
@@ -625,7 +625,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Computer techology in design-engineering,
-      Type: practical class,
+      Type: Practice,
       Teacher: Sergeeva A. A.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -640,7 +640,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Professional culture of a specialist,
-      Type: credit,
+      Type: Credit,
       Teacher: Sorotokina E. V.,
       Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
     },
@@ -654,7 +654,7 @@
       Start: 08:00,
       End: 09:25,
       Subject: Algebra and number theory,
-      Type: practical class,
+      Type: Practice,
       Teacher: Grinevskaya A. A.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -668,7 +668,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Plastic anatomy,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Lollini A. D.,
       Room: Academic building No. 4, room 311 (33-2 Moskovsky Avenue)
     },
@@ -682,7 +682,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Composition,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 4, room 403 (33-2 Moskovsky Avenue)
     },
@@ -696,7 +696,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Discrete mathematics and mathematical logic,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Osipov A. V.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -710,7 +710,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Physics,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Sapelko T. I.,
       Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
     },
@@ -724,7 +724,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Fundamentals of construction,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Gluschuk D. P.,
       Room: Academic building No. 4, room 313 (33-2 Moskovsky Avenue)
     },
@@ -738,7 +738,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Plastic anatomy,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Lollini A. D.,
       Room: Academic building No. 4, room 410 (33-2 Moskovsky Avenue)
     },
@@ -753,7 +753,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Working with gifted students,
-      Type: practical class,
+      Type: Practice,
       Teacher: Bumazhenko N. I.,
       Room: Academic building No. 2, room 213 (Chekhov street 11/44)
     },
@@ -767,7 +767,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Philosophy,
-      Type: practical class,
+      Type: Practice,
       Teacher: Golubev V. A.,
       Room: Academic building No. 1, room 523 (33 Moskovsky Avenue)
     },
@@ -781,7 +781,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Business foreign language,
-      Type: practical class,
+      Type: Practice,
       Teacher: Ballo Yu. A.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -795,7 +795,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Plastic anatomy,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Lollini A. D.,
       Room: Academic building No. 4, room 313 (33-2 Moskovsky Avenue)
     },
@@ -809,7 +809,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -824,7 +824,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: A workshop on the musical and pedagogical repertoire,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Sharando I. L.,
       Room: Academic building No. 2, room 315 (Chekhov street 11/44)
     },
@@ -838,7 +838,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Mathematical logic,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Osipov A. V.,
       Room: Academic building No. 1, room 138 (33 Moskovsky Avenue)
     },
@@ -852,7 +852,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Composition,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 4, room 303 (33-2 Moskovsky Avenue)
     },
@@ -866,7 +866,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Plastic anatomy,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Lollini A. D.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -881,7 +881,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Working with gifted students,
-      Type: credit,
+      Type: Credit,
       Teacher: Bumazhenko N. I.,
       Room: Academic building No. 2, room 211 (Chekhov street 11/44)
     },
@@ -895,7 +895,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Web technologies,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Stolyarenko A. Yu.,
       Room: Academic building No. 1, room 309 (33 Moskovsky Avenue)
     },
@@ -910,7 +910,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Audiovisual technology in music education,
-      Type: credit,
+      Type: Credit,
       Teacher: Hodchenkova-Dubina O. V.,
       Room: Academic building No. 2, room 211 (Chekhov street 11/44)
     },
@@ -925,7 +925,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Criminal law (general part),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
     },
@@ -940,7 +940,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Criminal law (special part),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
     },
@@ -954,7 +954,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Composition,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 4, room 109 (33-2 Moskovsky Avenue)
     },
@@ -969,7 +969,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Choral class,
-      Type: practical class,
+      Type: Practice,
       Teacher: Orup T. V.,
       Room: Academic building No. 2, room 313 (Chekhov street 11/44)
     },
@@ -984,7 +984,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Intellectual property law,
-      Type: practical class,
+      Type: Practice,
       Teacher: Moroz N. V.,
       Room: Academic building No. 1, room 213 (33 Moskovsky Avenue)
     },
@@ -1026,7 +1026,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Russian as a foreign language,
-      Type: practical class,
+      Type: Practice,
       Teacher: Denisenko T. S.,
       Room: Academic building No. 2a, room 5 (25/15 Suvorova street)
     },
@@ -1067,7 +1067,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -1081,7 +1081,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Composition,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
     },
@@ -1095,7 +1095,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: History of the Belarusian statehood,
-      Type: practical class,
+      Type: Practice,
       Teacher: Lyubchenko O. A.,
       Room: Academic building No. 1, room 309 (33 Moskovsky Avenue)
     },
@@ -1110,7 +1110,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Constitutional law,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Rayemskaya E. D.,
       Room: Academic building No. 1, room 617 (33 Moskovsky Avenue)
     },
@@ -1124,7 +1124,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -1138,7 +1138,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Fundamentals of construction,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Gluschuk D. P.,
       Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
     },
@@ -1152,7 +1152,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Physics,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Sapelko T. I.,
       Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
     },
@@ -1167,7 +1167,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Criminal law (special part),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
     },
@@ -1181,7 +1181,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Computer techology in design-engineering,
-      Type: practical class,
+      Type: Practice,
       Teacher: Sergeeva A. A.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -1195,7 +1195,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Computer techology in design-engineering,
-      Type: practical class,
+      Type: Practice,
       Teacher: Sergeeva A. A.,
       Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
     },
@@ -1209,7 +1209,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Mathemathical analysis,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Borodich S. M.,
       Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
     },
@@ -1223,7 +1223,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Fundamentals of software engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Zhuk T. D.,
       Room: Academic building No. 1, room 313 (33 Moskovsky Avenue)
     },
@@ -1237,7 +1237,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Plastic modeling,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Zhuk E. Yu.,
       Room: Academic building No. 4, room 410 (33-2 Moskovsky Avenue)
     },
@@ -1251,7 +1251,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 4, room 408 (33-2 Moskovsky Avenue)
     },
@@ -1265,7 +1265,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Fundamentals and methodologies of programming,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Soldatov D. A.,
       Room: Academic building No. 1, room 301 (33 Moskovsky Avenue)
     },
@@ -1279,7 +1279,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Russian as a foreign language,
-      Type: practical class,
+      Type: Practice,
       Teacher: Nevedomskaya O. V.,
       Room: Academic building No. 1, room 213 (33 Moskovsky Avenue)
     },
@@ -1293,7 +1293,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Color science and coloristics,
-      Type: practical class,
+      Type: Practice,
       Teacher: Baglay A. A.,
       Room: Academic building No. 1, room 321 (33 Moskovsky Avenue)
     },
@@ -1307,7 +1307,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Design-engineering,
-      Type: laboratory,
+      Type: Lab,
       Teacher: Kolyazhnova P. V.,
       Room: Academic building No. 1, reading hall (33 Moskovsky Avenue)
     },
@@ -1322,7 +1322,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Choral class,
-      Type: practical class,
+      Type: Practice,
       Teacher: Orup T. V.,
       Room: Academic building No. 2, room 320 (Chekhov street 11/44)
     },
@@ -1336,7 +1336,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Discrete mathematics and mathematical logic,
-      Type: practical class,
+      Type: Practice,
       Teacher: Osipov A. V.,
       Room: Academic building No. 1, room 517 (33 Moskovsky Avenue)
     },
@@ -1350,7 +1350,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Russian as a foreign language,
-      Type: practical class,
+      Type: Practice,
       Teacher: Nevedomskaya O. V.,
       Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
     },
@@ -1365,7 +1365,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Sociology of law,
-      Type: practical class,
+      Type: Practice,
       Teacher: Shashkova A. A.,
       Room: Academic building No. 1, room 521 (33 Moskovsky Avenue)
     },
@@ -1380,7 +1380,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Court organization,
-      Type: lecture,
+      Type: Lecture,
       Teacher: Stryk P. A.,
       Room: Academic building No. 1, room 533 (33 Moskovsky Avenue)
     },
@@ -1395,7 +1395,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Criminal law (general part),
-      Type: lecture,
+      Type: Lecture,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
     },
@@ -1410,7 +1410,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Criminal law (general part),
-      Type: practical class,
+      Type: Practice,
       Teacher: Shloma V. V.,
       Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
     }

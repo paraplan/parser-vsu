@@ -106,9 +106,9 @@ public sealed record DuplicateEntries(int Count) : Decision
 /// A newer session schedule put an exam, credit test or consultation on other days than the class schedule:
 /// the class schedule's ones were dropped.
 /// </summary>
-/// <param name="Type">The lesson type in the class schedule: «Экз», «Зач», «Конс».</param>
+/// <param name="Type">The lesson type in the class schedule: an exam, a credit test or a consultation.</param>
 public sealed record Rescheduled(
-    string Group, string Subject, string? Type, AssessmentKind Kind,
+    string Group, string Subject, LessonType? Type, AssessmentKind Kind,
     IReadOnlyList<DateOnly> From, IReadOnlyList<DateOnly> To, FileRef Source) : Decision
 {
     public override string Text =>

@@ -24,7 +24,7 @@ internal static partial class ClassCell
     /// <param name="Audience">
     /// The part of the group the class is for, as the cell says: «нем», «англ, подгр. 2», «подгр. 6»; null for everyone.
     /// </param>
-    public sealed record Part(string Subject, string? Type, string? Audience, string? Teacher, string? Room);
+    public sealed record Part(string Subject, LessonType? Type, string? Audience, string? Teacher, string? Room);
 
     public static IReadOnlyList<Part> Read(string subject, string teacher, string room)
     {
@@ -77,15 +77,31 @@ internal static partial class ClassCell
     }
 
     /// <summary>
-    /// «Педагогика (Лек)» → («Педагогика», «Лек», null); «Основы ИТ (лаб., подгр1)» → («Основы ИТ», «лаб», «подгр. 1»).
-    /// Parentheses with a dot inside a word belong to the subject: «Физ.культура(спец.группа)».
+    /// Finds the parentheses with the type, wherever they are, by the type itself rather than by position:
+    /// <code>
+    /// Педагогика (Лек)                          → «Педагогика», Lecture
+    /// Основы ИТ (лаб., подгр1)                  → «Основы ИТ», Lab, «подгр. 1»
+    /// Иностранный язык (ПЗ) (англ. яз.)         → «Иностранный язык (англ. яз.)», Practice
+    /// Иностранный язык (английский) (ПЗ)        → «Иностранный язык (английский)», Practice
+    /// Физ.культура(спец.группа)                 → «Физ.культура(спец.группа)», no type
+    /// </code>
+    /// Other parentheses stay in the subject: they tell what is studied («англ. яз.»), not who attends.
+    /// Who attends is what follows the type after a comma.
     /// </summary>
-    private static (string Subject, string? Type, string? Audience) SplitType(string text) =>
-        SubjectWithType().Match(text) is { Success: true } match
-            ? (Text.Clean(match.Groups["subject"].Value),
-               Text.Clean(match.Groups["type"].Value),
-               NullIfEmpty(Audience(match.Groups["audience"].Value)))
-            : (Text.Clean(text), null, null);
+    private static (string Subject, LessonType? Type, string? Audience) SplitType(string text)
+    {
+        foreach (var parentheses in Parentheses().Matches(text).Reverse())
+        {
+            var tokens = parentheses.Groups["inner"].Value.Split(',', StringSplitOptions.TrimEntries);
+            if (LessonTypes.Parse(tokens[0]) is not { } type)
+                continue;
+
+            var subject = text.Remove(parentheses.Index, parentheses.Length);
+            return (Text.Clean(subject), type, NullIfEmpty(Audience(string.Join(", ", tokens.Skip(1)))));
+        }
+
+        return (Text.Clean(text), null, null);
+    }
 
     /// <summary>«англ, подгр3» → «англ, подгр. 3»; «6 подгр» → «подгр. 6»: the same subgroup always reads the same way.</summary>
     private static string Audience(string text) =>
@@ -142,9 +158,9 @@ internal static partial class ClassCell
 
     private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
-    // «(Лек)», «(лаб., подгр1)», «(ПЗ, англ, подгр3)»: a type of one word or phrase without dots inside, then who attends.
-    [GeneratedRegex(@"^(?<subject>.*?)\s*\((?<type>[^(),.]+)\.?\s*(?:,\s*(?<audience>[^()]*))?\)$")]
-    private static partial Regex SubjectWithType();
+    // Innermost parentheses: «(Лек)», «(лаб., подгр1)», «(англ. яз.)».
+    [GeneratedRegex(@"\((?<inner>[^()]*)\)")]
+    private static partial Regex Parentheses();
 
     [GeneratedRegex(@"\((?<inner>[^()]*)\)\s*$")]
     private static partial Regex LastParentheses();

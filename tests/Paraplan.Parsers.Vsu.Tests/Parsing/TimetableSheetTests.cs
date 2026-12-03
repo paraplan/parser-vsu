@@ -100,7 +100,7 @@ public class TimetableSheetTests
         Assert.Equal(new TimeOnly(8, 0), lesson.Start);
         Assert.Equal(new TimeOnly(9, 25), lesson.End);
         Assert.Equal("Дошкольная педагогика", lesson.Subject);
-        Assert.Equal("Лек", lesson.Type);
+        Assert.Equal(LessonType.Lecture, lesson.Type);
         Assert.Equal("Слепцова Л. Ю.", lesson.Teacher);
         Assert.Equal("ауд. 210 (ПФ)", lesson.Room);
     }
@@ -149,7 +149,7 @@ public class TimetableSheetTests
         Assert.Equal(new DateOnly(2026, 11, 30), timetable.From);
         Assert.Equal("Design of object-spatial environment", timetable.Groups[0].Specialty);
 
-        var lesson = timetable.Lessons.First(l => l.Type == "lecture");
+        var lesson = timetable.Lessons.First(l => l.Type == LessonType.Lecture);
         Assert.Equal(new DateOnly(2026, 11, 30), lesson.Date);
         Assert.Equal("26ПИнж1д_АНГЛ", lesson.Group);
         Assert.Equal("Fundamentals of software engineering", lesson.Subject);
@@ -222,14 +222,39 @@ public class TimetableSheetTests
         Assert.Equal(new DateOnly(2026, 12, 1), Assert.Single(timetable.Lessons).Date);
     }
 
+    [Theory]
+    [InlineData("Педагогика (Лек)", "Педагогика", LessonType.Lecture)]
+    [InlineData("Педагогика (лек)", "Педагогика", LessonType.Lecture)]
+    [InlineData("Pedagogy (lecture)", "Pedagogy", LessonType.Lecture)]
+    [InlineData("Генетика (Зачет)", "Генетика", LessonType.Credit)]
+    [InlineData("Основы ИТ (лаб.)", "Основы ИТ", LessonType.Lab)]
+    [InlineData("Иностранный язык (ПЗ) (англ. яз.)", "Иностранный язык (англ. яз.)", LessonType.Practice)] // What is studied, not who.
+    [InlineData("Иностранный язык (английский) (ПЗ)", "Иностранный язык (английский)", LessonType.Practice)]
+    public void Reads_the_type_in_any_spelling_and_place(string cell, string subject, LessonType type)
+    {
+        var lesson = Assert.Single(OneClass(cell, "Слепцова Л. Ю.", "ауд. 210"));
+
+        Assert.Equal((subject, (LessonType?)type, (string?)null), (lesson.Subject, lesson.Type, lesson.Audience));
+    }
+
+    [Theory]
+    [InlineData("Физ.культура(спец.группа)")]
+    [InlineData("Кураторский час")]
+    public void Leaves_parentheses_that_are_not_a_type_in_the_subject(string cell)
+    {
+        var lesson = Assert.Single(OneClass(cell, "Слепцова Л. Ю.", "ауд. 210"));
+
+        Assert.Equal((cell, (LessonType?)null), (lesson.Subject, lesson.Type));
+    }
+
     [Fact]
     public void Splits_alternatives_in_parentheses_into_parts_of_the_group()
     {
         var lessons = OneClass("Иностранный язык (ПЗ, англ1 / фр)", "Балло Ю.А. / Дорофеенко М. Л.", "ауд. 535 / ауд. Периодика (холл)");
 
         Assert.Collection(lessons,
-            l => Assert.Equal(("Иностранный язык", "ПЗ", "англ1", "Балло Ю. А.", "ауд. 535"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
-            l => Assert.Equal(("Иностранный язык", "ПЗ", "фр", "Дорофеенко М. Л.", "ауд. Периодика (холл)"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
+            l => Assert.Equal(("Иностранный язык", (LessonType?)LessonType.Practice, "англ1", "Балло Ю. А.", "ауд. 535"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
+            l => Assert.Equal(("Иностранный язык", (LessonType?)LessonType.Practice, "фр", "Дорофеенко М. Л.", "ауд. Периодика (холл)"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
     }
 
     [Fact]
@@ -239,8 +264,8 @@ public class TimetableSheetTests
             "Иностранный язык (пз, нем) /Основы информационных технологий (Лаб, подгр2)", "Турковская Е.В. / Молодечкина А. А.", "ауд. 302");
 
         Assert.Collection(lessons,
-            l => Assert.Equal(("Иностранный язык", "пз", "нем", "Турковская Е. В.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
-            l => Assert.Equal(("Основы информационных технологий", "Лаб", "подгр. 2", "Молодечкина А. А.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
+            l => Assert.Equal(("Иностранный язык", (LessonType?)LessonType.Practice, "нем", "Турковская Е. В.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)),
+            l => Assert.Equal(("Основы информационных технологий", (LessonType?)LessonType.Lab, "подгр. 2", "Молодечкина А. А.", "ауд. 302"), (l.Subject, l.Type, l.Audience, l.Teacher, l.Room)));
     }
 
     [Theory]

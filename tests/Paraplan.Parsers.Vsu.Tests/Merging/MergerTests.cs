@@ -89,7 +89,7 @@ public class MergerTests
     [Fact]
     public void Drops_session_entry_that_is_already_a_class()
     {
-        var classes = Synthetic("week.xlsx", Monday, Lesson("Криминология", "Экз"));
+        var classes = Synthetic("week.xlsx", Monday, Lesson("Криминология", LessonType.Exam));
         var exams = Session("exams.xlsx", Monday.AddDays(2), Entry("Криминология", ["26ДО1д_1", "26ДО1д_2"]));
 
         var merged = Merger.Merge([classes, exams]);
@@ -113,18 +113,18 @@ public class MergerTests
         var merged = Merger.Merge([week21, week28, credits, exams]);
 
         var lessons = merged.Days.Where(d => d.Group == "23Пр2з").SelectMany(d => d.Lessons).ToList();
-        Assert.DoesNotContain(lessons, l => l.Subject == "Спортивное право" && l.Type == "Зач");
-        Assert.DoesNotContain(lessons, l => l.Subject == "Международное частное право" && l.Type is "Экз" or "Конс");
-        Assert.Contains(lessons, l => l.Subject == "Спортивное право" && l.Type == "Куср"); // Not a session entry.
+        Assert.DoesNotContain(lessons, l => l.Subject == "Спортивное право" && l.Type == LessonType.Credit);
+        Assert.DoesNotContain(lessons, l => l.Subject == "Международное частное право" && l.Type is LessonType.Exam or LessonType.Consultation);
+        Assert.Contains(lessons, l => l.Subject == "Спортивное право" && l.Type == LessonType.Coursework); // Not a session entry.
 
         var sessions = merged.Sessions.Where(s => s.Assessment.Group == "23Пр2з").ToList();
         Assert.Contains(sessions, s => s.Assessment is { Subject: "Спортивное право", Date.Day: 28 });
         Assert.Contains(sessions, s => s.Assessment is { Subject: "Международное частное право", Date.Day: 19, IsConsultation: false });
 
         Assert.Contains(merged.Decisions, d =>
-            d is Rescheduled { Group: "23Пр2з", Subject: "Спортивное право", Type: "Зач", Kind: AssessmentKind.Credit } moved &&
+            d is Rescheduled { Group: "23Пр2з", Subject: "Спортивное право", Type: LessonType.Credit, Kind: AssessmentKind.Credit } moved &&
             moved.From.SequenceEqual([new DateOnly(2026, 12, 21)]) && moved.To.SequenceEqual([new DateOnly(2026, 12, 28)]));
-        Assert.Contains(merged.Decisions, d => d.Text.StartsWith("23Пр2з: «Спортивное право» (Зач) moved from 2026-12-21 to 2026-12-28"));
+        Assert.Contains(merged.Decisions, d => d.Text.StartsWith("23Пр2з: «Спортивное право» (Credit) moved from 2026-12-21 to 2026-12-28"));
     }
 
     [Fact]
@@ -149,7 +149,7 @@ public class MergerTests
     [Fact]
     public void Older_session_schedule_moves_nothing()
     {
-        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Криминология", "Экз"));
+        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Криминология", LessonType.Exam));
         var exams = Session("exams.xlsx", Monday, Entry("Криминология", ["26ДО1д_1", "26ДО1д_2"], Day.AddDays(3)));
 
         var merged = Merger.Merge([classes, exams]);
@@ -161,7 +161,7 @@ public class MergerTests
     [Fact]
     public void Newer_class_schedule_wins_a_conflict()
     {
-        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Международное частное право", "Экз"));
+        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Международное частное право", LessonType.Exam));
         var exams = Session("exams.xlsx", Monday, Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
 
         var merged = Merger.Merge([classes, exams]);
@@ -195,7 +195,7 @@ public class MergerTests
     [Fact]
     public void Keeps_session_entry_for_another_subgroup()
     {
-        var classes = Synthetic("week.xlsx", Monday, Lesson("Иностранный язык", "ПЗ", ["26ДО1д_2"]));
+        var classes = Synthetic("week.xlsx", Monday, Lesson("Иностранный язык", LessonType.Practice, ["26ДО1д_2"]));
         var exams = Session("exams.xlsx", Monday, Entry("Лыжный спорт", ["26ДО1д_1"]));
 
         Assert.Single(Merger.Merge([classes, exams]).Sessions);
@@ -249,7 +249,7 @@ public class MergerTests
             new AssessmentSchedule("Педагогический", StudyForm.FullTime, AssessmentKind.Exam, "РАСПИСАНИЕ ЭКЗАМЕНОВ", [TestGroup], entries),
             [], null);
 
-    private static Lesson Lesson(string subject, string? type = "Лек", IReadOnlyList<string>? subgroups = null) =>
+    private static Lesson Lesson(string subject, LessonType? type = LessonType.Lecture, IReadOnlyList<string>? subgroups = null) =>
         new("26ДО1д", subgroups ?? ["26ДО1д_1", "26ДО1д_2"], Day, 1, new TimeOnly(8, 0), new TimeOnly(9, 25),
             subject, type, "Слепцова Л. Ю.", "ауд. 210 (ПФ)");
 

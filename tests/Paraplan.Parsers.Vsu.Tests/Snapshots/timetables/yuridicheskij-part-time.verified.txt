@@ -177,7 +177,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Земельное право,
-      Type: Конс,
+      Type: Consultation,
       Teacher: Маркина Н. А.,
       Room: ауд. 134
     },
@@ -191,7 +191,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -205,7 +205,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -220,7 +220,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Европейское право,
-      Type: Куср,
+      Type: Coursework,
       Teacher: Шавров А. Л.,
       Room: ауд. 134
     },
@@ -234,7 +234,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -248,7 +248,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -263,7 +263,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Семейное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Маркина Н. А.,
       Room: ауд. 143
     },
@@ -278,7 +278,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Семейное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Маркина Н. А.,
       Room: ауд. 143
     },
@@ -293,7 +293,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Европейское право,
-      Type: Зач,
+      Type: Credit,
       Teacher: Шавров А. Л.,
       Room: ауд. 134
     },
@@ -307,7 +307,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -321,7 +321,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -336,7 +336,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -351,7 +351,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -366,7 +366,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Участие специалиста в следственных действиях,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Унукович Ж. Ю.,
       Room: ауд. 134
     },
@@ -381,7 +381,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Финансовое право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Мороз Н. В.,
       Room: ауд. 517
     },
@@ -396,7 +396,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -411,7 +411,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -426,7 +426,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Квалификация преступлений,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Добрынина М. В.,
       Room: ауд. 134
     },
@@ -441,7 +441,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Финансовое право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Мороз Н. В.,
       Room: ауд. 517
     },
@@ -456,7 +456,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 143
     },
@@ -471,7 +471,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 143
     },
@@ -486,7 +486,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Семейное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Маркина Н. А.,
       Room: ауд. 425
     },
@@ -501,7 +501,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Семейное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Маркина Н. А.,
       Room: ауд. 425
     },
@@ -516,7 +516,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Прокурорский надзор,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Титкова И. Н.,
       Room: ауд. 141
     },
@@ -531,7 +531,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Прокурорский надзор,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Титкова И. Н.,
       Room: ауд. 141
     },
@@ -546,7 +546,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Прокурорский надзор,
-      Type: Экз,
+      Type: Exam,
       Teacher: Титкова И. Н.,
       Room: ауд. 415
     },
@@ -561,7 +561,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Земельное право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Маркина Н. А.,
       Room: ауд. 412
     },
@@ -576,7 +576,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 141
     },
@@ -591,7 +591,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 141
     },
@@ -606,7 +606,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Прокурорский надзор,
-      Type: Экз,
+      Type: Exam,
       Teacher: Титкова И. Н.,
       Room: ауд. 415
     },
@@ -621,7 +621,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Земельное право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Маркина Н. А.,
       Room: ауд. 412
     },
@@ -636,7 +636,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 141
     },
@@ -651,7 +651,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Путова Н. В.,
       Room: ауд. 141
     },
@@ -666,7 +666,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 425
     },
@@ -681,7 +681,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 425
     },
@@ -696,7 +696,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 141
     },
@@ -711,7 +711,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 141
     },
@@ -726,7 +726,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 141
     },
@@ -741,7 +741,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 141
     },
@@ -755,7 +755,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -769,7 +769,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -784,7 +784,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Прокурорский надзор,
-      Type: Экз,
+      Type: Exam,
       Teacher: Титкова И. Н.,
       Room: ауд. 517
     },
@@ -798,7 +798,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -812,7 +812,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -827,7 +827,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Прокурорский надзор,
-      Type: Экз,
+      Type: Exam,
       Teacher: Титкова И. Н.,
       Room: ауд. 517
     },
@@ -842,7 +842,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Право интеллектуальной собственности,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 141
     },
@@ -857,7 +857,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Право интеллектуальной собственности,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 141
     },
@@ -872,7 +872,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Налоговое право,
-      Type: Зач,
+      Type: Credit,
       Teacher: Мороз Н. В.,
       Room: ауд. 320
     },
@@ -886,7 +886,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -900,7 +900,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -915,7 +915,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Право интеллектуальной собственности,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 141
     },
@@ -930,7 +930,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Право интеллектуальной собственности,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 141
     },
@@ -945,7 +945,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Договор в гражданском праве,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 320
     },
@@ -959,7 +959,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 138
     },
@@ -973,7 +973,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -988,7 +988,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1003,7 +1003,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1018,7 +1018,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Криминалистика,
-      Type: Конс,
+      Type: Consultation,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -1033,7 +1033,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1048,7 +1048,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1089,7 +1089,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -1104,7 +1104,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Международное частное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Бутримова Ю. С.,
       Room: ауд. 141
     },
@@ -1119,7 +1119,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.
     },
     {
@@ -1146,7 +1146,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Налоговое право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз Н. В.,
       Room: ауд. 141
     },
@@ -1161,7 +1161,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Налоговое право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз Н. В.,
       Room: ауд. 141
     },
@@ -1176,7 +1176,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.,
       Room: ауд. 138
     },
@@ -1191,7 +1191,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Исполнительное производство,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Николичев Д. Н.,
       Room: ауд. 128
     },
@@ -1206,7 +1206,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Налоговое право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз Н. В.,
       Room: ауд. 141
     },
@@ -1221,7 +1221,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Налоговое право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз Н. В.,
       Room: ауд. 141
     },
@@ -1236,7 +1236,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 425
     },
@@ -1251,7 +1251,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 425
     },
@@ -1266,7 +1266,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Проблемы борьбы с организованной преступностью,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Реут О. В.,
       Room: ауд. 415
     },
@@ -1281,7 +1281,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Основы альтернативного разрешения споров,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз О. Л.,
       Room: ауд. 320
     },
@@ -1296,7 +1296,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 425
     },
@@ -1311,7 +1311,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 425
     },
@@ -1326,7 +1326,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Проблемы борьбы с организованной преступностью,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Реут О. В.,
       Room: ауд. 415
     },
@@ -1341,7 +1341,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Основы альтернативного разрешения споров,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Мороз О. Л.,
       Room: ауд. 320
     },
@@ -1381,7 +1381,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Тактика и методика расследования отдельных видов преступлений,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Унукович Ж. Ю.,
       Room: ауд. 317
     },
@@ -1396,7 +1396,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Спортивное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Шашкова И. М.,
       Room: ауд. 320
     },
@@ -1411,7 +1411,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Земельное право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Маркина Н. А.,
       Room: ауд. 134
     },
@@ -1426,7 +1426,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Конс,
+      Type: Consultation,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -1441,7 +1441,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Тактика и методика расследования отдельных видов преступлений,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Унукович Ж. Ю.,
       Room: ауд. 317
     },
@@ -1456,7 +1456,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Спортивное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Шашкова И. М.,
       Room: ауд. 320
     },
@@ -1471,7 +1471,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Земельное право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Маркина Н. А.,
       Room: ауд. 134
     },
@@ -1486,7 +1486,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Криминалистика,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -1501,7 +1501,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1516,7 +1516,7 @@
       Start: 18:10,
       End: 19:35,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1531,7 +1531,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Земельное право,
-      Type: Экз,
+      Type: Exam,
       Teacher: Маркина Н. А.,
       Room: ауд. 134
     },
@@ -1546,7 +1546,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Криминалистика,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.,
       Room: ауд. 124
     },
@@ -1561,7 +1561,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1576,7 +1576,7 @@
       Start: 19:45,
       End: 21:10,
       Subject: Административно-деликтное и процессуально-исполнительное право,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сафонов А. И.,
       Room: ауд. 141
     },
@@ -1591,7 +1591,7 @@
       Start: 09:35,
       End: 11:00,
       Subject: Криминология,
-      Type: Конс,
+      Type: Consultation,
       Teacher: Путова Н. В.,
       Room: ауд. 134
     },
@@ -1606,7 +1606,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Криминология,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.,
       Room: ауд. 134
     },
@@ -1621,7 +1621,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Международное публичное право,
-      Type: Зач,
+      Type: Credit,
       Teacher: Филимонова В. И.,
       Room: ауд. 128
     },
@@ -1636,7 +1636,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Адвокатура и адвокатская деятельность,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Наумик А. М.,
       Room: ауд. 613
     },
@@ -1651,7 +1651,7 @@
       Start: 11:30,
       End: 12:55,
       Subject: Адвокатура и адвокатская деятельность,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Наумик А. М.,
       Room: ауд. 613
     },
@@ -1666,7 +1666,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Криминология,
-      Type: Экз,
+      Type: Exam,
       Teacher: Путова Н. В.,
       Room: ауд. 134
     },
@@ -1681,7 +1681,7 @@
       Start: 13:05,
       End: 14:30,
       Subject: Международное публичное право,
-      Type: Зач,
+      Type: Credit,
       Teacher: Филимонова В. И.,
       Room: ауд. 128
     },
@@ -1722,7 +1722,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 425
     },
@@ -1737,7 +1737,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Юридическая психология,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Сухарев А. А.,
       Room: ауд. 425
     },
@@ -1751,7 +1751,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Бошукова Е. В.,
       Room: ауд. 138
     },
@@ -1765,7 +1765,7 @@
       Start: 14:40,
       End: 16:05,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 124
     },
@@ -1780,7 +1780,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Проблемы борьбы с организованной преступностью,
-      Type: Лек,
+      Type: Lecture,
       Teacher: Реут О. В.,
       Room: ауд. 134
     },
@@ -1794,7 +1794,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Бошукова Е. В.,
       Room: ауд. 138
     },
@@ -1808,7 +1808,7 @@
       Start: 16:35,
       End: 18:00,
       Subject: Криминалистика,
-      Type: Лаб,
+      Type: Lab,
       Teacher: Раемская Е. Д.,
       Room: ауд. 124
     }
