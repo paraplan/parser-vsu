@@ -24,10 +24,12 @@ public static partial class AssessmentSheet
     private const int FirstGroupColumn = 2;
     private const string Consultation = "Консульт.";
 
+    /// <summary>Whether the sheet looks like a session schedule: it has a «Дата» header.</summary>
+    public static bool Fits(Sheet sheet) => HeaderRow(sheet) is not null;
+
     public static AssessmentSchedule Parse(Sheet sheet)
     {
-        var headerRow = sheet.FindRow(1, row => sheet[row, DateColumn] == "Дата")
-            ?? throw Invalid("Header row («Дата») not found.");
+        var headerRow = HeaderRow(sheet) ?? throw Invalid("Header row («Дата») not found.");
 
         var title = Enumerable.Range(1, headerRow - 1)
             .Select(row => sheet[row, DateColumn])
@@ -52,6 +54,8 @@ public static partial class AssessmentSheet
         return new AssessmentSchedule(
             header.Faculty, header.StudyForm, KindOf(title), title, groups, ReadAssessments(sheet, firstRow, slots));
     }
+
+    private static int? HeaderRow(Sheet sheet) => sheet.FindRow(1, row => sheet[row, DateColumn] == "Дата");
 
     private static List<Assessment> ReadAssessments(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
     {

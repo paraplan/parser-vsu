@@ -18,14 +18,17 @@ up to three times with growing delays, so a single hiccup of the site does not f
 
 
 1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and the master's page, and collects links to `.xlsx`/`.xls` files,
-   detecting the document kind by link text. The form of study is *not* taken from the page: faculties put
+   guessing the document kind by link text. The guess only skips calendars: the parser is chosen by the file
+   itself. The form of study is *not* taken from the page either: faculties put
    part-time files into the full-time column and back.
 2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:
    - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
    - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
    - `raw/manifest.json` keeps each URL's ETag, its `Last-Modified` date (which of two files is newer) and the history
      of its content hashes.
-3. **Parse** — one parser per layout; every faculty exports both from the same system:
+3. **Parse** — one parser per layout, which `Layouts` tells by the file's content (a «Дата» header or a title with
+   a week), since link texts mislead: «Расписание сессии» may be a week of classes. Every faculty exports both
+   layouts from the same system:
    - `TimetableSheet` — weekly class schedules: groups and lessons with time, type, teacher and room,
      including part-time and the English-language schedules of the Faculty for Foreign Citizens;
    - `AssessmentSheet` — credit, exam and coursework defense schedules: one cell per entry with

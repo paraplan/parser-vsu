@@ -27,6 +27,10 @@ public static partial class TimetableSheet
     private const int NumberColumn = 3;
     private const int FirstGroupColumn = 4;
 
+    /// <summary>Whether the sheet looks like a class schedule: a title with a week, «РАСПИСАНИЕ … (30.11.2026 - 05.12.2026)».</summary>
+    public static bool Fits(Sheet sheet) =>
+        sheet.FindRow(1, row => Title().IsMatch(sheet[row, 1]) && Week().IsMatch(sheet[row, 1])) is not null;
+
     public static Timetable Parse(Sheet sheet)
     {
         var titleRow = sheet.FindRow(1, row => Title().IsMatch(sheet[row, 1]))

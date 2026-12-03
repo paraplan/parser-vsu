@@ -157,21 +157,36 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
 
         foreach (var (file, path, published) in files)
         {
+            // The academic calendar is a big sheet and certainly not a schedule: not worth loading.
+            if (file.Kind == ScheduleKind.Calendar)
+                continue;
+
             var fileStarted = Stopwatch.GetTimestamp();
             var sha256 = Path.GetFileNameWithoutExtension(path); // The archive names files by their hash.
             try
             {
-                switch (file.Kind)
+                // The parser is chosen by the file's layout, not by the link text.
+                var sheet = Sheet.Load(path);
+                switch (Layouts.Detect(sheet))
                 {
-                    case ScheduleKind.Classes:
-                        var timetable = TimetableSheet.Parse(Sheet.Load(path));
+                    case Layout.Classes:
+                        var timetable = TimetableSheet.Parse(sheet);
                         parsed.Add(new ParsedFile(file, sha256, published, timetable, null, Plausibility.Check(timetable), Error: null));
                         break;
 
-                    case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
-                        var schedule = AssessmentSheet.Parse(Sheet.Load(path));
+                    case Layout.Session:
+                        var schedule = AssessmentSheet.Parse(sheet);
                         parsed.Add(new ParsedFile(file, sha256, published, null, schedule, Plausibility.Check(schedule), Error: null));
                         break;
+
+                    // A link that does not say what it is («Подгруппы по кандидатскому») and is not a schedule: fine.
+                    case Layout.Unknown when file.Kind == ScheduleKind.Unknown:
+                        break;
+
+                    // A link that promises a schedule, but the file is not one we know: most likely the layout changed.
+                    default:
+                        throw new InvalidDataException(
+                            $"Unexpected layout: the link says {file.Kind}, but the file is neither a class schedule nor a session schedule.");
                 }
             }
             catch (Exception ex)
