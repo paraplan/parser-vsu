@@ -32,9 +32,9 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       LABEL: source-check
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
           cache: true
@@ -44,7 +44,7 @@ jobs:
       # skip unchanged files (304), tell new files from changed ones, and fall back to the archive
       # when a file fails to download. Each run saves a new cache; the next one restores the latest.
       - name: Restore downloaded files
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: raw
           key: raw-${{ github.run_id }}-${{ github.run_attempt }}
@@ -67,7 +67,7 @@ jobs:
       # Not when the run stopped before the parser wrote a manifest: an empty cache would replace the archive.
       - name: Save downloaded files
         if: always() && hashFiles('raw/manifest.json') != ''
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: raw
           key: raw-${{ github.run_id }}-${{ github.run_attempt }}
