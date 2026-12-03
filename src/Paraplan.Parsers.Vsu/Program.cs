@@ -1,16 +1,23 @@
+using ExcelDataReader.Exceptions;
+using Paraplan.Parsers.Vsu;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
+using Paraplan.Parsers.Vsu.Parsing;
 
-// Usage: dotnet run -- [data directory, "raw" by default]
-var root = args.FirstOrDefault() ?? "raw";
+// Usage: dotnet run -- [data directory, "raw" in the repository root by default]
+Banner.Print();
+
+var root = args.FirstOrDefault() ?? Path.Combine(RepositoryRoot(), "raw");
 var fileTimeout = TimeSpan.FromMinutes(1);
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 http.DefaultRequestHeaders.UserAgent.ParseAdd("ParaplanParser/0.1 (+https://github.com/paraplan/parser-vsu)");
 
+// 1. Discovery
 var crawl = await new Crawler(http).CrawlAsync();
 var errors = crawl.Errors.Select(e => $"{e.Page}: {e.Message}").ToList();
 
+// 2. Fetch
 var manifest = Manifest.Load(Path.Combine(root, "manifest.json"));
 var fetcher = new Fetcher(http, new Archive(root), manifest);
 var results = new List<FetchResult>();
@@ -48,11 +55,41 @@ finally
     manifest.Save();
 }
 
+// 3. Parse (class schedules for now; credit and exam schedules use another layout)
+var timetables = 0;
+var lessons = 0;
+foreach (var result in results.Where(r => r.File.Kind == ScheduleKind.Classes))
+{
+    try
+    {
+        var timetable = TimetableSheet.Parse(Sheet.Load(result.Path));
+        timetables++;
+        lessons += timetable.Lessons.Count;
+    }
+    catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
+    {
+        errors.Add($"{result.File.Url}: {ex.Message}");
+    }
+}
+
 foreach (var error in errors)
     Console.Error.WriteLine($"ERROR {error}");
 
 var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
-Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}), {errors.Count} errors.");
+Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}).");
+Console.WriteLine($"{timetables} timetables parsed, {lessons} lessons. {errors.Count} errors.");
 
 // A non-zero exit code tells CI that something is wrong with the source.
 return errors.Count == 0 && crawl.Files.Count > 0 ? 0 : 1;
+
+// The directory with the .slnx file, so Rider and `dotnet run` share one raw/ no matter where they start.
+static string RepositoryRoot()
+{
+    for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+    {
+        if (dir.EnumerateFiles("*.slnx").Any())
+            return dir.FullName;
+    }
+
+    return Environment.CurrentDirectory;
+}

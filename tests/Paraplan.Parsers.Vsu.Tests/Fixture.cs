@@ -7,6 +7,10 @@ internal static class Fixture
 
     public static string Faculty(string slug) => Read("faculties", $"{slug}.html");
 
-    private static string Read(params string[] path) =>
-        File.ReadAllText(Path.Combine([AppContext.BaseDirectory, "Fixtures", .. path]));
+    /// <summary>Path to a real timetable file from the site, see <c>Fixtures/timetables/</c>.</summary>
+    public static string Timetable(string name) => PathOf("timetables", $"{name}.xlsx");
+
+    private static string Read(params string[] path) => File.ReadAllText(PathOf(path));
+
+    private static string PathOf(params string[] path) => Path.Combine([AppContext.BaseDirectory, "Fixtures", .. path]);
 }

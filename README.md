@@ -18,13 +18,16 @@ which links to every faculty schedule page.
    - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
    - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
    - `raw/manifest.json` keeps each URL's ETag and the history of its content hashes.
-3. Parse — _work in progress_.
+3. **Parse** — reads class schedules (`TimetableSheet`) into groups and lessons.
+   Every faculty exports them from the same system, so one parser covers all of them,
+   including part-time and the English-language schedules of the Faculty for Foreign Citizens.
+   Credit and exam schedules use another layout and are not parsed yet.
 
 ## Running
 
 ```bash
 dotnet test                                   # tests against saved pages, no network
-dotnet run --project src/Paraplan.Parsers.Vsu # crawl the site and fetch files into raw/
+dotnet run --project src/Paraplan.Parsers.Vsu # crawl, fetch into ./raw and parse
 ```
 
 Exit code `1` means at least one page failed to download or parse, or nothing was found.
