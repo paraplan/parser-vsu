@@ -26,7 +26,7 @@ public class MergerTests
         // Outside the week the monthly schedule still applies.
         Assert.Equal(month.File.Url, merged.Days.Single(d => d.Group == "23Пс1з" && d.Date == new DateOnly(2026, 11, 17)).Source);
 
-        Assert.Contains(merged.Decisions, d => d.Contains("23Пс1з") && d.Contains("narrower period"));
+        Assert.Contains(merged.Decisions, d => d is DayChoice { Reason: DayChoiceReason.NarrowerPeriod } choice && choice.Groups.Contains("23Пс1з"));
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public class MergerTests
 
         Assert.Equal(alone.Days.Count, merged.Days.Count);
         Assert.Equal(alone.Days.Sum(d => d.Lessons.Count), merged.Days.Sum(d => d.Lessons.Count));
-        Assert.Contains(merged.Decisions, d => d.Contains("are identical"));
+        Assert.Contains(merged.Decisions, d => d is DayChoice { Reason: DayChoiceReason.Identical });
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public class MergerTests
         var first = Synthetic("first.xlsx", Monday, Lesson("Педагогика"));
         var second = Synthetic("second.xlsx", Monday.AddMinutes(5), Lesson("Психология"));
 
-        Assert.Contains(Merger.Merge([first, second]).Decisions, d => d.Contains("AMBIGUOUS"));
+        Assert.Contains(Merger.Merge([first, second]).Decisions, d => d is DayChoice { IsAmbiguous: true });
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class MergerTests
         var merged = Merger.Merge([file]);
 
         Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
-        Assert.Contains(merged.Decisions, d => d.Contains("could not be downloaded (HTTP 502)") && d.Contains("2026-11-30"));
+        Assert.Contains(merged.Decisions, d => d is ArchivedVersion { Error: "HTTP 502" } && d.Text.Contains("the version of 2026-11-30"));
     }
 
     [Fact]
@@ -96,7 +96,7 @@ public class MergerTests
 
         Assert.Empty(merged.Sessions);
         Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
-        Assert.Contains(merged.Decisions, d => d.Contains("also in the class schedules"));
+        Assert.Contains(merged.Decisions, d => d is KeptInClasses { Count: 1 });
     }
 
     [Fact]
@@ -121,7 +121,10 @@ public class MergerTests
         Assert.Contains(sessions, s => s.Assessment is { Subject: "Спортивное право", Date.Day: 28 });
         Assert.Contains(sessions, s => s.Assessment is { Subject: "Международное частное право", Date.Day: 19, IsConsultation: false });
 
-        Assert.Contains(merged.Decisions, d => d.StartsWith("23Пр2з: «Спортивное право» (Зач) moved from 2026-12-21 to 2026-12-28"));
+        Assert.Contains(merged.Decisions, d =>
+            d is Rescheduled { Group: "23Пр2з", Subject: "Спортивное право", Type: "Зач", Kind: AssessmentKind.Credit } moved &&
+            moved.From.SequenceEqual([new DateOnly(2026, 12, 21)]) && moved.To.SequenceEqual([new DateOnly(2026, 12, 28)]));
+        Assert.Contains(merged.Decisions, d => d.Text.StartsWith("23Пр2з: «Спортивное право» (Зач) moved from 2026-12-21 to 2026-12-28"));
     }
 
     [Fact]
@@ -140,7 +143,7 @@ public class MergerTests
         Assert.DoesNotContain(local.Lessons, l => l.Subject == "Русский язык как иностранный");
         Assert.Contains(foreigners.Lessons, l => l.Subject == "Русский язык как иностранный");
         Assert.Contains(merged.Groups, g => g.Name == "ДошкОбразование_КНР"); // Only in the foreign file: keeps its name.
-        Assert.DoesNotContain(merged.Decisions, d => d.Contains(" over "));
+        Assert.DoesNotContain(merged.Decisions, d => d is DayChoice { Reason: not DayChoiceReason.Identical });
     }
 
     [Fact]
@@ -152,7 +155,7 @@ public class MergerTests
         var merged = Merger.Merge([classes, exams]);
 
         Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
-        Assert.DoesNotContain(merged.Decisions, d => d.Contains("moved"));
+        Assert.DoesNotContain(merged.Decisions, d => d is Rescheduled);
     }
 
     [Fact]
@@ -164,7 +167,7 @@ public class MergerTests
         var merged = Merger.Merge([classes, exams]);
 
         Assert.Empty(merged.Sessions);
-        Assert.Contains(merged.Decisions, d => d.Contains("«Спортивное право»") && d.Contains("the class schedule wins (newer version)"));
+        Assert.Contains(merged.Decisions, d => d is Clash { SessionSubject: "Спортивное право", Winner: ClashWinner.Class, IsAmbiguous: false });
     }
 
     [Fact]
@@ -177,7 +180,7 @@ public class MergerTests
 
         Assert.Single(merged.Sessions);
         Assert.Empty(merged.Days.Single(d => d.Date == Day).Lessons);
-        Assert.Contains(merged.Decisions, d => d.Contains("the session schedule wins (newer version)"));
+        Assert.Contains(merged.Decisions, d => d is Clash { Winner: ClashWinner.Session, IsAmbiguous: false });
     }
 
     [Fact]
@@ -186,7 +189,7 @@ public class MergerTests
         var classes = Synthetic("week.xlsx", Monday, Lesson("Педагогика"));
         var exams = Session("exams.xlsx", Monday, Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
 
-        Assert.Contains(Merger.Merge([classes, exams]).Decisions, d => d.Contains("AMBIGUOUS"));
+        Assert.Contains(Merger.Merge([classes, exams]).Decisions, d => d is Clash { Winner: ClashWinner.Class, IsAmbiguous: true });
     }
 
     [Fact]
@@ -217,7 +220,7 @@ public class MergerTests
 
         Assert.All(merged.Days, d => Assert.True(d.Date >= Day.AddDays(2)));
         Assert.Empty(merged.Sessions); // The entry is on Monday.
-        Assert.Contains(merged.Decisions, d => d.StartsWith("Skipped"));
+        Assert.Contains(merged.Decisions, d => d is PastSkipped);
     }
 
     // Helpers: one group, the week of 30.11–05.12.2026.

@@ -6,12 +6,12 @@ namespace Paraplan.Parsers.Vsu.Merging;
 /// Everything the files say, merged into one schedule: exactly one class schedule per group and day,
 /// and session entries without duplicates.
 /// </summary>
-/// <param name="Decisions">Every choice between files, in words, so a person can check it.</param>
+/// <param name="Decisions">Every choice between files, so a person can check it, see <see cref="Decision"/>.</param>
 public sealed record MergedSchedule(
     IReadOnlyList<Group> Groups,
     IReadOnlyList<GroupDay> Days,
     IReadOnlyList<SessionEntry> Sessions,
-    IReadOnlyList<string> Decisions);
+    IReadOnlyList<Decision> Decisions);
 
 /// <summary>A group's classes on one day, all taken from one file.</summary>
 /// <param name="Lessons">Empty means no classes: the file covers the day and lists none for the group.</param>

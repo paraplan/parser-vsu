@@ -57,7 +57,9 @@ up to three times with growing delays, so a single hiccup of the site does not f
    - **the past** is dropped by default: the output starts yesterday, a day of margin so that today is never cut off,
      whatever the time zone (`--include-past` keeps everything).
 
-   Every choice is printed and written to the JSON as `decisions`.
+   Every choice is printed and written to the JSON as `decisions`: each says which `decision` it is
+   (`dayChoice`, `rescheduled`, `clash`, …), carries its own fields and the same `text` as in the log.
+   Choices the rules cannot make are flagged with `isAmbiguous` and printed in yellow.
 
 ## Running
 

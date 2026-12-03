@@ -41,8 +41,6 @@ public static partial class Merger
     /// <summary>Versions published this close to each other cannot be told apart by age.</summary>
     private static readonly TimeSpan SameTime = TimeSpan.FromHours(1);
 
-    private const string Identical = "identical";
-
     /// <summary>Lesson types the session schedules also cover, in Russian and English files.</summary>
     private static readonly Dictionary<string, Slot> SlotTypes = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -57,10 +55,10 @@ public static partial class Merger
     /// <param name="from">Drop everything before this day; null keeps the past.</param>
     public static MergedSchedule Merge(IReadOnlyList<ParsedFile> files, DateOnly? from = null)
     {
-        var decisions = new List<string>();
+        var decisions = new List<Decision>();
 
         foreach (var file in files.Where(f => f.FetchError is not null))
-            decisions.Add($"«{file.File.Title}» could not be downloaded ({file.FetchError}); the version of {file.Published:yyyy-MM-dd} is used.");
+            decisions.Add(new ArchivedVersion(Ref(file), file.FetchError!, file.Published));
 
         files = SeparateForeignStudents(files, decisions);
         var sources = files.DistinctBy(f => f.File.Url).ToDictionary(f => f.File.Url);
@@ -83,14 +81,14 @@ public static partial class Merger
             sessions = sessions.Where(s => s.Assessment.Date >= start).ToList();
 
             if (pastDays + pastSessions > 0)
-                decisions.Add($"Skipped {pastDays} group days and {pastSessions} session entries before {start:yyyy-MM-dd}.");
+                decisions.Add(new PastSkipped(pastDays, pastSessions, start));
         }
 
         return new MergedSchedule(MergeGroups(files), merged, sessions, decisions);
     }
 
     /// <summary>Gives foreign students of a group a group of their own, see the remarks.</summary>
-    private static List<ParsedFile> SeparateForeignStudents(IReadOnlyList<ParsedFile> files, List<string> decisions)
+    private static List<ParsedFile> SeparateForeignStudents(IReadOnlyList<ParsedFile> files, List<Decision> decisions)
     {
         var groups = files.Where(f => !ForForeignStudents(f.File)).SelectMany(GroupNames).ToHashSet();
 
@@ -102,9 +100,9 @@ public static partial class Merger
                 return file;
 
             foreach (var name in shared.Order(StringComparer.Ordinal))
-                decisions.Add($"«{name}» in «{file.File.Title}» is the group's foreign students: listed as «{ForeignStudents(name)}».");
+                decisions.Add(new ForeignStudents(name, ForeignName(name), Ref(file)));
 
-            string Rename(string name) => shared.Contains(name) ? ForeignStudents(name) : name;
+            string Rename(string name) => shared.Contains(name) ? ForeignName(name) : name;
 
             return file with
             {
@@ -131,7 +129,7 @@ public static partial class Merger
         ForeignMarker().IsMatch(file.Title) ||
         ForeignMarker().IsMatch(Uri.UnescapeDataString(Path.GetFileName(file.Url.AbsolutePath)));
 
-    private static string ForeignStudents(string group) => $"{group} (ИнГр)";
+    private static string ForeignName(string group) => $"{group} (ИнГр)";
 
     private static IEnumerable<string> GroupNames(ParsedFile file) =>
         (file.Timetable?.Groups ?? file.Assessments?.Groups ?? []).Select(g => g.Name);
@@ -139,7 +137,7 @@ public static partial class Merger
     [GeneratedRegex(@"ИнГр|ин\.\s*гражд|иностран", RegexOptions.IgnoreCase)]
     private static partial Regex ForeignMarker();
 
-    private static List<GroupDay> MergeDays(IReadOnlyList<ParsedFile> files, List<string> decisions)
+    private static List<GroupDay> MergeDays(IReadOnlyList<ParsedFile> files, List<Decision> decisions)
     {
         var candidates =
             from file in files
@@ -150,7 +148,7 @@ public static partial class Merger
             select (Group: groupName, Date: date, File: file);
 
         var days = new List<GroupDay>();
-        var choices = new Dictionary<(ParsedFile Winner, ParsedFile Loser, string Reason), List<(string Group, DateOnly Date)>>();
+        var choices = new Dictionary<(ParsedFile Winner, ParsedFile Loser, DayChoiceReason Reason), List<(string Group, DateOnly Date)>>();
 
         foreach (var slot in candidates
                      .GroupBy(c => (c.Group, c.Date))
@@ -180,19 +178,26 @@ public static partial class Merger
         }
 
         foreach (var ((winner, loser, reason), slots) in choices)
-            decisions.Add(Describe(winner, loser, reason, slots));
+        {
+            decisions.Add(new DayChoice(
+                slots.Select(s => s.Group).Distinct().ToList(),
+                slots.Select(s => s.Date).Distinct().Order().ToList(),
+                Ref(winner),
+                Ref(loser),
+                reason));
+        }
 
         return days;
     }
 
-    private static string Reason(ParsedFile winner, ParsedFile loser, bool identical) =>
-        identical ? Identical
-        : Span(winner) < Span(loser) ? "narrower period"
-        : winner.Published - loser.Published >= SameTime ? "newer version"
-        : "AMBIGUOUS: same period, published at the same time, different content";
+    private static DayChoiceReason Reason(ParsedFile winner, ParsedFile loser, bool identical) =>
+        identical ? DayChoiceReason.Identical
+        : Span(winner) < Span(loser) ? DayChoiceReason.NarrowerPeriod
+        : winner.Published - loser.Published >= SameTime ? DayChoiceReason.NewerVersion
+        : DayChoiceReason.Ambiguous;
 
     /// <summary>Entries of all session files, each once; of two identical entries the one from the newer file stays.</summary>
-    private static List<(SessionEntry Entry, ParsedFile File)> CombineSessions(IReadOnlyList<ParsedFile> files, List<string> decisions)
+    private static List<(SessionEntry Entry, ParsedFile File)> CombineSessions(IReadOnlyList<ParsedFile> files, List<Decision> decisions)
     {
         var entries = files
             .Where(f => f.Assessments is not null)
@@ -206,7 +211,7 @@ public static partial class Merger
 
         var duplicates = entries.Count - combined.Count;
         if (duplicates > 0)
-            decisions.Add($"{duplicates} session entries appeared in several files; kept once.");
+            decisions.Add(new DuplicateEntries(duplicates));
 
         return combined;
     }
@@ -219,7 +224,7 @@ public static partial class Merger
         List<(SessionEntry Entry, ParsedFile File)> entries,
         Dictionary<(string Group, DateOnly Date), GroupDay> days,
         Dictionary<Uri, ParsedFile> sources,
-        List<string> decisions)
+        List<Decision> decisions)
     {
         var daysOfGroup = days.Keys.ToLookup(k => k.Group);
 
@@ -230,7 +235,7 @@ public static partial class Merger
             var (group, _, slot) = subject.Key;
             var newest = subject.MaxBy(e => e.File.Published);
             var dates = subject.Select(e => e.Entry.Assessment.Date).ToHashSet();
-            var moved = new SortedSet<DateOnly>();
+            var moved = new List<DateOnly>();
             string? type = null;
 
             foreach (var key in daysOfGroup[group])
@@ -253,9 +258,11 @@ public static partial class Merger
             }
 
             if (moved.Count > 0)
-                decisions.Add(
-                    $"{group}: «{newest.Entry.Assessment.Subject}» ({type}) moved from {Dates(moved)} to {Dates(dates)} " +
-                    $"by the newer {KindName(newest.Entry.Kind)} schedule «{newest.File.File.Title}».");
+            {
+                decisions.Add(new Rescheduled(
+                    group, newest.Entry.Assessment.Subject, type, newest.Entry.Kind,
+                    moved.Order().ToList(), dates.Order().ToList(), Ref(newest.File)));
+            }
         }
     }
 
@@ -267,7 +274,7 @@ public static partial class Merger
         List<(SessionEntry Entry, ParsedFile File)> entries,
         Dictionary<(string Group, DateOnly Date), GroupDay> days,
         Dictionary<Uri, ParsedFile> sources,
-        List<string> decisions)
+        List<Decision> decisions)
     {
         var sessions = new List<SessionEntry>();
         var sameAsClass = 0;
@@ -292,25 +299,22 @@ public static partial class Merger
             }
 
             var classes = sources[day.Source];
-            var conflict =
-                $"{assessment.Group} {assessment.Date:yyyy-MM-dd} {assessment.Start:HH:mm}: " +
-                $"the session schedule says «{assessment.Subject}», the class schedule says «{clashing[0].Subject}»; ";
+            var sessionIsNewer = file.Published - classes.Published >= SameTime;
+            var ambiguous = !sessionIsNewer && classes.Published - file.Published < SameTime;
 
-            if (file.Published - classes.Published >= SameTime)
+            if (sessionIsNewer)
             {
                 days[(day.Group, day.Date)] = day with { Lessons = day.Lessons.Where(l => !clashing.Contains(l)).ToList() };
                 sessions.Add(entry);
-                decisions.Add(conflict + "the session schedule wins (newer version).");
             }
-            else
-            {
-                var reason = classes.Published - file.Published >= SameTime ? "newer version" : "AMBIGUOUS: published at the same time";
-                decisions.Add(conflict + $"the class schedule wins ({reason}).");
-            }
+
+            decisions.Add(new Clash(
+                assessment.Group, assessment.Date, assessment.Start, assessment.Subject, clashing[0].Subject,
+                sessionIsNewer ? ClashWinner.Session : ClashWinner.Class, ambiguous));
         }
 
         if (sameAsClass > 0)
-            decisions.Add($"{sameAsClass} session entries are also in the class schedules; kept there.");
+            decisions.Add(new KeptInClasses(sameAsClass));
 
         return sessions
             .OrderBy(s => s.Assessment.Group, StringComparer.Ordinal)
@@ -327,33 +331,6 @@ public static partial class Merger
         : entry.Assessment.IsConsultation ? Slot.Consultation
         : entry.Kind == AssessmentKind.Credit ? Slot.Credit
         : Slot.Exam;
-
-    private static string KindName(AssessmentKind kind) => kind switch
-    {
-        AssessmentKind.Credit => "credit",
-        AssessmentKind.Exam => "exam",
-        _ => "defense",
-    };
-
-    /// <summary>Days as ranges of consecutive dates: «2026-11-30, 2026-12-02 – 2026-12-04».</summary>
-    private static string Ranges(IEnumerable<DateOnly> dates)
-    {
-        var ranges = new List<(DateOnly From, DateOnly To)>();
-        foreach (var date in dates.Distinct().Order())
-        {
-            if (ranges.Count > 0 && ranges[^1].To.AddDays(1) == date)
-                ranges[^1] = (ranges[^1].From, date);
-            else
-                ranges.Add((date, date));
-        }
-
-        return string.Join(", ", ranges.Select(r => r.From == r.To
-            ? $"{r.From:yyyy-MM-dd}"
-            : $"{r.From:yyyy-MM-dd} – {r.To:yyyy-MM-dd}"));
-    }
-
-    private static string Dates(IEnumerable<DateOnly> dates) =>
-        string.Join(", ", dates.Order().Select(d => d.ToString("yyyy-MM-dd")));
 
     /// <summary>One entry per group name; class schedules describe groups best, then newer files.</summary>
     private static List<Group> MergeGroups(IReadOnlyList<ParsedFile> files) =>
@@ -387,22 +364,11 @@ public static partial class Merger
     private static string Key(Assessment a) =>
         $"{a.Group}|{a.Date:yyyy-MM-dd}|{a.Start:HH:mm}|{string.Join(',', a.Subgroups)}|{a.Subject.ToLowerInvariant()}|{a.IsConsultation}";
 
+    private static FileRef Ref(ParsedFile file) => new(file.File.Url, file.File.Title);
+
     private static IEnumerable<DateOnly> DatesBetween(DateOnly from, DateOnly to)
     {
         for (var date = from; date <= to; date = date.AddDays(1))
             yield return date;
     }
-
-    /// <summary>«23Пс1з, 2026-11-30 – 2026-12-05: «…» over «…» (narrower period).»</summary>
-    private static string Describe(ParsedFile winner, ParsedFile loser, string reason, List<(string Group, DateOnly Date)> slots)
-    {
-        var groups = slots.Select(s => s.Group).Distinct().ToList();
-        var who = groups.Count <= 3 ? string.Join(", ", groups) : $"{groups.Count} groups";
-        var when = Ranges(slots.Select(s => s.Date));
-
-        return reason == Identical
-            ? $"{who}, {when}: «{winner.File.Title}» and «{loser.File.Title}» are identical."
-            : $"{who}, {when}: «{winner.File.Title}» over «{loser.File.Title}» ({reason}).";
-    }
-
 }

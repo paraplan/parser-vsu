@@ -33,7 +33,7 @@ public sealed record ParsedFile(
 public static class Report
 {
     /// <summary>Bump when the JSON shape changes in a way readers have to know about.</summary>
-    public const int SchemaVersion = 3;
+    public const int SchemaVersion = 4;
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {

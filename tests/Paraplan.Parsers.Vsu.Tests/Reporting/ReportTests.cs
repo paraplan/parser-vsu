@@ -20,7 +20,8 @@ public class ReportTests
     {
         var timetable = TimetableSheet.Parse(Sheet.Load(Fixture.Timetable("pedagogicheskij-full-time-1")));
         var file = new ParsedFile(Schedule, "ab12", Published, timetable, null, [], Error: null);
-        var json = Parse([file], Merger.Merge([file]), from: new DateOnly(2026, 12, 1));
+        var from = new DateOnly(2026, 12, 1);
+        var json = Parse([file], Merger.Merge([file], from), from);
 
         Assert.Equal(Report.SchemaVersion, json.GetProperty("schemaVersion").GetInt32());
         Assert.Equal("2026-12-01", json.GetProperty("from").GetString());
@@ -40,6 +41,12 @@ public class ReportTests
         var lesson = day.GetProperty("lessons")[0];
         Assert.Equal("08:00", lesson.GetProperty("start").GetString());
         Assert.Equal("09:25", lesson.GetProperty("end").GetString());
+
+        // Decisions are structured, with the same words people read in the log.
+        var decision = Assert.Single(json.GetProperty("decisions").EnumerateArray());
+        Assert.Equal("pastSkipped", decision.GetProperty("decision").GetString());
+        Assert.Equal("2026-12-01", decision.GetProperty("before").GetString());
+        Assert.StartsWith("Skipped", decision.GetProperty("text").GetString());
     }
 
     [Fact]

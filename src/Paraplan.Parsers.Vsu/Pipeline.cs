@@ -255,8 +255,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
 
         foreach (var decision in merged.Decisions)
         {
-            var ambiguous = decision.Contains("AMBIGUOUS", StringComparison.Ordinal);
-            if (ambiguous)
+            if (decision.IsAmbiguous)
                 Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine($"  {decision}");
             Console.ResetColor();
