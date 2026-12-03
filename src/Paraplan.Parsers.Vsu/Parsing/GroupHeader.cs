@@ -35,7 +35,8 @@ internal static partial class GroupHeader
                 headers.Add((name, CourseOf(sheet[courseRow, column]), SpecialtyOf(sheet[specialtyRow, column])));
             }
 
-            if (subgroup is not null)
+            // A subgroup may head two columns: «23МО1з_1» for two intakes of the same group. It is still one subgroup.
+            if (subgroup is not null && !list.Contains(subgroup))
                 list.Add(subgroup);
         }
 
@@ -56,7 +57,7 @@ internal static partial class GroupHeader
         slots
             .Where(s => s.Key >= area.Left && s.Key <= area.Right)
             .GroupBy(s => s.Value.Group, s => s.Value.Subgroup)
-            .Select(g => (g.Key, (IReadOnlyList<string>)g.OfType<string>().ToList()));
+            .Select(g => (g.Key, (IReadOnlyList<string>)g.OfType<string>().Distinct().ToList()));
 
     /// <summary>«1 курс» or «1 year» → 1.</summary>
     private static int CourseOf(string text) =>

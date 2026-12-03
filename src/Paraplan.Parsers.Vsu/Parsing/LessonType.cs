@@ -26,7 +26,7 @@ public enum LessonType
     IndependentWork,
 }
 
-public static class LessonTypes
+public static partial class LessonTypes
 {
     /// <summary>Every way the files write a type, lowercase and without a trailing period.</summary>
     private static readonly Dictionary<string, LessonType> Words = new(StringComparer.OrdinalIgnoreCase)
@@ -47,4 +47,20 @@ public static class LessonTypes
     /// <summary>«Лек», «лаб.», «practical class» → the type; null for anything else, e.g. «англ. яз.».</summary>
     public static LessonType? Parse(string text) =>
         Words.TryGetValue(text.Squash().TrimEnd('.').TrimEnd(), out var type) ? type : null;
+
+    /// <summary>
+    /// Like <see cref="Parse"/>, but also a type followed by a remark: «Лек (off)», «Лек offl» → Lecture and «off», «offl».
+    /// </summary>
+    public static (LessonType? Type, string? Remark) Find(string text)
+    {
+        if (Parse(text) is { } type)
+            return (type, null);
+
+        return LeadingWord().Match(text.Squash()) is { Success: true } match && Parse(match.Groups["word"].Value) is { } leading
+            ? (leading, match.Groups["rest"].Value.Trim('(', ')', ' ') is { Length: > 0 } remark ? remark : null)
+            : (null, null);
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(?<word>[^\s(]+)\s*(?<rest>.*)$")]
+    private static partial System.Text.RegularExpressions.Regex LeadingWord();
 }

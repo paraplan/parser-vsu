@@ -6043,7 +6043,8 @@
       Number: 2,
       Start: 09:35,
       End: 11:00,
-      Subject: Психология (Лек (off)),
+      Subject: Психология (off),
+      Type: Lecture,
       Teacher: Милашевич Е. П.
     },
     {
@@ -6056,7 +6057,8 @@
       Number: 2,
       Start: 09:35,
       End: 11:00,
-      Subject: Психология (Лек (off)),
+      Subject: Психология (off),
+      Type: Lecture,
       Teacher: Милашевич Е. П.
     },
     {
@@ -6069,7 +6071,8 @@
       Number: 2,
       Start: 09:35,
       End: 11:00,
-      Subject: Психология (Лек (off)),
+      Subject: Психология (off),
+      Type: Lecture,
       Teacher: Милашевич Е. П.
     },
     {

@@ -94,6 +94,8 @@ Tests run against **fixtures**: frozen copies of real pages and files from the s
 - **Snapshot tests** ([Verify](https://github.com/VerifyTests/Verify)) compare the *whole* parse result of every
   fixture with an approved snapshot in `tests/Paraplan.Parsers.Vsu.Tests/Snapshots/`. Fixtures never change,
   so a snapshot changes only when the parser does — and the change is visible as a diff in the pull request.
+  `MergeSnapshotTests` does the same for the merge: real files that overlap in every way the site has, written
+  as one line per decision, day and lesson.
 
 When a snapshot test fails, Verify writes a `*.received.txt` next to the `*.verified.txt` (and opens a diff tool
 locally). If the new result is right, accept it by renaming `.received.txt` to `.verified.txt`:

@@ -35,6 +35,18 @@ public class TextTests
     }
 
     [Theory]
+    [InlineData("ауд.306", "ауд. 306")]
+    [InlineData("ауд 208", "ауд. 208")]
+    [InlineData("ауд. 509a", "ауд. 509а")] // The Latin «a» becomes Cyrillic.
+    [InlineData("ауд. 25а (ФСП, ФФКиС)", "ауд. 25а (ФСП, ФФКиС)")]
+    [InlineData("ауд. Периодика (холл)", "ауд. Периодика (холл)")]
+    [InlineData("Academic building No. 2a, room 5 (25/15 Suvorova street)", "Academic building No. 2a, room 5 (25/15 Suvorova street)")]
+    public void Writes_rooms_the_same_way(string input, string expected)
+    {
+        Assert.Equal(expected, Text.Room(input));
+    }
+
+    [Theory]
     [InlineData("Слепцова Л. Ю.", "Слепцова Л. Ю.")]
     [InlineData("Синютич А.А.", "Синютич А. А.")]
     [InlineData("Кунттыш М.ф.", "Кунттыш М. Ф.")]

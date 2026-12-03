@@ -27,6 +27,18 @@ public static partial class Text
         return clean;
     }
 
+    /// <summary>
+    /// A room, always written the same way: «ауд.306» and «ауд 306» → «ауд. 306»; a Latin letter after the number,
+    /// typed for a Cyrillic one, → Cyrillic: «509a» → «509а».
+    /// </summary>
+    public static string Room(string text)
+    {
+        var room = RoomPrefix().Replace(Clean(text), "ауд. ");
+        return room.StartsWith("ауд. ", StringComparison.Ordinal)
+            ? RoomLetter().Replace(room, m => Homoglyphs[m.Value[0]].ToString())
+            : room; // «Academic building No. 2a» is English: its «a» is right.
+    }
+
     /// <summary>A name or a label without a trailing period: «Правоведение.» → «Правоведение».</summary>
     public static string Label(string text) => Clean(text).TrimEnd('.', ' ');
 
@@ -108,6 +120,13 @@ public static partial class Text
     // A word with both Cyrillic and Latin letters.
     [GeneratedRegex(@"\b(?=\w*[а-яёА-ЯЁіІўЎ])(?=\w*[a-zA-Z])\w+\b")]
     private static partial Regex MixedWord();
+
+    [GeneratedRegex(@"^ауд\.?\s*(?=\S)", RegexOptions.IgnoreCase)]
+    private static partial Regex RoomPrefix();
+
+    // «509a», «427b»… only the look-alikes: a letter right after a room number.
+    [GeneratedRegex(@"(?<=\d)[aceopx](?![\p{L}\d])")]
+    private static partial Regex RoomLetter();
 
     [GeneratedRegex(@"\s+([,.;:!?)»])")]
     private static partial Regex SpaceBeforePunctuation();

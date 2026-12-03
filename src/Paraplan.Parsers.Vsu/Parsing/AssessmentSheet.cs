@@ -113,7 +113,7 @@ public static partial class AssessmentSheet
         var roomAt = rest.LastIndexOf("ауд.", StringComparison.OrdinalIgnoreCase);
         if (roomAt >= 0)
         {
-            room = Text.Clean(rest[roomAt..]).TrimEnd(',', ' ');
+            room = Text.Room(rest[roomAt..]).TrimEnd(',', ' ');
             room = room.Length > 0 ? room : null;
             rest = rest[..roomAt];
         }

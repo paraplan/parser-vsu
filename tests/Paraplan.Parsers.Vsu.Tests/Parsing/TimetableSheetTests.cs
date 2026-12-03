@@ -230,6 +230,8 @@ public class TimetableSheetTests
     [InlineData("Основы ИТ (лаб.)", "Основы ИТ", LessonType.Lab)]
     [InlineData("Иностранный язык (ПЗ) (англ. яз.)", "Иностранный язык (англ. яз.)", LessonType.Practice)] // What is studied, not who.
     [InlineData("Иностранный язык (английский) (ПЗ)", "Иностранный язык (английский)", LessonType.Practice)]
+    [InlineData("Поэтика текста (Лек (off))", "Поэтика текста (off)", LessonType.Lecture)] // A remark on the type is kept.
+    [InlineData("Педагогика (Лек offl)", "Педагогика (offl)", LessonType.Lecture)]
     public void Reads_the_type_in_any_spelling_and_place(string cell, string subject, LessonType type)
     {
         var lesson = Assert.Single(OneClass(cell, "Слепцова Л. Ю.", "ауд. 210"));
@@ -287,6 +289,15 @@ public class TimetableSheetTests
 
         Assert.Equal("Academic building No. 2, room 315 (Chekhov street 11/44)", lesson.Room);
         Assert.Null(lesson.Audience);
+    }
+
+    [Fact]
+    public void Lists_a_subgroup_heading_two_columns_once()
+    {
+        // «23МО1з_1» heads two columns, one per intake with its own specialty wording.
+        var lesson = Assert.Single(OneClass("Педагогика (Лек)", "Слепцова Л. Ю.", "ауд. 210", subgroups: ["26ДО1д_1", "26ДО1д_1"]));
+
+        Assert.Equal(new[] { "26ДО1д_1" }, lesson.Subgroups);
     }
 
     [Fact]

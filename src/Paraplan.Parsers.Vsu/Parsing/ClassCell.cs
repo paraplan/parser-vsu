@@ -41,7 +41,7 @@ internal static partial class ClassCell
                     type,
                     audience,
                     NullIfEmpty(Text.People(Pick(teachers, i, subjects.Count, teacher, joinWith: ", "))),
-                    NullIfEmpty(Text.Clean(PickRoom(rooms, i, subjects.Count, room))));
+                    NullIfEmpty(Text.Room(PickRoom(rooms, i, subjects.Count, room))));
             })
             .ToList();
     }
@@ -93,10 +93,11 @@ internal static partial class ClassCell
         foreach (var parentheses in Parentheses().Matches(text).Reverse())
         {
             var tokens = parentheses.Groups["inner"].Value.Split(',', StringSplitOptions.TrimEntries);
-            if (LessonTypes.Parse(tokens[0]) is not { } type)
+            if (LessonTypes.Find(tokens[0]) is not ({ } type, var remark))
                 continue;
 
-            var subject = text.Remove(parentheses.Index, parentheses.Length);
+            // A remark on the type, «Лек (off)», is kept with the subject rather than lost: «… (off)».
+            var subject = text.Remove(parentheses.Index, parentheses.Length) + (remark is null ? "" : $" ({remark})");
             return (Text.Clean(subject), type, NullIfEmpty(Audience(string.Join(", ", tokens.Skip(1)))));
         }
 
@@ -158,8 +159,8 @@ internal static partial class ClassCell
 
     private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
-    // Innermost parentheses: «(Лек)», «(лаб., подгр1)», «(англ. яз.)».
-    [GeneratedRegex(@"\((?<inner>[^()]*)\)")]
+    // Parentheses, with one level of nesting inside: «(Лек)», «(лаб., подгр1)», «(англ. яз.)», «(Лек (off))».
+    [GeneratedRegex(@"\((?<inner>(?:[^()]|\([^()]*\))*)\)")]
     private static partial Regex Parentheses();
 
     [GeneratedRegex(@"\((?<inner>[^()]*)\)\s*$")]
