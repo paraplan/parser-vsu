@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using ExcelDataReader.Exceptions;
+using Polly.Timeout;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
 using Paraplan.Parsers.Vsu.Parsing;
@@ -13,11 +14,8 @@ namespace Paraplan.Parsers.Vsu;
 /// <param name="output">Where to write the parsed data as JSON, if anywhere.</param>
 internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? output)
 {
-    private const string UserAgent = "ParaplanParser/0.1 (+https://github.com/paraplan/parser-vsu)";
-
-    // HttpClient.Timeout stops at response headers; the per-file timeout also covers reading the body.
-    private static readonly TimeSpan PageTimeout = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(1);
+    // The client's own timeout stops at response headers; this one also covers reading the body, retries included.
+    private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(3);
 
     // Single files slower than this are pointed out: usually a sign of trouble on the site or in a parser.
     private static readonly TimeSpan SlowDownload = TimeSpan.FromSeconds(2);
@@ -54,8 +52,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
 
     private async Task<List<LocalFile>> FromSiteAsync(Manifest manifest, Archive archive, CancellationToken cancellationToken)
     {
-        using var http = new HttpClient { Timeout = PageTimeout };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+        using var http = Http.Create(onRetry: message => Console.WriteLine($"  retry: {message}"));
 
         Stage("Discovering schedules on vsu.by");
         var discoveryStarted = Stopwatch.GetTimestamp();
@@ -91,7 +88,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                         results.Add(result);
                         status = result.Status.ToString();
                     }
-                    catch (Exception ex) when (ex is HttpRequestException ||
+                    catch (Exception ex) when (ex is HttpRequestException or TimeoutRejectedException ||
                                                (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
                     {
                         _errors.Add($"{file.Url}: {ex.Message}");

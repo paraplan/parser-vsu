@@ -12,6 +12,10 @@ which links to every faculty schedule page.
 
 ## Stages
 
+All requests go through `Http`, which retries transient failures (HTTP 5xx, 408, 429, network errors, timeouts)
+up to three times with growing delays, so a single hiccup of the site does not fail a run.
+
+
 1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and collects links to `.xlsx`/`.xls` files,
    detecting the document kind by link text. The form of study is *not* taken from the page: faculties put
    part-time files into the full-time column and back.

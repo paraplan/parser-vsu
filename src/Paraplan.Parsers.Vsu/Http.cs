@@ -1,0 +1,65 @@
+using System.Globalization;
+using Microsoft.Extensions.Http.Resilience;
+using Polly;
+using Polly.Retry;
+
+namespace Paraplan.Parsers.Vsu;
+
+/// <summary>The HTTP client for university sites: retries transient failures so a single hiccup does not fail a run.</summary>
+/// <remarks>
+/// Retried: HTTP 5xx, 408 and 429 (honoring <c>Retry-After</c>), network errors and attempts that time out.
+/// Not retried: anything the server answers on purpose, such as 404 or 304.
+/// </remarks>
+public static class Http
+{
+    private const int MaxRetries = 3;
+    private static readonly TimeSpan FirstRetryDelay = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan AttemptTimeout = TimeSpan.FromSeconds(20);
+
+    /// <summary>Retries plus their delays (~2, 4, 8 s) fit in this, so the client does not cut them short.</summary>
+    private static readonly TimeSpan TotalTimeout = TimeSpan.FromMinutes(2);
+
+    /// <param name="onRetry">Told about every retry, to show it in the output.</param>
+    /// <param name="transport">The handler that actually sends requests; replaced in tests.</param>
+    /// <param name="retryDelay">The delay before the first retry; shortened in tests.</param>
+    public static HttpClient Create(
+        Action<string>? onRetry = null,
+        HttpMessageHandler? transport = null,
+        TimeSpan? retryDelay = null)
+    {
+        var pipeline = new ResiliencePipelineBuilder<HttpResponseMessage>()
+            .AddRetry(new HttpRetryStrategyOptions
+            {
+                MaxRetryAttempts = MaxRetries,
+                Delay = retryDelay ?? FirstRetryDelay,
+                BackoffType = DelayBackoffType.Exponential,
+                UseJitter = true,
+                OnRetry = args =>
+                {
+                    onRetry?.Invoke(Describe(args));
+                    return ValueTask.CompletedTask;
+                },
+            })
+            .AddTimeout(AttemptTimeout)
+            .Build();
+
+        var handler = new ResilienceHandler(pipeline)
+        {
+            InnerHandler = transport ?? new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(2) },
+        };
+
+        var client = new HttpClient(handler) { Timeout = TotalTimeout };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"ParaplanParser/{Banner.Version} (+https://github.com/paraplan/parser-vsu)");
+        return client;
+    }
+
+    /// <summary>«https://…/raspisanie.html: HTTP 502, retry 1 of 3 in 2.1 s».</summary>
+    private static string Describe(OnRetryArguments<HttpResponseMessage> args)
+    {
+        var url = args.Context.GetRequestMessage()?.RequestUri?.ToString() ?? "request";
+        var reason = args.Outcome.Exception?.Message ?? $"HTTP {(int)args.Outcome.Result!.StatusCode}";
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"{url}: {reason}, retry {args.AttemptNumber + 1} of {MaxRetries} in {args.RetryDelay.TotalSeconds:0.0} s");
+    }
+}
