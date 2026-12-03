@@ -31,7 +31,7 @@ internal static class Banner
     }
 
     /// <summary>Assembly version without the commit hash that the SDK appends after '+'.</summary>
-    private static string Version =>
+    public static string Version =>
         (Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0")
         .Split('+')[0];
 }

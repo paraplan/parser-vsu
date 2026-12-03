@@ -6,17 +6,24 @@ using Paraplan.Parsers.Vsu.Parsing;
 
 namespace Paraplan.Parsers.Vsu;
 
-/// <summary>One file and what it parsed into: a timetable or an assessment schedule.</summary>
+/// <summary>One schedule file and what became of it: parsed data, or the reason it could not be parsed.</summary>
+/// <param name="Sha256">Content hash: the file is <c>raw/objects/{first two chars}/{hash}.xlsx</c>.</param>
 /// <param name="Problems">Plausibility problems; empty when the data looks right.</param>
+/// <param name="Error">Why the file could not be parsed; null when it was.</param>
 public sealed record ParsedFile(
     ScheduleFile File,
+    string Sha256,
     Timetable? Timetable,
     AssessmentSchedule? Assessments,
-    IReadOnlyList<string> Problems);
+    IReadOnlyList<string> Problems,
+    string? Error);
 
 /// <summary>Writes parsed data as JSON: for review, CI artifacts and, later, the backend contract.</summary>
-internal static class Report
+public static class Report
 {
+    /// <summary>Bump when the JSON shape changes in a way readers have to know about.</summary>
+    public const int SchemaVersion = 1;
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
@@ -28,10 +35,15 @@ internal static class Report
     public static void Write(FileInfo output, IReadOnlyList<ParsedFile> files)
     {
         output.Directory?.Create();
+        File.WriteAllText(output.FullName, ToJson(files, DateTimeOffset.UtcNow));
+    }
 
-        var report = new
+    public static string ToJson(IReadOnlyList<ParsedFile> files, DateTimeOffset generatedAt) =>
+        JsonSerializer.Serialize(new
         {
-            GeneratedAt = DateTimeOffset.UtcNow,
+            SchemaVersion,
+            Parser = $"parser-vsu {Banner.Version}",
+            GeneratedAt = generatedAt,
             Files = files.Select(f => new
             {
                 Faculty = f.File.Faculty.Slug,
@@ -40,13 +52,11 @@ internal static class Report
                 f.File.Url,
                 f.File.StudyForm,
                 f.File.Kind,
+                f.Sha256,
+                f.Error,
+                Problems = f.Problems.Count > 0 ? f.Problems : null,
                 f.Timetable,
                 f.Assessments,
-                Problems = f.Problems.Count > 0 ? f.Problems : null,
             }),
-        };
-
-        using var stream = output.Create();
-        JsonSerializer.Serialize(stream, report, Json);
-    }
+        }, Json);
 }

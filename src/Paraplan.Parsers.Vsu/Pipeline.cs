@@ -134,26 +134,30 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
 
         foreach (var (file, path) in files)
         {
+            var sha256 = Path.GetFileNameWithoutExtension(path); // The archive names files by their hash.
             try
             {
                 switch (file.Kind)
                 {
                     case ScheduleKind.Classes:
                         var timetable = TimetableSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, timetable, null, Plausibility.Check(timetable)));
+                        parsed.Add(new ParsedFile(file, sha256, timetable, null, Plausibility.Check(timetable), Error: null));
                         break;
 
                     case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
                         var schedule = AssessmentSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, null, schedule, Plausibility.Check(schedule)));
+                        parsed.Add(new ParsedFile(file, sha256, null, schedule, Plausibility.Check(schedule), Error: null));
                         break;
                 }
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
             {
-                _errors.Add($"{file.Url}: {ex.Message}");
+                // Keep the file in the report too, so a broken one is visible there and not only in the log.
+                parsed.Add(new ParsedFile(file, sha256, null, null, [], ex.Message));
             }
         }
+
+        _errors.AddRange(parsed.Where(p => p.Error is not null).Select(p => $"{p.File.Url}: {p.Error}"));
 
         // Parsed but implausible data is an error too: most likely the layout changed in a way the parser did not notice.
         _errors.AddRange(parsed.SelectMany(p => p.Problems.Select(problem => $"{p.File.Url}: implausible data: {problem}")));
