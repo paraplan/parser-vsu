@@ -46,10 +46,12 @@ public static partial class AssessmentSheet
             var rows => throw Invalid($"Expected 3 or 4 header rows, found {rows}."),
         };
 
+        var header = FileHeader.Read(sheet, headerRow);
         var (groups, slots) = GroupHeader.Read(
-            sheet, FirstGroupColumn, headerRow, headerRow + 1, headerRow + 2, subgroupRow);
+            sheet, FirstGroupColumn, headerRow, headerRow + 1, headerRow + 2, subgroupRow, header.StudyForm);
 
-        return new AssessmentSchedule(KindOf(title), title, groups, ReadAssessments(sheet, firstRow, slots));
+        return new AssessmentSchedule(
+            header.Faculty, header.StudyForm, KindOf(title), title, groups, ReadAssessments(sheet, firstRow, slots));
     }
 
     private static List<Assessment> ReadAssessments(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
@@ -100,7 +102,7 @@ public static partial class AssessmentSheet
         {
             var time = times[^1];
             start = new TimeOnly(int.Parse(time.Groups["hour"].Value), int.Parse(time.Groups["minute"].Value));
-            note = rest[(time.Index + time.Length)..].Squash().TrimStart(',', ' ');
+            note = Text.Clean(rest[(time.Index + time.Length)..]).TrimStart(',', ' ');
             note = note.Length > 0 ? note : null;
             rest = rest[..time.Index];
         }
@@ -109,7 +111,7 @@ public static partial class AssessmentSheet
         var roomAt = rest.LastIndexOf("ауд.", StringComparison.OrdinalIgnoreCase);
         if (roomAt >= 0)
         {
-            room = rest[roomAt..].Squash().TrimEnd(',', ' ');
+            room = Text.Clean(rest[roomAt..]).TrimEnd(',', ' ');
             room = room.Length > 0 ? room : null;
             rest = rest[..roomAt];
         }
@@ -124,9 +126,9 @@ public static partial class AssessmentSheet
             subject = subject[Consultation.Length..].Squash();
 
         return new Entry(
-            subject.TrimEnd(',', ' '),
+            Text.Clean(subject).TrimEnd(',', ' '),
             isConsultation,
-            teachers.Select(m => m.Groups["name"].Value.Squash()).ToList(),
+            teachers.Select(m => Text.People(m.Groups["name"].Value)).ToList(),
             room,
             start,
             note);

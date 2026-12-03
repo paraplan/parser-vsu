@@ -8,8 +8,9 @@ namespace Paraplan.Parsers.Vsu.Parsing;
 /// </summary>
 internal static partial class GroupHeader
 {
+    /// <param name="fileForm">The form of study from the file header, for groups whose names do not tell.</param>
     public static (List<Group> Groups, SortedDictionary<int, Slot> Slots) Read(
-        Sheet sheet, int firstColumn, int courseRow, int specialtyRow, int groupRow, int? subgroupRow)
+        Sheet sheet, int firstColumn, int courseRow, int specialtyRow, int groupRow, int? subgroupRow, StudyForm fileForm)
     {
         var slots = new SortedDictionary<int, Slot>();
         var headers = new List<(string Name, int Course, string Specialty)>();
@@ -38,7 +39,14 @@ internal static partial class GroupHeader
                 list.Add(subgroup);
         }
 
-        var groups = headers.Select(h => new Group(h.Name, h.Course, h.Specialty, subgroups[h.Name])).ToList();
+        var groups = headers
+            .Select(h => new Group(
+                h.Name,
+                StudyForms.FromGroupName(h.Name) is var form and not StudyForm.Unknown ? form : fileForm,
+                h.Course,
+                h.Specialty,
+                subgroups[h.Name]))
+            .ToList();
         return (groups, slots);
     }
 
@@ -54,8 +62,11 @@ internal static partial class GroupHeader
     private static int CourseOf(string text) =>
         Digits().Match(text) is { Success: true } match ? int.Parse(match.Value) : 0;
 
-    /// <summary>Drops the program length that some files append: «Психология (8сем)» → «Психология».</summary>
-    private static string SpecialtyOf(string text) => Semesters().Replace(text, "");
+    /// <summary>
+    /// Drops the program length that some files append and a trailing period:
+    /// «Психология (8сем)» → «Психология», «Правоведение.» → «Правоведение».
+    /// </summary>
+    private static string SpecialtyOf(string text) => Text.Label(Semesters().Replace(text, ""));
 
     [GeneratedRegex(@"\d+")]
     private static partial Regex Digits();

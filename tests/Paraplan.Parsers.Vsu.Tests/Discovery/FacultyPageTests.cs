@@ -14,7 +14,6 @@ public class FacultyPageTests
         Assert.Equal(
             "/images/rasp/2026-2027/1sem/FMiIT/11.27/РасписаниеФМиИТ30.11.2026-05.12.2026.xlsx",
             Uri.UnescapeDataString(file.Url.AbsolutePath));
-        Assert.Equal(StudyForm.FullTime, file.StudyForm);
         Assert.Equal(ScheduleKind.Classes, file.Kind);
     }
 
@@ -29,25 +28,6 @@ public class FacultyPageTests
         Assert.DoesNotContain(files, f => f.Url.AbsolutePath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(files, f => f.Url.AbsolutePath.Contains("decoy"));
         Assert.Contains(files, f => f.Url.AbsolutePath.EndsWith(".xls", StringComparison.OrdinalIgnoreCase));
-    }
-
-    [Fact]
-    public void Detects_study_form_with_header_in_thead()
-    {
-        var files = Parse("pedagogicheskij-fakultet");
-
-        Assert.Equal(8, files.Count(f => f.StudyForm == StudyForm.FullTime));
-        Assert.Equal(5, files.Count(f => f.StudyForm == StudyForm.PartTime));
-        Assert.DoesNotContain(files, f => f.StudyForm == StudyForm.Unknown);
-    }
-
-    [Fact]
-    public void Detects_study_form_with_header_in_first_row()
-    {
-        var files = Parse("yuridicheskij");
-
-        Assert.Equal(2, files.Count(f => f.StudyForm == StudyForm.FullTime));
-        Assert.Equal(15, files.Count(f => f.StudyForm == StudyForm.PartTime));
     }
 
     [Fact]

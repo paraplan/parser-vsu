@@ -2,7 +2,11 @@ namespace Paraplan.Parsers.Vsu.Parsing;
 
 /// <summary>A credit, exam or coursework defense schedule («расписание зачётов / экзаменов / защит») for several groups.</summary>
 /// <param name="Title">As written in the file, e.g. «РАСПИСАНИЕ ДИФФЕРЕНЦИРОВАННОГО ЗАЧЕТА ПО ПРАКТИКЕ».</param>
+/// <param name="Faculty">As the file names it, e.g. «Социальной педагогики и психологии».</param>
+/// <param name="StudyForm">As the file header declares it; each group also has its own, which is more reliable.</param>
 public sealed record AssessmentSchedule(
+    string? Faculty,
+    StudyForm StudyForm,
     AssessmentKind Kind,
     string Title,
     IReadOnlyList<Group> Groups,

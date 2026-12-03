@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -22,14 +23,14 @@ public sealed record ParsedFile(
 public static class Report
 {
     /// <summary>Bump when the JSON shape changes in a way readers have to know about.</summary>
-    public const int SchemaVersion = 1;
+    public const int SchemaVersion = 2;
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // Keep Cyrillic readable.
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        Converters = { new JsonStringEnumConverter() },
+        Converters = { new JsonStringEnumConverter(), new TimeConverter() },
     };
 
     public static void Write(FileInfo output, IReadOnlyList<ParsedFile> files)
@@ -46,17 +47,30 @@ public static class Report
             GeneratedAt = generatedAt,
             Files = files.Select(f => new
             {
-                Faculty = f.File.Faculty.Slug,
-                FacultyName = f.File.Faculty.Name,
-                f.File.Title,
-                f.File.Url,
-                f.File.StudyForm,
-                f.File.Kind,
-                f.Sha256,
+                // Where the file was published; the parsed data names its own faculty and form of study.
+                Source = new
+                {
+                    Faculty = f.File.Faculty.Slug,
+                    FacultyName = f.File.Faculty.Name,
+                    f.File.Title,
+                    f.File.Url,
+                    f.File.Kind,
+                    f.Sha256,
+                },
                 f.Error,
                 Problems = f.Problems.Count > 0 ? f.Problems : null,
                 f.Timetable,
                 f.Assessments,
             }),
         }, Json);
+
+    /// <summary>«09:25», 24-hour, without seconds.</summary>
+    private sealed class TimeConverter : JsonConverter<TimeOnly>
+    {
+        public override TimeOnly Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            TimeOnly.ParseExact(reader.GetString()!, "HH:mm", CultureInfo.InvariantCulture);
+
+        public override void Write(Utf8JsonWriter writer, TimeOnly value, JsonSerializerOptions options) =>
+            writer.WriteStringValue(value.ToString("HH:mm", CultureInfo.InvariantCulture));
+    }
 }

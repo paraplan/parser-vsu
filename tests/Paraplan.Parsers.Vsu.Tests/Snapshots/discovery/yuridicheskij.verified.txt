@@ -7,7 +7,6 @@
     },
     Title: Расписание занятий с 30.11,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/Расп_2026-11-30_ЮФ_ДФПО_2026-11-30_08_06_47.xlsx,
-    StudyForm: FullTime,
     Kind: Classes
   },
   {
@@ -18,7 +17,6 @@
     },
     Title: Расписание с 7.12,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/1Расп_2026-12-07_ЮФ_ДФПО_2026-12-01_12_12_37.xlsx,
-    StudyForm: FullTime,
     Kind: Classes
   },
   {
@@ -29,7 +27,6 @@
     },
     Title: Расписание с 30.11,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/Расп_2026-11-30_ЮФ_ЗФПО_2026-11-27_13_25_25.xlsx,
-    StudyForm: PartTime,
     Kind: Classes
   },
   {
@@ -40,7 +37,6 @@
     },
     Title: Расписание с 7.12,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/2Расп_2026-12-07_ЮФ_ЗФПО_2026-12-02_09_07_12.xlsx,
-    StudyForm: PartTime,
     Kind: Classes
   },
   {
@@ -51,7 +47,6 @@
     },
     Title: Расписание с 14.12,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.16/Расписание с 14.12заочное изм.xlsx,
-    StudyForm: PartTime,
     Kind: Classes
   },
   {
@@ -62,7 +57,6 @@
     },
     Title: Расписание с 21.12,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.23/Расп_2026-12-21_ЮФ_ЗФПО_2026-10-27_10_56_22.xlsx,
-    StudyForm: PartTime,
     Kind: Classes
   },
   {
@@ -73,7 +67,6 @@
     },
     Title: Расписание с 28.12,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.16/Расписание с 28.12 заочное изм.xlsx,
-    StudyForm: PartTime,
     Kind: Classes
   },
   {
@@ -84,7 +77,6 @@
     },
     Title: Расписание зачетов 1 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/09.25/Расписание зачетов 1 курс ЮФ ЗФПО.xlsx,
-    StudyForm: PartTime,
     Kind: Credits
   },
   {
@@ -95,7 +87,6 @@
     },
     Title: Расписание экзаменов 1 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/09.25/Расписание экзаменов 1 курс ЮФ ЗФПО.xlsx,
-    StudyForm: PartTime,
     Kind: Exams
   },
   {
@@ -106,7 +97,6 @@
     },
     Title: Расписание зачетов 2 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.30/Расписание зачетов 2 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Credits
   },
   {
@@ -117,7 +107,6 @@
     },
     Title: Расписание экзаменов 2 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.23/Расписание экзаменов 2 курс ЗФПО.xlsx,
-    StudyForm: PartTime,
     Kind: Exams
   },
   {
@@ -128,7 +117,6 @@
     },
     Title: Расписание зачетов 3 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.13/Расписание зачетов 3 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Credits
   },
   {
@@ -139,7 +127,6 @@
     },
     Title: Расписание экзаменов 3 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.13/Расписание экзаменов 3 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Exams
   },
   {
@@ -150,7 +137,6 @@
     },
     Title: Расписание зачетов 4 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/Расписание зачетов 4 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Credits
   },
   {
@@ -161,7 +147,6 @@
     },
     Title: Расписание экзаменов 4 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/11.27/Расписание экзаменов 4 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Exams
   },
   {
@@ -172,7 +157,6 @@
     },
     Title: Расписание зачетов 5 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.09/12/Расписание зачетов 5 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Credits
   },
   {
@@ -183,7 +167,6 @@
     },
     Title: Расписание экзаменов 5 курс,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/UF/10.09/12/Расписание экзаменов5 курс.xlsx,
-    StudyForm: PartTime,
     Kind: Exams
   }
 ]

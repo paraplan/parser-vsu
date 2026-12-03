@@ -7,7 +7,6 @@
     },
     Title: Расписание занятий с 30.11.-5.12.2026,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FMiIT/11.27/РасписаниеФМиИТ30.11.2026-05.12.2026.xlsx,
-    StudyForm: FullTime,
     Kind: Classes
   },
   {
@@ -18,7 +17,6 @@
     },
     Title: Диф. зач. практика заочное,
     Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FMiIT/11.13/Диф зач практика заочное.xlsx,
-    StudyForm: FullTime,
     Kind: Credits
   }
 ]

@@ -1,9 +1,12 @@
 ﻿{
+  Faculty: Социальной педагогики и психологии,
+  StudyForm: FullTime,
   Kind: Exam,
   Title: РАСПИСАНИЕ ЭКЗАМЕНОВ,
   Groups: [
     {
       Name: 26Пс1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Психология,
       Subgroups: [
@@ -13,6 +16,7 @@
     },
     {
       Name: 26Пс2д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Психология,
       Subgroups: [
@@ -21,6 +25,7 @@
     },
     {
       Name: 26СПиПО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Социально-педагогическое и психологическое образование,
       Subgroups: [
@@ -37,7 +42,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-04,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Деятельность практического психолога,
       IsConsultation: true,
       Teachers: [
@@ -52,7 +57,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-04,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: История белорусской государственности,
       IsConsultation: true,
       Teachers: [
@@ -67,7 +72,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-05,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Деятельность практического психолога,
       IsConsultation: false,
       Teachers: [
@@ -81,7 +86,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-05,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Деятельность практического психолога,
       IsConsultation: true,
       Teachers: [
@@ -96,7 +101,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-05,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: История белорусской государственности,
       IsConsultation: false,
       Teachers: [
@@ -110,7 +115,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-06,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Деятельность практического психолога,
       IsConsultation: false,
       Teachers: [
@@ -125,7 +130,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-08,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: История белорусской государственности,
       IsConsultation: true,
       Teachers: [
@@ -139,7 +144,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-08,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: История белорусской государственности,
       IsConsultation: true,
       Teachers: [
@@ -154,7 +159,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-08,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Общая психология,
       IsConsultation: true,
       Teachers: [
@@ -169,7 +174,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-09,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: История белорусской государственности,
       IsConsultation: false,
       Teachers: [
@@ -184,7 +189,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-09,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -198,7 +203,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-11,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: История белорусской государственности,
       IsConsultation: false,
       Teachers: [
@@ -213,7 +218,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-12,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Общая психология,
       IsConsultation: true,
       Teachers: [
@@ -228,7 +233,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-12,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Современная политэкономия,
       IsConsultation: true,
       Teachers: [
@@ -243,7 +248,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-13,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -258,7 +263,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-13,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Современная политэкономия,
       IsConsultation: false,
       Teachers: [
@@ -272,7 +277,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-14,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Общая психология,
       IsConsultation: true,
       Teachers: [
@@ -287,7 +292,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-15,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Современная политэкономия,
       IsConsultation: true,
       Teachers: [
@@ -301,7 +306,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-15,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -316,7 +321,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-16,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Социальная политика,
       IsConsultation: true,
       Teachers: [
@@ -331,7 +336,7 @@
         26Пс1д_2
       ],
       Date: 2027-01-18,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Современная политэкономия,
       IsConsultation: false,
       Teachers: [
@@ -346,7 +351,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-18,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Социальная политика,
       IsConsultation: false,
       Teachers: [
@@ -360,7 +365,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-19,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Современная политэкономия,
       IsConsultation: true,
       Teachers: [
@@ -374,7 +379,7 @@
         26Пс2д_1
       ],
       Date: 2027-01-20,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Современная политэкономия,
       IsConsultation: false,
       Teachers: [
@@ -389,7 +394,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-21,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Педагогика,
       IsConsultation: true,
       Teachers: [
@@ -404,7 +409,7 @@
         26СПиПО1д_2
       ],
       Date: 2027-01-22,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Педагогика,
       IsConsultation: false,
       Teachers: [

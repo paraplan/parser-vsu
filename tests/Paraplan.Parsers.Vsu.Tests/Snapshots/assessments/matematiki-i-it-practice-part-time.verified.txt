@@ -1,0 +1,31 @@
+﻿{
+  Faculty: Математики и информационных технологий,
+  StudyForm: FullTime,
+  Title: РАСПИСАНИЕ ДИФФЕРЕНЦИРОВАННЫХ ЗАЧЁТОВ ПО ПРАКТИКЕ,
+  Groups: [
+    {
+      Name: 23ПИнж1з,
+      StudyForm: PartTime,
+      Course: 4,
+      Specialty: Программная инженерия,
+      Subgroups: [
+        23ПИнж1з_1,
+        23ПИнж1з_2
+      ]
+    }
+  ],
+  Assessments: [
+    {
+      Group: 23ПИнж1з,
+      Subgroups: [
+        23ПИнж1з_1,
+        23ПИнж1з_2
+      ],
+      Date: 2026-12-04,
+      Start: 14:40,
+      Subject: Дифференцированный зачёт по преддипломной практике,
+      IsConsultation: false,
+      Room: ауд. 306
+    }
+  ]
+}

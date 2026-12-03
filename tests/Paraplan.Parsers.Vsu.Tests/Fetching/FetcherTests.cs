@@ -12,7 +12,6 @@ public sealed class FetcherTests : IDisposable
         new Faculty("matematiki-i-it", "Факультет математики и информационных технологий"),
         "Расписание занятий с 30.11.-5.12.2026",
         new Uri("https://www.vsu.by/images/rasp/2026-2027/1sem/FMiIT/11.27/schedule.xlsx"),
-        StudyForm.FullTime,
         ScheduleKind.Classes);
 
     private readonly TempDirectory _dir = new();
@@ -23,10 +22,10 @@ public sealed class FetcherTests : IDisposable
     {
         _server.Serve("v1", "\"etag-1\"");
 
-        var result = await NewFetcher().FetchAsync(Schedule);
+        var result = await NewFetcher().FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         Assert.Equal(FetchStatus.New, result.Status);
-        Assert.Equal("v1", await File.ReadAllTextAsync(result.Path));
+        Assert.Equal("v1", await File.ReadAllTextAsync(result.Path, TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -34,13 +33,13 @@ public sealed class FetcherTests : IDisposable
     {
         _server.Serve("v1", "\"etag-1\"");
         var fetcher = NewFetcher();
-        await fetcher.FetchAsync(Schedule);
+        await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
-        var result = await fetcher.FetchAsync(Schedule);
+        var result = await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         Assert.Equal("\"etag-1\"", _server.LastIfNoneMatch);
         Assert.Equal(FetchStatus.NotModified, result.Status);
-        Assert.Equal("v1", await File.ReadAllTextAsync(result.Path));
+        Assert.Equal("v1", await File.ReadAllTextAsync(result.Path, TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -48,10 +47,10 @@ public sealed class FetcherTests : IDisposable
     {
         _server.Serve("v1", "\"etag-1\"");
         var fetcher = NewFetcher();
-        var first = await fetcher.FetchAsync(Schedule);
+        var first = await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
         File.Delete(first.Path);
 
-        var result = await fetcher.FetchAsync(Schedule);
+        var result = await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         Assert.Null(_server.LastIfNoneMatch);
         Assert.Equal(FetchStatus.Unchanged, result.Status);
@@ -63,10 +62,10 @@ public sealed class FetcherTests : IDisposable
     {
         var fetcher = NewFetcher();
         _server.Serve("v1", "\"etag-1\"");
-        await fetcher.FetchAsync(Schedule);
+        await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         _server.Serve("v1", "\"etag-2\"");
-        var result = await fetcher.FetchAsync(Schedule);
+        var result = await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         Assert.Equal(FetchStatus.Unchanged, result.Status);
     }
@@ -77,10 +76,10 @@ public sealed class FetcherTests : IDisposable
         var manifest = NewManifest();
         var fetcher = NewFetcher(manifest);
         _server.Serve("v1", "\"etag-1\"");
-        await fetcher.FetchAsync(Schedule);
+        await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         _server.Serve("v2", "\"etag-2\"");
-        var result = await fetcher.FetchAsync(Schedule);
+        var result = await fetcher.FetchAsync(Schedule, TestContext.Current.CancellationToken);
 
         Assert.Equal(FetchStatus.Changed, result.Status);
         Assert.Equal(2, manifest.Find(Schedule.Url)!.History.Count);
@@ -91,7 +90,7 @@ public sealed class FetcherTests : IDisposable
     {
         var manifest = NewManifest();
         _server.Serve("v1", "\"etag-1\"");
-        await NewFetcher(manifest).FetchAsync(Schedule);
+        await NewFetcher(manifest).FetchAsync(Schedule, TestContext.Current.CancellationToken);
         manifest.Save();
 
         var entry = NewManifest().Find(Schedule.Url);

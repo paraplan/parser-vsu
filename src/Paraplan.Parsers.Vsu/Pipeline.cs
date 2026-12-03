@@ -98,7 +98,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                         status = "Error";
                     }
 
-                    Console.WriteLine($"  {status,-11} [{file.StudyForm,-8}] [{file.Kind,-8}] {file.Title}{Slow(fileStarted, SlowDownload)}");
+                    Console.WriteLine($"  {status,-11} [{file.Kind,-8}] {file.Title}{Slow(fileStarted, SlowDownload)}");
                 }
                 Console.WriteLine();
             }

@@ -42,15 +42,15 @@ public class PlausibilityTests
     [Fact]
     public void Flags_empty_assessment_schedule()
     {
-        var schedule = new AssessmentSchedule(AssessmentKind.Exam, "РАСПИСАНИЕ ЭКЗАМЕНОВ", [], []);
+        var schedule = new AssessmentSchedule(null, StudyForm.FullTime, AssessmentKind.Exam, "РАСПИСАНИЕ ЭКЗАМЕНОВ", [], []);
 
         Assert.Equal(new[] { "No groups.", "No entries." }, Plausibility.Check(schedule));
     }
 
     private static Timetable Week(Lesson lesson) =>
-        new(new DateOnly(2026, 11, 30), new DateOnly(2026, 12, 5), [Preschool], [lesson]);
+        new("Педагогический", StudyForm.FullTime, new DateOnly(2026, 11, 30), new DateOnly(2026, 12, 5), [Preschool], [lesson]);
 
-    private static readonly Group Preschool = new("26ДО1д", 1, "Дошкольное образование", ["26ДО1д_1"]);
+    private static readonly Group Preschool = new("26ДО1д", StudyForm.FullTime, 1, "Дошкольное образование", ["26ДО1д_1"]);
 
     private static Lesson LessonOn(DateOnly date, TimeOnly start, TimeOnly end) =>
         new("26ДО1д", ["26ДО1д_1"], date, 1, start, end, "Педагогика", "Лек", "Слепцова Л. Ю.", "ауд. 210 (ПФ)");

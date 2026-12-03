@@ -37,11 +37,18 @@ public static partial class TimetableSheet
         var subgroupRow = sheet.FindRow(titleRow + 1, row => GroupColumns(sheet).Any(c => Subgroup().IsMatch(sheet[row, c])))
             ?? throw Invalid("Subgroup row («…_1», «…_2») not found.");
 
+        var header = FileHeader.Read(sheet, titleRow);
         var (groups, slots) = GroupHeader.Read(
-            sheet, FirstGroupColumn, subgroupRow - 3, subgroupRow - 2, subgroupRow - 1, subgroupRow);
+            sheet, FirstGroupColumn, subgroupRow - 3, subgroupRow - 2, subgroupRow - 1, subgroupRow, header.StudyForm);
         var lessons = ReadLessons(sheet, subgroupRow + 1, slots);
 
-        return new Timetable(ParseDay(week.Groups["from"].Value), ParseDay(week.Groups["to"].Value), groups, lessons);
+        return new Timetable(
+            header.Faculty,
+            header.StudyForm,
+            ParseDay(week.Groups["from"].Value),
+            ParseDay(week.Groups["to"].Value),
+            groups,
+            lessons);
     }
 
     private static List<Lesson> ReadLessons(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
@@ -76,8 +83,8 @@ public static partial class TimetableSheet
                     continue;
 
                 var (subject, type) = SplitType(text);
-                var teacher = NullIfEmpty(sheet[row + 1, column]);
-                var room = NullIfEmpty(sheet[row + 2, column]);
+                var teacher = NullIfEmpty(Text.People(sheet[row + 1, column]));
+                var room = NullIfEmpty(Text.Clean(sheet[row + 2, column]));
                 foreach (var (group, subgroups) in GroupHeader.Attendees(slots, sheet.AreaOf(row, column)))
                     lessons.Add(new Lesson(group, subgroups, day, number, start, end, subject, type, teacher, room));
             }
@@ -89,8 +96,8 @@ public static partial class TimetableSheet
     /// <summary>«Педагогика (Лек)» → («Педагогика», «Лек»). Parentheses with a dot belong to the subject: «Физ.культура(спец.группа)».</summary>
     private static (string Subject, string? Type) SplitType(string text) =>
         SubjectWithType().Match(text) is { Success: true } match
-            ? (match.Groups["subject"].Value, match.Groups["type"].Value)
-            : (text, null);
+            ? (Text.Clean(match.Groups["subject"].Value), Text.Clean(match.Groups["type"].Value))
+            : (Text.Clean(text), null);
 
     /// <summary>«30 ноября 2026 г.» or «November 30, 2026».</summary>
     private static DateOnly? ParseDate(string text)

@@ -1,8 +1,11 @@
 ﻿{
+  Faculty: Социальной педагогики и психологии,
+  StudyForm: FullTime,
   Title: РАСПИСАНИЕ ЗАЧЁТОВ,
   Groups: [
     {
       Name: 26Пс1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Психология,
       Subgroups: [
@@ -12,6 +15,7 @@
     },
     {
       Name: 26Пс2д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Психология,
       Subgroups: [
@@ -20,6 +24,7 @@
     },
     {
       Name: 26СПиПО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Социально-педагогическое и психологическое образование,
       Subgroups: [
@@ -35,7 +40,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-15,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Физиологические основы поведения,
       IsConsultation: false,
       Teachers: [
@@ -50,7 +55,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-18,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Физиологические основы поведения,
       IsConsultation: false,
       Teachers: [
@@ -65,7 +70,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-18,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Белорусский язык (профессиональная лексика),
       IsConsultation: false,
       Teachers: [
@@ -80,7 +85,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-22,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Белорусский язык (профессиональная лексика),
       IsConsultation: false,
       Teachers: [
@@ -94,7 +99,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-22,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Белорусский язык (профессиональная лексика),
       IsConsultation: false,
       Teachers: [
@@ -109,7 +114,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-22,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Основы педагогики и современное образование,
       IsConsultation: false,
       Teachers: [
@@ -124,7 +129,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-23,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Анатомия нервной системы,
       IsConsultation: false,
       Teachers: [
@@ -138,7 +143,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-23,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Анатомия нервной системы,
       IsConsultation: false,
       Teachers: [
@@ -153,7 +158,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-23,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Академический практикум,
       IsConsultation: false,
       Teachers: [
@@ -167,7 +172,7 @@
         26Пс1д_1
       ],
       Date: 2026-12-24,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -181,7 +186,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-24,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -195,7 +200,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-24,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -210,7 +215,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-24,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -224,7 +229,7 @@
         26СПиПО1д_1
       ],
       Date: 2026-12-24,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -238,7 +243,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-24,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -252,7 +257,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-28,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: История психологии,
       IsConsultation: false,
       Teachers: [
@@ -267,7 +272,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-28,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -282,7 +287,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-29,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -297,7 +302,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Информационные технологии в образовании,
       IsConsultation: false,
       Teachers: [
@@ -312,7 +317,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-30,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Информационные технологии,
       IsConsultation: false,
       Teachers: [
@@ -326,7 +331,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-30,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Информационные технологии,
       IsConsultation: false,
       Teachers: [
@@ -341,7 +346,7 @@
         26СПиПО1д_2
       ],
       Date: 2026-12-30,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Введение в профессию,
       IsConsultation: false,
       Teachers: [
@@ -357,7 +362,7 @@
         26Пс1д_2
       ],
       Date: 2026-12-31,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: История психологии,
       IsConsultation: false,
       Teachers: [
@@ -371,7 +376,7 @@
         26Пс2д_1
       ],
       Date: 2026-12-31,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [

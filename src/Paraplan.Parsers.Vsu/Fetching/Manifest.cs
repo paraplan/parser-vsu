@@ -51,7 +51,6 @@ public sealed class Manifest
         new Faculty(entry.Faculty, entry.FacultyName.Length > 0 ? entry.FacultyName : entry.Faculty),
         entry.Title,
         new Uri(url),
-        entry.StudyForm,
         entry.Kind);
 
     /// <summary>Records that <paramref name="file"/> was downloaded, with its current ETag and content hash.</summary>
@@ -73,7 +72,6 @@ public sealed class Manifest
         entry.Faculty = file.Faculty.Slug;
         entry.FacultyName = file.Faculty.Name;
         entry.Title = file.Title;
-        entry.StudyForm = file.StudyForm;
         entry.Kind = file.Kind;
         entry.LastSeen = now;
         return entry;
@@ -94,7 +92,6 @@ public sealed class ManifestEntry
     public string Faculty { get; set; } = "";
     public string FacultyName { get; set; } = "";
     public string Title { get; set; } = "";
-    public StudyForm StudyForm { get; set; }
     public ScheduleKind Kind { get; set; }
     public string? ETag { get; set; }
     public DateTimeOffset FirstSeen { get; set; }

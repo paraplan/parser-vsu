@@ -42,6 +42,45 @@ public class TimetableSheetTests
     }
 
     [Fact]
+    public void Reads_faculty_and_study_form_from_file()
+    {
+        var timetable = Parse("pedagogicheskij-full-time-1");
+
+        Assert.Equal("Педагогический", timetable.Faculty);
+        Assert.Equal(StudyForm.FullTime, timetable.StudyForm);
+        Assert.All(timetable.Groups, g => Assert.Equal(StudyForm.FullTime, g.StudyForm));
+    }
+
+    [Fact]
+    public void Reads_part_time_groups()
+    {
+        var timetable = Parse("yuridicheskij-part-time");
+
+        Assert.Equal(StudyForm.PartTime, timetable.StudyForm);
+        Assert.Equal(StudyForm.PartTime, timetable.Groups.Single(g => g.Name == "26Пр1зс").StudyForm);
+        Assert.Equal(StudyForm.PartTime, timetable.Groups.Single(g => g.Name == "25Пр1з").StudyForm);
+    }
+
+    [Fact]
+    public void Reads_english_file_header()
+    {
+        var timetable = Parse("obucheniya-inostrannykh-grazhdan-full-time-1");
+
+        Assert.Equal("The faculty of foreign citizens training", timetable.Faculty);
+        Assert.Equal(StudyForm.FullTime, timetable.StudyForm);
+        Assert.Equal(StudyForm.FullTime, timetable.Groups.Single(g => g.Name == "26ДЗ1д_АНГЛ").StudyForm);
+    }
+
+    [Fact]
+    public void Drops_trailing_period_from_specialty()
+    {
+        // «Правоведение.» in the file.
+        var groups = Parse("yuridicheskij-part-time").Groups;
+
+        Assert.DoesNotContain(groups, g => g.Specialty.EndsWith('.'));
+    }
+
+    [Fact]
     public void Reads_groups_with_three_subgroups()
     {
         var group = Parse("yuridicheskij-part-time").Groups.Single(g => g.Name == "26Пр1зс");

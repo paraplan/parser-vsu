@@ -13,7 +13,8 @@ which links to every faculty schedule page.
 ## Stages
 
 1. **Discovery** — `Crawler` reads the faculty list, crawls faculty pages and collects links to `.xlsx`/`.xls` files,
-   detecting the form of study (by table column) and the document kind (by link text).
+   detecting the document kind by link text. The form of study is *not* taken from the page: faculties put
+   part-time files into the full-time column and back.
 2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:
    - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
    - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
@@ -23,6 +24,11 @@ which links to every faculty schedule page.
      including part-time and the English-language schedules of the Faculty for Foreign Citizens;
    - `AssessmentSheet` — credit, exam and coursework defense schedules: one cell per entry with
      subject, teachers, room, start time and an optional note; consultations before exams are marked.
+
+   Each file names its faculty and form of study in the header, and each group has its own form of study,
+   taken from its name (`26ДО1д` — full-time, `23ПИнж1з`, `26Пр1зс` — part-time), since headers are sometimes wrong.
+   All text goes through `Text`: escaping left over in the source is removed, quotes become «», Latin look-alikes
+   inside Cyrillic words are fixed, and people are written as «Фамилия И. О.».
 
 ## Running
 

@@ -12,7 +12,6 @@ public class ReportTests
         Pedagogy,
         "Расписание занятий 1 курса с 30.11.-5.12.26",
         new Uri("https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/1.xlsx"),
-        StudyForm.FullTime,
         ScheduleKind.Classes);
 
     [Fact]
@@ -24,17 +23,23 @@ public class ReportTests
         Assert.Equal(Report.SchemaVersion, json.GetProperty("schemaVersion").GetInt32());
 
         var file = json.GetProperty("files")[0];
-        Assert.Equal("pedagogicheskij-fakultet", file.GetProperty("faculty").GetString());
-        Assert.Equal("Педагогический факультет", file.GetProperty("facultyName").GetString());
-        Assert.Equal("FullTime", file.GetProperty("studyForm").GetString());
-        Assert.Equal("Classes", file.GetProperty("kind").GetString());
-        Assert.Equal("ab12", file.GetProperty("sha256").GetString());
+        var source = file.GetProperty("source");
+        Assert.Equal("pedagogicheskij-fakultet", source.GetProperty("faculty").GetString());
+        Assert.Equal("Педагогический факультет", source.GetProperty("facultyName").GetString());
+        Assert.Equal("Classes", source.GetProperty("kind").GetString());
+        Assert.Equal("ab12", source.GetProperty("sha256").GetString());
         Assert.False(file.TryGetProperty("error", out _));
         Assert.False(file.TryGetProperty("problems", out _));
 
-        var lesson = file.GetProperty("timetable").GetProperty("lessons")[0];
+        var written = file.GetProperty("timetable");
+        Assert.Equal("Педагогический", written.GetProperty("faculty").GetString());
+        Assert.Equal("FullTime", written.GetProperty("studyForm").GetString());
+        Assert.Equal("FullTime", written.GetProperty("groups")[0].GetProperty("studyForm").GetString());
+
+        var lesson = written.GetProperty("lessons")[0];
         Assert.Equal("2026-11-30", lesson.GetProperty("date").GetString());
-        Assert.Equal("08:00:00", lesson.GetProperty("start").GetString());
+        Assert.Equal("08:00", lesson.GetProperty("start").GetString());
+        Assert.Equal("09:25", lesson.GetProperty("end").GetString());
         Assert.Equal("Дошкольная педагогика", lesson.GetProperty("subject").GetString());
     }
 
