@@ -202,14 +202,26 @@ public class AssessmentSheetTests
         Assert.Contains("31.02.2027", error.Message);
     }
 
-    /// <summary>The smallest exam schedule: one group, one day.</summary>
-    private static Sheet Exams(string date, string cell) => Sheet.FromRows(
+    [Fact]
+    public void Reads_a_real_excel_date_and_goes_on()
+    {
+        // A date typed in by hand is not text: it must neither be lost nor end the table like a signature does.
+        var schedule = AssessmentSheet.Parse(Exams(
+            new DateTime(2027, 1, 4), "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40",
+            new object?[] { "05.01.2027 Вторник", "Консульт. Возрастная психология доц. Бахмат Е. М. ауд. 38, 11:30" }));
+
+        Assert.Equal(new[] { new DateOnly(2027, 1, 4), new DateOnly(2027, 1, 5) }, schedule.Assessments.Select(a => a.Date));
+    }
+
+    /// <summary>The smallest exam schedule: one group, one day, and more rows if needed.</summary>
+    private static Sheet Exams(object date, string cell, params object?[][] more) => Sheet.FromRows(
     [
         ["РАСПИСАНИЕ ЭКЗАМЕНОВ"],
         ["Дата", "1 курс"],
         ["", "Психология"],
         ["", "26Пс1д"],
         [date, cell],
+        .. more,
     ]);
 
     private static AssessmentSchedule Parse(string fixture) => AssessmentSheet.Parse(Sheet.Load(Fixture.Assessment(fixture)));

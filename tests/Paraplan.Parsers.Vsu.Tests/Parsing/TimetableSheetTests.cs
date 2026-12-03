@@ -212,8 +212,18 @@ public class TimetableSheetTests
         Assert.Contains("time not found", error.Message);
     }
 
+    [Fact]
+    public void Reads_a_real_excel_date()
+    {
+        // A date typed in by hand becomes a real Excel date instead of «30 ноября 2026 г.».
+        var timetable = TimetableSheet.Parse(
+            Week("РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ (30.11.2026 - 05.12.2026)", new DateTime(2026, 12, 1), "(08:00-09:25)"));
+
+        Assert.Equal(new DateOnly(2026, 12, 1), Assert.Single(timetable.Lessons).Date);
+    }
+
     /// <summary>The smallest class schedule: one group, one class.</summary>
-    private static Sheet Week(string title, string day, string time) => Sheet.FromRows(
+    private static Sheet Week(string title, object day, string time) => Sheet.FromRows(
     [
         [title],
         ["", "", "", "1 курс"],

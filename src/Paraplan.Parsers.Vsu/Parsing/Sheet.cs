@@ -14,12 +14,20 @@ public sealed class Sheet
     static Sheet() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
     private readonly string[][] _cells;
+    private readonly Dictionary<(int Row, int Column), DateOnly> _dates = new();
     private readonly Dictionary<(int Row, int Column), Area> _merged = new();
 
-    private Sheet(string[][] cells, IEnumerable<Area> merged)
+    /// <param name="rows">Cell values as the reader returns them: text, numbers, dates or null.</param>
+    private Sheet(IEnumerable<object?[]> rows, IEnumerable<Area> merged)
     {
-        _cells = cells;
-        ColumnCount = cells.Length == 0 ? 0 : cells.Max(row => row.Length);
+        _cells = rows.Select((values, r) => values.Select((value, c) =>
+        {
+            // A real Excel date, typed in by hand: keep the date itself, and show it as VSU files write dates.
+            if (value is DateTime date)
+                _dates[(r + 1, c + 1)] = DateOnly.FromDateTime(date);
+            return Format(value);
+        }).ToArray()).ToArray();
+        ColumnCount = _cells.Length == 0 ? 0 : _cells.Max(row => row.Length);
 
         foreach (var area in merged)
             for (var row = area.Top; row <= area.Bottom; row++)
@@ -40,12 +48,12 @@ public sealed class Sheet
     {
         using var reader = ExcelReaderFactory.CreateReader(stream);
 
-        var rows = new List<string[]>();
+        var rows = new List<object?[]>();
         while (reader.Read())
         {
-            var row = new string[reader.FieldCount];
+            var row = new object?[reader.FieldCount];
             for (var i = 0; i < row.Length; i++)
-                row[i] = Format(reader.GetValue(i));
+                row[i] = reader.GetValue(i);
             rows.Add(row);
         }
 
@@ -54,14 +62,21 @@ public sealed class Sheet
             .Select(m => new Area(m.FromRow + 1, m.FromColumn + 1, m.ToRow + 1, m.ToColumn + 1))
             .ToList();
 
-        return new Sheet(rows.ToArray(), merged);
+        return new Sheet(rows, merged);
     }
 
-    /// <summary>A sheet built from text, for checking parsers on layouts no real file has yet.</summary>
-    /// <param name="rows">Row by row, from row 1 and column A.</param>
+    /// <summary>A sheet built in code, for checking parsers on layouts no real file has yet.</summary>
+    /// <param name="rows">Row by row, from row 1 and column A: text, numbers or <see cref="DateTime"/> for a real Excel date.</param>
     /// <param name="merged">Merged areas, 1-based.</param>
-    public static Sheet FromRows(IEnumerable<string[]> rows, IEnumerable<Area>? merged = null) =>
-        new(rows.ToArray(), merged ?? []);
+    public static Sheet FromRows(IEnumerable<object?[]> rows, IEnumerable<Area>? merged = null) =>
+        new(rows, merged ?? []);
+
+    /// <summary>The cell's value when it is a real Excel date rather than text; merged areas resolved.</summary>
+    public DateOnly? DateAt(int row, int column)
+    {
+        var (top, left, _, _) = AreaOf(row, column);
+        return _dates.TryGetValue((top, left), out var date) ? date : null;
+    }
 
     /// <summary>Cell text as Excel shows it: every cell of a merged area shows the area's value.</summary>
     public string this[int row, int column]
@@ -103,7 +118,7 @@ public sealed class Sheet
         null => "",
         string text => text.Squash(),
         double number => number.ToString(CultureInfo.InvariantCulture),
-        DateTime date => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+        DateTime date => date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture),
         _ => Convert.ToString(value, CultureInfo.InvariantCulture)?.Squash() ?? "",
     };
 }

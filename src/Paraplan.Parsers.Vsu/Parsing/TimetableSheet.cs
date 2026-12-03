@@ -60,7 +60,7 @@ public static partial class TimetableSheet
 
         for (var row = firstRow; row <= sheet.RowCount; row++)
         {
-            date = ParseDate(sheet[row, DateColumn]) ?? date;
+            date = Dates.Read(sheet, row, DateColumn) ?? date;
 
             if (!sheet.IsAnchor(row, NumberColumn) ||
                 !int.TryParse(sheet[row, NumberColumn], NumberStyles.None, CultureInfo.InvariantCulture, out var number))
@@ -101,26 +101,9 @@ public static partial class TimetableSheet
             ? (Text.Clean(match.Groups["subject"].Value), Text.Clean(match.Groups["type"].Value))
             : (Text.Clean(text), null);
 
-    /// <summary>«30 ноября 2026 г.» or «November 30, 2026»; null when the text is not a date.</summary>
-    /// <exception cref="InvalidDataException">The text looks like a date that does not exist: «31 ноября 2026 г.».</exception>
-    private static DateOnly? ParseDate(string text)
-    {
-        var match = RussianDate().Match(text) is { Success: true } ru ? ru : EnglishDate().Match(text);
-        if (!match.Success || !Months.TryGetValue(match.Groups["month"].Value, out var month))
-            return null;
-
-        var year = int.Parse(match.Groups["year"].Value, CultureInfo.InvariantCulture);
-        var day = int.Parse(match.Groups["day"].Value, CultureInfo.InvariantCulture);
-        return year >= 1 && day >= 1 && day <= DateTime.DaysInMonth(year, month)
-            ? new DateOnly(year, month, day)
-            : throw Invalid($"No such date: «{text}».");
-    }
-
-    /// <exception cref="InvalidDataException">Not a date, or a date that does not exist: «31.11.2026».</exception>
+    /// <summary>A date in the title: «30.11.2026».</summary>
     private static DateOnly ParseDay(string text) =>
-        DateOnly.TryParseExact(text, "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
-            ? date
-            : throw Invalid($"No such date: «{text}».");
+        Dates.Parse(text) ?? throw Invalid($"No such date: «{text}».");
 
     private static IEnumerable<int> GroupColumns(Sheet sheet) =>
         Enumerable.Range(FirstGroupColumn, Math.Max(0, sheet.ColumnCount - FirstGroupColumn + 1));
@@ -128,14 +111,6 @@ public static partial class TimetableSheet
     private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
     private static InvalidDataException Invalid(string message) => new($"Unexpected timetable layout: {message}");
-
-    private static readonly Dictionary<string, int> Months = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["января"] = 1, ["февраля"] = 2, ["марта"] = 3, ["апреля"] = 4, ["мая"] = 5, ["июня"] = 6,
-        ["июля"] = 7, ["августа"] = 8, ["сентября"] = 9, ["октября"] = 10, ["ноября"] = 11, ["декабря"] = 12,
-        ["January"] = 1, ["February"] = 2, ["March"] = 3, ["April"] = 4, ["May"] = 5, ["June"] = 6,
-        ["July"] = 7, ["August"] = 8, ["September"] = 9, ["October"] = 10, ["November"] = 11, ["December"] = 12,
-    };
 
     [GeneratedRegex(@"^(РАСПИСАНИЕ|SCHEDULE)\b", RegexOptions.IgnoreCase)]
     private static partial Regex Title();
@@ -152,10 +127,4 @@ public static partial class TimetableSheet
 
     [GeneratedRegex(@"^(?<subject>.*?)\s*\((?<type>[^().]+)\)$")]
     private static partial Regex SubjectWithType();
-
-    [GeneratedRegex(@"(?<day>\d{1,2})\s+(?<month>\p{L}+)\s+(?<year>\d{4})")]
-    private static partial Regex RussianDate();
-
-    [GeneratedRegex(@"(?<month>\p{L}+)\s+(?<day>\d{1,2}),\s*(?<year>\d{4})")]
-    private static partial Regex EnglishDate();
 }
