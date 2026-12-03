@@ -1,0 +1,123 @@
+using Paraplan.Parsers.Vsu.Parsing;
+
+namespace Paraplan.Parsers.Vsu.Tests.Parsing;
+
+/// <remarks>Expected values were taken from the same files with an independent openpyxl script.</remarks>
+public class AssessmentSheetTests
+{
+    [Theory]
+    [InlineData("sotsialnoj-pedagogiki-i-psikhologii-exams-1", AssessmentKind.Exam, 3, 26)]
+    [InlineData("sotsialnoj-pedagogiki-i-psikhologii-credits-1", AssessmentKind.Credit, 3, 24)]
+    [InlineData("pedagogicheskij-credits-1", AssessmentKind.Credit, 5, 54)]
+    [InlineData("yuridicheskij-part-time-credits-1", AssessmentKind.Credit, 2, 12)]
+    [InlineData("fakultet-gumanitarnogo-znaniya-i-kommunikacij-credits-25rgf", AssessmentKind.Credit, 2, 2)]
+    [InlineData("fakultet-gumanitarnogo-znaniya-i-kommunikacij-practice-2", AssessmentKind.Credit, 1, 1)]
+    public void Reads_every_group_and_assessment(string fixture, AssessmentKind kind, int groups, int assessments)
+    {
+        var schedule = Parse(fixture);
+
+        Assert.Equal(kind, schedule.Kind);
+        Assert.Equal(groups, schedule.Groups.Count);
+        Assert.Equal(assessments, schedule.Assessments.Count);
+    }
+
+    [Fact]
+    public void Reads_exam_cell()
+    {
+        var schedule = Parse("sotsialnoj-pedagogiki-i-psikhologii-exams-1");
+        var exam = schedule.Assessments[2];
+
+        Assert.Equal("26Пс1д", exam.Group);
+        Assert.Equal(new[] { "26Пс1д_1", "26Пс1д_2" }, exam.Subgroups);
+        Assert.Equal(new DateOnly(2027, 1, 5), exam.Date);
+        Assert.Equal(new TimeOnly(8, 0), exam.Start);
+        Assert.Equal("Деятельность практического психолога", exam.Subject);
+        Assert.False(exam.IsConsultation);
+        Assert.Equal(new[] { "Каратерзи В. А." }, exam.Teachers);
+        Assert.Equal("ауд. 13 (ФСП, ФФКиС)", exam.Room);
+    }
+
+    [Fact]
+    public void Separates_consultations()
+    {
+        var schedule = Parse("sotsialnoj-pedagogiki-i-psikhologii-exams-1");
+        var consultation = schedule.Assessments[0];
+
+        Assert.True(consultation.IsConsultation);
+        Assert.Equal("Деятельность практического психолога", consultation.Subject);
+        Assert.Equal(new TimeOnly(14, 40), consultation.Start);
+        Assert.Equal(13, schedule.Assessments.Count(a => a.IsConsultation));
+    }
+
+    [Fact]
+    public void Reads_several_teachers()
+    {
+        var credit = Parse("fakultet-gumanitarnogo-znaniya-i-kommunikacij-credits-25rgf").Assessments
+            .Single(a => a.Group == "25РГФ2д");
+
+        Assert.Equal("Основы научно-исследовательской деятельности (языкознание/ литературоведение)", credit.Subject);
+        Assert.Equal(new[] { "Зайцева И. П.", "Кунтыш М.Ф." }, credit.Teachers);
+        Assert.Equal(new TimeOnly(14, 40), credit.Start);
+    }
+
+    [Fact]
+    public void Keeps_language_subgroups()
+    {
+        var group = Parse("fakultet-gumanitarnogo-znaniya-i-kommunikacij-credits-25rgf").Groups[0];
+
+        Assert.Equal(new[] { "25РГФ1д_1_А", "25РГФ1д_1_Н", "25РГФ1д_2_А" }, group.Subgroups);
+    }
+
+    [Fact]
+    public void Reads_file_without_subgroup_row()
+    {
+        var schedule = Parse("fakultet-gumanitarnogo-znaniya-i-kommunikacij-practice-2");
+        var credit = Assert.Single(schedule.Assessments);
+
+        Assert.Equal("РАСПИСАНИЕ ДИФФЕРЕНЦИРОВАННОГО ЗАЧЕТА ПО ПРАКТИКЕ", schedule.Title);
+        Assert.Empty(schedule.Groups[0].Subgroups);
+        Assert.Equal("25БФ1д", credit.Group);
+        Assert.Empty(credit.Subgroups);
+        Assert.Equal(new DateOnly(2026, 11, 24), credit.Date);
+        Assert.Equal("Адаптационно-педагогическая", credit.Subject);
+        Assert.Equal(new[] { "Дедова Е.С." }, credit.Teachers);
+        Assert.Equal("ауд. 607", credit.Room);
+    }
+
+    [Fact]
+    public void Reads_day_spanning_several_rows()
+    {
+        // 24.12.2026 takes two rows; the second one has no date of its own.
+        var day = Parse("sotsialnoj-pedagogiki-i-psikhologii-credits-1").Assessments
+            .Where(a => a.Date == new DateOnly(2026, 12, 24))
+            .ToList();
+
+        Assert.Equal(6, day.Count);
+        Assert.Contains(day, a => a.Subgroups.SequenceEqual(new[] { "26СПиПО1д_1" }) && a.Start == new TimeOnly(13, 5));
+    }
+
+    [Fact]
+    public void Allows_missing_room()
+    {
+        var credit = Parse("pedagogicheskij-credits-1").Assessments
+            .Single(a => a.Group == "26НО1д" && a.Date == new DateOnly(2026, 10, 27) && a.Start == new TimeOnly(14, 40));
+
+        Assert.Null(credit.Room);
+        Assert.Equal(new[] { "Шаврова Е. В." }, credit.Teachers);
+    }
+
+    [Fact]
+    public void Drops_program_length_from_specialty()
+    {
+        Assert.Equal("Психология", Parse("sotsialnoj-pedagogiki-i-psikhologii-exams-1").Groups[0].Specialty);
+    }
+
+    [Fact]
+    public void Rejects_class_schedule()
+    {
+        Assert.Throws<InvalidDataException>(() =>
+            AssessmentSheet.Parse(Sheet.Load(Fixture.Timetable("pedagogicheskij-full-time-1"))));
+    }
+
+    private static AssessmentSchedule Parse(string fixture) => AssessmentSheet.Parse(Sheet.Load(Fixture.Assessment(fixture)));
+}

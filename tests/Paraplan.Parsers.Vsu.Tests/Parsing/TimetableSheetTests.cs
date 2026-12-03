@@ -121,7 +121,7 @@ public class TimetableSheetTests
     public void Rejects_other_layouts()
     {
         // A credit schedule: «РАСПИСАНИЕ ЗАЧЁТОВ» without a week in the title and a different table.
-        Assert.Throws<InvalidDataException>(() => Parse("pedagogicheskij-credits-1"));
+        Assert.Throws<InvalidDataException>(() => TimetableSheet.Parse(Sheet.Load(Fixture.Assessment("pedagogicheskij-credits-1"))));
     }
 
     private static Timetable Parse(string fixture) => TimetableSheet.Parse(Sheet.Load(Fixture.Timetable(fixture)));

@@ -1,0 +1,64 @@
+using System.Text.RegularExpressions;
+
+namespace Paraplan.Parsers.Vsu.Parsing;
+
+/// <summary>
+/// The group header shared by class and assessment schedules: one column per subgroup
+/// (or per group, when a file has no subgroup row), with course, specialty and group above it.
+/// </summary>
+internal static partial class GroupHeader
+{
+    public static (List<Group> Groups, SortedDictionary<int, Slot> Slots) Read(
+        Sheet sheet, int firstColumn, int courseRow, int specialtyRow, int groupRow, int? subgroupRow)
+    {
+        var slots = new SortedDictionary<int, Slot>();
+        var headers = new List<(string Name, int Course, string Specialty)>();
+        var subgroups = new Dictionary<string, List<string>>();
+
+        for (var column = firstColumn; column <= sheet.ColumnCount; column++)
+        {
+            var name = sheet[groupRow, column];
+            var subgroup = subgroupRow is { } row ? sheet[row, column] : null;
+            if (name.Length == 0 || subgroup is "")
+                continue;
+
+            slots[column] = new Slot(name, subgroup);
+
+            if (!subgroups.TryGetValue(name, out var list))
+            {
+                subgroups[name] = list = [];
+                headers.Add((name, CourseOf(sheet[courseRow, column]), SpecialtyOf(sheet[specialtyRow, column])));
+            }
+
+            if (subgroup is not null)
+                list.Add(subgroup);
+        }
+
+        var groups = headers.Select(h => new Group(h.Name, h.Course, h.Specialty, subgroups[h.Name])).ToList();
+        return (groups, slots);
+    }
+
+    /// <summary>Who attends a cell spanning <paramref name="area"/>: grouped by group, in column order.</summary>
+    public static IEnumerable<(string Group, IReadOnlyList<string> Subgroups)> Attendees(
+        SortedDictionary<int, Slot> slots, Area area) =>
+        slots
+            .Where(s => s.Key >= area.Left && s.Key <= area.Right)
+            .GroupBy(s => s.Value.Group, s => s.Value.Subgroup)
+            .Select(g => (g.Key, (IReadOnlyList<string>)g.OfType<string>().ToList()));
+
+    /// <summary>«1 курс» or «1 year» → 1.</summary>
+    private static int CourseOf(string text) =>
+        Digits().Match(text) is { Success: true } match ? int.Parse(match.Value) : 0;
+
+    /// <summary>Drops the program length that some files append: «Психология (8сем)» → «Психология».</summary>
+    private static string SpecialtyOf(string text) => Semesters().Replace(text, "");
+
+    [GeneratedRegex(@"\d+")]
+    private static partial Regex Digits();
+
+    [GeneratedRegex(@"\s*\(\d+\s*сем\)$")]
+    private static partial Regex Semesters();
+}
+
+/// <param name="Subgroup">Null when the file has no subgroup row.</param>
+internal sealed record Slot(string Group, string? Subgroup);

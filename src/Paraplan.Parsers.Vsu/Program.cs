@@ -55,16 +55,28 @@ finally
     manifest.Save();
 }
 
-// 3. Parse (class schedules for now; credit and exam schedules use another layout)
+// 3. Parse
 var timetables = 0;
 var lessons = 0;
-foreach (var result in results.Where(r => r.File.Kind == ScheduleKind.Classes))
+var assessmentSchedules = 0;
+var assessments = 0;
+
+foreach (var result in results)
 {
     try
     {
-        var timetable = TimetableSheet.Parse(Sheet.Load(result.Path));
-        timetables++;
-        lessons += timetable.Lessons.Count;
+        switch (result.File.Kind)
+        {
+            case ScheduleKind.Classes:
+                lessons += TimetableSheet.Parse(Sheet.Load(result.Path)).Lessons.Count;
+                timetables++;
+                break;
+
+            case ScheduleKind.Credits or ScheduleKind.Exams:
+                assessments += AssessmentSheet.Parse(Sheet.Load(result.Path)).Assessments.Count;
+                assessmentSchedules++;
+                break;
+        }
     }
     catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
     {
@@ -77,7 +89,8 @@ foreach (var error in errors)
 
 var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
 Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}).");
-Console.WriteLine($"{timetables} timetables parsed, {lessons} lessons. {errors.Count} errors.");
+Console.WriteLine($"{timetables} class schedules ({lessons} lessons), {assessmentSchedules} credit and exam schedules ({assessments} entries).");
+Console.WriteLine($"{errors.Count} errors.");
 
 // A non-zero exit code tells CI that something is wrong with the source.
 return errors.Count == 0 && crawl.Files.Count > 0 ? 0 : 1;

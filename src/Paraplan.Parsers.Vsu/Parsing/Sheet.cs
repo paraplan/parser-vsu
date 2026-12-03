@@ -69,6 +69,18 @@ public sealed class Sheet
         }
     }
 
+    /// <summary>The first row from <paramref name="from"/> on that matches, or null.</summary>
+    public int? FindRow(int from, Func<int, bool> match)
+    {
+        for (var row = from; row <= RowCount; row++)
+        {
+            if (match(row))
+                return row;
+        }
+
+        return null;
+    }
+
     /// <summary>The merged area containing the cell, or the cell itself.</summary>
     public Area AreaOf(int row, int column) =>
         _merged.TryGetValue((row, column), out var area) ? area : new Area(row, column, row, column);

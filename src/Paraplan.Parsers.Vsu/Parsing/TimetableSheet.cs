@@ -27,51 +27,24 @@ public static partial class TimetableSheet
 
     public static Timetable Parse(Sheet sheet)
     {
-        var titleRow = FindRow(sheet, 1, row => Title().IsMatch(sheet[row, 1]))
+        var titleRow = sheet.FindRow(1, row => Title().IsMatch(sheet[row, 1]))
             ?? throw Invalid("Title row («РАСПИСАНИЕ …» / «SCHEDULE …») not found.");
 
         var week = Week().Match(sheet[titleRow, 1]);
         if (!week.Success)
             throw Invalid($"Week not found in «{sheet[titleRow, 1]}».");
 
-        var subgroupRow = FindRow(sheet, titleRow + 1, row => GroupColumns(sheet).Any(c => Subgroup().IsMatch(sheet[row, c])))
+        var subgroupRow = sheet.FindRow(titleRow + 1, row => GroupColumns(sheet).Any(c => Subgroup().IsMatch(sheet[row, c])))
             ?? throw Invalid("Subgroup row («…_1», «…_2») not found.");
 
-        var (groups, columns) = ReadGroups(sheet, subgroupRow);
-        var lessons = ReadLessons(sheet, subgroupRow + 1, columns);
+        var (groups, slots) = GroupHeader.Read(
+            sheet, FirstGroupColumn, subgroupRow - 3, subgroupRow - 2, subgroupRow - 1, subgroupRow);
+        var lessons = ReadLessons(sheet, subgroupRow + 1, slots);
 
         return new Timetable(ParseDay(week.Groups["from"].Value), ParseDay(week.Groups["to"].Value), groups, lessons);
     }
 
-    private static (List<Group> Groups, SortedDictionary<int, Column> Columns) ReadGroups(Sheet sheet, int subgroupRow)
-    {
-        var columns = new SortedDictionary<int, Column>();
-        var headers = new List<(string Name, int Course, string Specialty)>();
-        var subgroups = new Dictionary<string, List<string>>();
-
-        foreach (var column in GroupColumns(sheet))
-        {
-            var subgroup = sheet[subgroupRow, column];
-            if (subgroup.Length == 0)
-                continue;
-
-            var name = sheet[subgroupRow - 1, column];
-            columns[column] = new Column(name, subgroup);
-
-            if (!subgroups.TryGetValue(name, out var list))
-            {
-                subgroups[name] = list = [];
-                headers.Add((name, CourseOf(sheet[subgroupRow - 3, column]), sheet[subgroupRow - 2, column]));
-            }
-
-            list.Add(subgroup);
-        }
-
-        var groups = headers.Select(h => new Group(h.Name, h.Course, h.Specialty, subgroups[h.Name])).ToList();
-        return (groups, columns);
-    }
-
-    private static List<Lesson> ReadLessons(Sheet sheet, int firstRow, SortedDictionary<int, Column> columns)
+    private static List<Lesson> ReadLessons(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
     {
         var lessons = new List<Lesson>();
         DateOnly? date = null;
@@ -96,7 +69,7 @@ public static partial class TimetableSheet
             var start = TimeOnly.Parse(time.Groups["start"].Value, CultureInfo.InvariantCulture);
             var end = TimeOnly.Parse(time.Groups["end"].Value, CultureInfo.InvariantCulture);
 
-            foreach (var column in columns.Keys)
+            foreach (var column in slots.Keys)
             {
                 var text = sheet[row, column];
                 if (text.Length == 0 || !sheet.IsAnchor(row, column))
@@ -105,14 +78,8 @@ public static partial class TimetableSheet
                 var (subject, type) = SplitType(text);
                 var teacher = NullIfEmpty(sheet[row + 1, column]);
                 var room = NullIfEmpty(sheet[row + 2, column]);
-                var area = sheet.AreaOf(row, column);
-
-                var attendees = columns
-                    .Where(c => c.Key >= area.Left && c.Key <= area.Right)
-                    .GroupBy(c => c.Value.Group, c => c.Value.Subgroup);
-
-                foreach (var group in attendees)
-                    lessons.Add(new Lesson(group.Key, group.ToList(), day, number, start, end, subject, type, teacher, room));
+                foreach (var (group, subgroups) in GroupHeader.Attendees(slots, sheet.AreaOf(row, column)))
+                    lessons.Add(new Lesson(group, subgroups, day, number, start, end, subject, type, teacher, room));
             }
         }
 
@@ -140,29 +107,12 @@ public static partial class TimetableSheet
     private static DateOnly ParseDay(string text) =>
         DateOnly.ParseExact(text, "dd.MM.yyyy", CultureInfo.InvariantCulture);
 
-    /// <summary>«1 курс» or «1 year» → 1.</summary>
-    private static int CourseOf(string text) =>
-        Digits().Match(text) is { Success: true } match ? int.Parse(match.Value) : 0;
-
     private static IEnumerable<int> GroupColumns(Sheet sheet) =>
         Enumerable.Range(FirstGroupColumn, Math.Max(0, sheet.ColumnCount - FirstGroupColumn + 1));
-
-    private static int? FindRow(Sheet sheet, int from, Func<int, bool> match)
-    {
-        for (var row = from; row <= sheet.RowCount; row++)
-        {
-            if (match(row))
-                return row;
-        }
-
-        return null;
-    }
 
     private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
     private static InvalidDataException Invalid(string message) => new($"Unexpected timetable layout: {message}");
-
-    private sealed record Column(string Group, string Subgroup);
 
     private static readonly Dictionary<string, int> Months = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -192,7 +142,4 @@ public static partial class TimetableSheet
 
     [GeneratedRegex(@"(?<month>\p{L}+)\s+(?<day>\d{1,2}),\s*(?<year>\d{4})")]
     private static partial Regex EnglishDate();
-
-    [GeneratedRegex(@"\d+")]
-    private static partial Regex Digits();
 }

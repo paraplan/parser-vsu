@@ -10,6 +10,9 @@ internal static class Fixture
     /// <summary>Path to a real timetable file from the site, see <c>Fixtures/timetables/</c>.</summary>
     public static string Timetable(string name) => PathOf("timetables", $"{name}.xlsx");
 
+    /// <summary>Path to a real credit or exam schedule from the site, see <c>Fixtures/assessments/</c>.</summary>
+    public static string Assessment(string name) => PathOf("assessments", $"{name}.xlsx");
+
     private static string Read(params string[] path) => File.ReadAllText(PathOf(path));
 
     private static string PathOf(params string[] path) => Path.Combine([AppContext.BaseDirectory, "Fixtures", .. path]);
