@@ -134,11 +134,17 @@ public static partial class AssessmentSheet
             note);
     }
 
-    /// <summary>«04.01.2027 Понедельник» or «9.12.2026 Среда» → a date.</summary>
-    private static DateOnly? DateOf(string text) =>
-        Date().Match(text) is { Success: true } match
-            ? DateOnly.ParseExact(match.Value, "d.MM.yyyy", CultureInfo.InvariantCulture)
-            : null;
+    /// <summary>«04.01.2027 Понедельник» or «9.12.2026 Среда» → a date; null when the text is not a date.</summary>
+    /// <exception cref="InvalidDataException">The text looks like a date that does not exist: «31.02.2027».</exception>
+    private static DateOnly? DateOf(string text)
+    {
+        if (Date().Match(text) is not { Success: true } match)
+            return null;
+
+        return DateOnly.TryParseExact(match.Value, "d.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date
+            : throw Invalid($"No such date: «{match.Value}».");
+    }
 
     private static AssessmentKind KindOf(string title) =>
         title.Contains("ЗАЩИТ", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Defense
@@ -154,8 +160,8 @@ public static partial class AssessmentSheet
     [GeneratedRegex(@"^\d{1,2}\.\d{2}\.\d{4}")]
     private static partial Regex Date();
 
-    // «14:40» or «11.30», not part of a longer number.
-    [GeneratedRegex(@"(?<!\d)(?<hour>\d{1,2})[:.](?<minute>\d{2})(?!\d)")]
+    // «14:40» or «11.30», not part of a longer number and only a real time: «до 31.12» is not one.
+    [GeneratedRegex(@"(?<!\d)(?<hour>[01]?\d|2[0-3])[:.](?<minute>[0-5]\d)(?!\d)")]
     private static partial Regex Time();
 
     // An optional academic title, then «Фамилия И. О.»; the second initial is sometimes lowercase («М.ф.»).

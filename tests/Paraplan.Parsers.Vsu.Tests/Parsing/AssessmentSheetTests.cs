@@ -181,5 +181,36 @@ public class AssessmentSheetTests
             AssessmentSheet.Parse(Sheet.Load(Fixture.Timetable("pedagogicheskij-full-time-1"))));
     }
 
+    [Fact]
+    public void Takes_a_date_in_a_note_for_a_date_not_a_time()
+    {
+        // «31.12» looks like a time, but there is no 31 o'clock: the start is 14:40, the rest is a note.
+        var schedule = AssessmentSheet.Parse(Exams("04.01.2027 Понедельник",
+            "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40, отчёты сдать до 31.12"));
+
+        var exam = Assert.Single(schedule.Assessments);
+        Assert.Equal(new TimeOnly(14, 40), exam.Start);
+        Assert.Equal("отчёты сдать до 31.12", exam.Note);
+    }
+
+    [Fact]
+    public void Reports_a_date_that_does_not_exist()
+    {
+        var error = Assert.Throws<InvalidDataException>(() =>
+            AssessmentSheet.Parse(Exams("31.02.2027 Среда", "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40")));
+
+        Assert.Contains("31.02.2027", error.Message);
+    }
+
+    /// <summary>The smallest exam schedule: one group, one day.</summary>
+    private static Sheet Exams(string date, string cell) => Sheet.FromRows(
+    [
+        ["РАСПИСАНИЕ ЭКЗАМЕНОВ"],
+        ["Дата", "1 курс"],
+        ["", "Психология"],
+        ["", "26Пс1д"],
+        [date, cell],
+    ]);
+
     private static AssessmentSchedule Parse(string fixture) => AssessmentSheet.Parse(Sheet.Load(Fixture.Assessment(fixture)));
 }

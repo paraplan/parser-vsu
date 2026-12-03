@@ -57,6 +57,12 @@ public sealed class Sheet
         return new Sheet(rows.ToArray(), merged);
     }
 
+    /// <summary>A sheet built from text, for checking parsers on layouts no real file has yet.</summary>
+    /// <param name="rows">Row by row, from row 1 and column A.</param>
+    /// <param name="merged">Merged areas, 1-based.</param>
+    public static Sheet FromRows(IEnumerable<string[]> rows, IEnumerable<Area>? merged = null) =>
+        new(rows.ToArray(), merged ?? []);
+
     /// <summary>Cell text as Excel shows it: every cell of a merged area shows the area's value.</summary>
     public string this[int row, int column]
     {

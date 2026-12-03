@@ -193,5 +193,37 @@ public class TimetableSheetTests
         Assert.NotEmpty(timetable.Lessons);
     }
 
+    [Theory]
+    [InlineData("РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ (30.11.2026 - 05.12.2026)", "31 ноября 2026 г.", "31 ноября")]
+    [InlineData("РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ (31.11.2026 - 05.12.2026)", "30 ноября 2026 г.", "31.11.2026")]
+    public void Reports_a_date_that_does_not_exist(string title, string day, string reported)
+    {
+        var error = Assert.Throws<InvalidDataException>(() => TimetableSheet.Parse(Week(title, day, "(08:00-09:25)")));
+
+        Assert.Contains(reported, error.Message);
+    }
+
+    [Fact]
+    public void Reports_a_time_that_does_not_exist()
+    {
+        var error = Assert.Throws<InvalidDataException>(() =>
+            TimetableSheet.Parse(Week("РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ (30.11.2026 - 05.12.2026)", "30 ноября 2026 г.", "(25:00-26:25)")));
+
+        Assert.Contains("time not found", error.Message);
+    }
+
+    /// <summary>The smallest class schedule: one group, one class.</summary>
+    private static Sheet Week(string title, string day, string time) => Sheet.FromRows(
+    [
+        [title],
+        ["", "", "", "1 курс"],
+        ["", "", "", "Дошкольное образование"],
+        ["", "", "", "26ДО1д"],
+        ["", "", "", "26ДО1д"],
+        ["Понедельник", day, "1", "Педагогика (Лек)"],
+        ["", "", time, "Слепцова Л. Ю."],
+        ["", "", "", "ауд. 210 (ПФ)"],
+    ]);
+
     private static Timetable Parse(string fixture) => TimetableSheet.Parse(Sheet.Load(Fixture.Timetable(fixture)));
 }

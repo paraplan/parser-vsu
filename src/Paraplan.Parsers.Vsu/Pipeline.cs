@@ -174,10 +174,14 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
                         break;
                 }
             }
-            catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
+            catch (Exception ex)
             {
+                // One broken file must not stop the others: anything a parser throws is this file's error.
                 // Keep the file in the report too, so a broken one is visible there and not only in the log.
-                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], ex.Message));
+                var error = ex is InvalidDataException or IOException or ExcelReaderException
+                    ? ex.Message
+                    : $"{ex.GetType().Name}: {ex.Message}"; // Unexpected: most likely a parser bug, worth the type.
+                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], error));
             }
 
             if (Slow(fileStarted, SlowParse) is { Length: > 0 } slow)

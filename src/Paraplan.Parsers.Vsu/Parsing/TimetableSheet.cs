@@ -101,20 +101,26 @@ public static partial class TimetableSheet
             ? (Text.Clean(match.Groups["subject"].Value), Text.Clean(match.Groups["type"].Value))
             : (Text.Clean(text), null);
 
-    /// <summary>«30 ноября 2026 г.» or «November 30, 2026».</summary>
+    /// <summary>«30 ноября 2026 г.» or «November 30, 2026»; null when the text is not a date.</summary>
+    /// <exception cref="InvalidDataException">The text looks like a date that does not exist: «31 ноября 2026 г.».</exception>
     private static DateOnly? ParseDate(string text)
     {
-        if (RussianDate().Match(text) is { Success: true } ru && Months.TryGetValue(ru.Groups["month"].Value, out var month))
-            return new DateOnly(int.Parse(ru.Groups["year"].Value), month, int.Parse(ru.Groups["day"].Value));
+        var match = RussianDate().Match(text) is { Success: true } ru ? ru : EnglishDate().Match(text);
+        if (!match.Success || !Months.TryGetValue(match.Groups["month"].Value, out var month))
+            return null;
 
-        if (EnglishDate().Match(text) is { Success: true } en && Months.TryGetValue(en.Groups["month"].Value, out month))
-            return new DateOnly(int.Parse(en.Groups["year"].Value), month, int.Parse(en.Groups["day"].Value));
-
-        return null;
+        var year = int.Parse(match.Groups["year"].Value, CultureInfo.InvariantCulture);
+        var day = int.Parse(match.Groups["day"].Value, CultureInfo.InvariantCulture);
+        return year >= 1 && day >= 1 && day <= DateTime.DaysInMonth(year, month)
+            ? new DateOnly(year, month, day)
+            : throw Invalid($"No such date: «{text}».");
     }
 
+    /// <exception cref="InvalidDataException">Not a date, or a date that does not exist: «31.11.2026».</exception>
     private static DateOnly ParseDay(string text) =>
-        DateOnly.ParseExact(text, "dd.MM.yyyy", CultureInfo.InvariantCulture);
+        DateOnly.TryParseExact(text, "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date
+            : throw Invalid($"No such date: «{text}».");
 
     private static IEnumerable<int> GroupColumns(Sheet sheet) =>
         Enumerable.Range(FirstGroupColumn, Math.Max(0, sheet.ColumnCount - FirstGroupColumn + 1));
@@ -140,7 +146,8 @@ public static partial class TimetableSheet
     [GeneratedRegex(@"^\d+\s*(курс|year)\b", RegexOptions.IgnoreCase)]
     private static partial Regex Course();
 
-    [GeneratedRegex(@"(?<start>\d{1,2}:\d{2})\s*[-–—]\s*(?<end>\d{1,2}:\d{2})")]
+    // «08:00-09:25»; only real times, so «25:00» is reported as a layout problem and not thrown deep inside parsing.
+    [GeneratedRegex(@"(?<!\d)(?<start>(?:[01]?\d|2[0-3]):[0-5]\d)\s*[-–—]\s*(?<!\d)(?<end>(?:[01]?\d|2[0-3]):[0-5]\d)(?!\d)")]
     private static partial Regex Time();
 
     [GeneratedRegex(@"^(?<subject>.*?)\s*\((?<type>[^().]+)\)$")]
