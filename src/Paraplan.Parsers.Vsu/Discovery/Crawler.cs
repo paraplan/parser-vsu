@@ -7,34 +7,44 @@ namespace Paraplan.Parsers.Vsu.Discovery;
 /// </remarks>
 public sealed class Crawler(HttpClient http)
 {
-    public async Task<CrawlResult> CrawlAsync(CancellationToken cancellationToken = default)
+    /// <param name="onStep">Called right after each page is loaded, to show progress while the crawl runs.</param>
+    public async Task<CrawlResult> CrawlAsync(Action<CrawlStep>? onStep = null, CancellationToken cancellationToken = default)
     {
         var errors = new List<CrawlError>();
-        var faculties = await TryLoadAsync(Site.ScheduleIndex, IndexPage.Parse, errors, cancellationToken) ?? [];
-        var files = new List<ScheduleFile>();
 
+        var faculties = await LoadAsync(Site.ScheduleIndex, null, IndexPage.Parse, errors, onStep, cancellationToken) ?? [];
+
+        var files = new List<ScheduleFile>();
         foreach (var faculty in faculties)
         {
-            var found = await TryLoadAsync(
-                faculty.SchedulePage, html => FacultyPage.Parse(faculty, html), errors, cancellationToken);
+            var found = await LoadAsync(
+                faculty.SchedulePage, faculty, html => FacultyPage.Parse(faculty, html), errors, onStep, cancellationToken);
             files.AddRange(found ?? []);
         }
 
         return new CrawlResult(faculties, files, errors);
     }
 
-    private async Task<T?> TryLoadAsync<T>(
-        Uri page, Func<string, T> parse, List<CrawlError> errors, CancellationToken cancellationToken)
-        where T : class
+    /// <summary>Downloads and parses one page; on failure records the error and returns null.</summary>
+    private async Task<IReadOnlyList<T>?> LoadAsync<T>(
+        Uri page,
+        Faculty? faculty,
+        Func<string, IReadOnlyList<T>> parse,
+        List<CrawlError> errors,
+        Action<CrawlStep>? onStep,
+        CancellationToken cancellationToken)
     {
         try
         {
-            return parse(await http.GetStringAsync(page, cancellationToken));
+            var found = parse(await http.GetStringAsync(page, cancellationToken));
+            onStep?.Invoke(new CrawlStep(page, faculty, found.Count, Error: null));
+            return found;
         }
         catch (Exception ex) when (ex is HttpRequestException or LayoutChangedException ||
                                    (ex is TaskCanceledException && !cancellationToken.IsCancellationRequested))
         {
             errors.Add(new CrawlError(page, ex.Message));
+            onStep?.Invoke(new CrawlStep(page, faculty, Found: 0, ex.Message));
             return null;
         }
     }
@@ -46,3 +56,9 @@ public sealed record CrawlResult(
     IReadOnlyList<CrawlError> Errors);
 
 public sealed record CrawlError(Uri Page, string Message);
+
+/// <summary>One page of the crawl, loaded or failed.</summary>
+/// <param name="Faculty">The faculty whose page it is; null for the faculty list.</param>
+/// <param name="Found">Faculties found on the list, or schedule files found on a faculty page.</param>
+/// <param name="Error">Why the page failed; null on success.</param>
+public sealed record CrawlStep(Uri Page, Faculty? Faculty, int Found, string? Error);

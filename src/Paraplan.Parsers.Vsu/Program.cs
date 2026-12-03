@@ -14,10 +14,18 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 http.DefaultRequestHeaders.UserAgent.ParseAdd("ParaplanParser/0.1 (+https://github.com/paraplan/parser-vsu)");
 
 // 1. Discovery
-var crawl = await new Crawler(http).CrawlAsync();
+Stage("Discovering schedules on vsu.by");
+var crawl = await new Crawler(http).CrawlAsync(step => Console.WriteLine(step switch
+{
+    { Error: { } error } => $"  {step.Faculty?.Name ?? "Faculty list"}: failed — {error}",
+    { Faculty: { } faculty } => $"  {faculty.Name}: {step.Found} files",
+    _ => $"  Faculty list: {step.Found} faculties",
+}));
 var errors = crawl.Errors.Select(e => $"{e.Page}: {e.Message}").ToList();
+Console.WriteLine();
 
 // 2. Fetch
+Stage("Fetching files");
 var manifest = Manifest.Load(Path.Combine(root, "manifest.json"));
 var fetcher = new Fetcher(http, new Archive(root), manifest);
 var results = new List<FetchResult>();
@@ -56,6 +64,7 @@ finally
 }
 
 // 3. Parse
+Stage("Parsing");
 var timetables = 0;
 var lessons = 0;
 var assessmentSchedules = 0;
@@ -94,6 +103,13 @@ Console.WriteLine($"{errors.Count} errors.");
 
 // A non-zero exit code tells CI that something is wrong with the source.
 return errors.Count == 0 && crawl.Files.Count > 0 ? 0 : 1;
+
+static void Stage(string title)
+{
+    Console.ForegroundColor = ConsoleColor.Cyan;
+    Console.WriteLine($"▸ {title}");
+    Console.ResetColor();
+}
 
 // The directory with the .slnx file, so Rider and `dotnet run` share one raw/ no matter where they start.
 static string RepositoryRoot()
