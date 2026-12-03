@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using ExcelDataReader.Exceptions;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
@@ -17,10 +19,15 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
     private static readonly TimeSpan PageTimeout = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(1);
 
+    // Single files slower than this are pointed out: usually a sign of trouble on the site or in a parser.
+    private static readonly TimeSpan SlowDownload = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan SlowParse = TimeSpan.FromSeconds(1);
+
     private readonly List<string> _errors = [];
 
     public async Task<int> RunAsync(CancellationToken cancellationToken)
     {
+        var started = Stopwatch.GetTimestamp();
         var manifest = Manifest.Load(Path.Combine(data.FullName, "manifest.json"));
         var archive = new Archive(data.FullName);
 
@@ -39,7 +46,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         foreach (var error in _errors)
             Console.Error.WriteLine($"ERROR {error}");
 
-        Console.WriteLine($"{_errors.Count} errors.");
+        Console.WriteLine($"{_errors.Count} errors · total {Format(Stopwatch.GetElapsedTime(started))}.");
 
         // A non-zero exit code tells CI that something is wrong with the source.
         return _errors.Count == 0 && files.Count > 0 ? 0 : 1;
@@ -51,6 +58,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 
         Stage("Discovering schedules on vsu.by");
+        var discoveryStarted = Stopwatch.GetTimestamp();
         var crawl = await new Crawler(http).CrawlAsync(step => Console.WriteLine(step switch
         {
             { Error: { } error } => $"  {step.Faculty?.Name ?? "Faculty list"}: failed — {error}",
@@ -58,9 +66,11 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             _ => $"  Faculty list: {step.Found} faculties",
         }), cancellationToken);
         _errors.AddRange(crawl.Errors.Select(e => $"{e.Page}: {e.Message}"));
+        Console.WriteLine($"  done in {Format(Stopwatch.GetElapsedTime(discoveryStarted))}");
         Console.WriteLine();
 
         Stage("Fetching files");
+        var fetchStarted = Stopwatch.GetTimestamp();
         var fetcher = new Fetcher(http, archive, manifest);
         var results = new List<FetchResult>();
 
@@ -72,6 +82,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                 foreach (var file in crawl.Files.Where(f => f.Faculty == faculty))
                 {
                     string status;
+                    var fileStarted = Stopwatch.GetTimestamp();
                     try
                     {
                         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -87,7 +98,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                         status = "Error";
                     }
 
-                    Console.WriteLine($"  {status,-11} [{file.StudyForm,-8}] [{file.Kind,-8}] {file.Title}");
+                    Console.WriteLine($"  {status,-11} [{file.StudyForm,-8}] [{file.Kind,-8}] {file.Title}{Slow(fileStarted, SlowDownload)}");
                 }
                 Console.WriteLine();
             }
@@ -99,7 +110,9 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         }
 
         var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
-        Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}).");
+        Console.WriteLine(
+            $"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}) " +
+            $"in {Format(Stopwatch.GetElapsedTime(fetchStarted))}.");
         Console.WriteLine();
 
         return results.Select(r => new LocalFile(r.File, r.Path)).ToList();
@@ -130,10 +143,12 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
     private List<ParsedFile> Parse(IReadOnlyList<LocalFile> files)
     {
         Stage("Parsing");
+        var parseStarted = Stopwatch.GetTimestamp();
         var parsed = new List<ParsedFile>();
 
         foreach (var (file, path) in files)
         {
+            var fileStarted = Stopwatch.GetTimestamp();
             var sha256 = Path.GetFileNameWithoutExtension(path); // The archive names files by their hash.
             try
             {
@@ -155,6 +170,9 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
                 // Keep the file in the report too, so a broken one is visible there and not only in the log.
                 parsed.Add(new ParsedFile(file, sha256, null, null, [], ex.Message));
             }
+
+            if (Slow(fileStarted, SlowParse) is { Length: > 0 } slow)
+                Console.WriteLine($"  {file.Faculty.Name}: {file.Title}{slow}");
         }
 
         _errors.AddRange(parsed.Where(p => p.Error is not null).Select(p => $"{p.File.Url}: {p.Error}"));
@@ -166,10 +184,21 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         var assessments = parsed.Where(p => p.Assessments is not null).ToList();
         Console.WriteLine(
             $"{timetables.Count} class schedules ({timetables.Sum(p => p.Timetable!.Lessons.Count)} lessons), " +
-            $"{assessments.Count} credit, exam and defense schedules ({assessments.Sum(p => p.Assessments!.Assessments.Count)} entries).");
+            $"{assessments.Count} credit, exam and defense schedules ({assessments.Sum(p => p.Assessments!.Assessments.Count)} entries) " +
+            $"in {Format(Stopwatch.GetElapsedTime(parseStarted))}.");
 
         return parsed;
     }
+
+    /// <summary>« (slow: 3.4 s)» when the operation that started at <paramref name="started"/> took too long, otherwise empty.</summary>
+    private static string Slow(long started, TimeSpan threshold) =>
+        Stopwatch.GetElapsedTime(started) is var elapsed && elapsed > threshold ? $"  (slow: {Format(elapsed)})" : "";
+
+    /// <summary>«850 ms» or «3.8 s».</summary>
+    private static string Format(TimeSpan elapsed) =>
+        elapsed.TotalSeconds < 1
+            ? string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalMilliseconds:0} ms")
+            : string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalSeconds:0.0} s");
 
     private static void Stage(string title)
     {
