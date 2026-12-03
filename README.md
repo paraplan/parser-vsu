@@ -87,3 +87,6 @@ Live data has no expected result, so instead of snapshots the program runs **pla
 - **Source check** (`.github/workflows/source-check.yml`) — crawls the live site daily and on demand,
   uploading the parsed data as the `parsed` artifact;
   a failed run means the site is unreachable, its layout has changed, or the parsed data is implausible.
+  While it fails, one issue labeled `source-check` stays open: the first failure opens it with the errors,
+  later failures add comments, and the first successful run closes it. To try it, run the workflow by hand
+  with **Simulate failure** checked.
