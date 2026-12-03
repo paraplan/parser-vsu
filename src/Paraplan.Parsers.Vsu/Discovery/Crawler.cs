@@ -4,6 +4,7 @@ namespace Paraplan.Parsers.Vsu.Discovery;
 
 /// <summary>Finds faculties on the site and collects links to their schedule files, and to the master's ones.</summary>
 /// <remarks>
+/// A file linked from several pages is kept once, under the first page that links it.
 /// Pages are requested one at a time: there are only a few, and the university site should not be overloaded.
 /// An error on one page does not stop the others; it ends up in <see cref="CrawlResult.Errors"/>.
 /// </remarks>
@@ -18,11 +19,12 @@ public sealed class Crawler(HttpClient http)
         List<Faculty> faculties = [.. found, Faculty.Masters];
 
         var files = new List<ScheduleFile>();
+        var seen = new HashSet<Uri>();
         foreach (var faculty in faculties)
         {
             var links = await LoadAsync(
                 faculty.SchedulePage, faculty, html => FacultyPage.Parse(faculty, html), errors, onStep, cancellationToken);
-            files.AddRange(links ?? []);
+            files.AddRange((links ?? []).Where(file => seen.Add(file.Url)));
         }
 
         return new CrawlResult(faculties, files, errors);

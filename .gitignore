@@ -484,5 +484,8 @@ $RECYCLE.BIN/
 # Downloaded source files (see Archive and Manifest)
 raw/
 
+# Parsed data written by `--output parsed.json`: locally and in the Source check
+/parsed.json
+
 # Verify: snapshots that differ from the approved ones (see README, Testing)
 *.received.*
