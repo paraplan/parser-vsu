@@ -1,0 +1,1411 @@
+﻿{
+  From: 2026-11-30,
+  To: 2026-12-05,
+  Groups: [
+    {
+      Name: 26ДЗ1д_АНГЛ,
+      Course: 1,
+      Specialty: Design of object-spatial environment,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1,
+        26ДЗ1д_АНГЛ_2
+      ]
+    },
+    {
+      Name: 26МО1д_АНГЛ,
+      Course: 1,
+      Specialty: Music education,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ]
+    },
+    {
+      Name: 26ПИ1д_АНГЛ,
+      Course: 1,
+      Specialty: Applied computer science,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ]
+    },
+    {
+      Name: 26ПИнж1д_АНГЛ,
+      Course: 1,
+      Specialty: Software engineering,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ]
+    },
+    {
+      Name: 26ПР1д_АНГЛ,
+      Course: 1,
+      Specialty: Jurisprudence,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ]
+    }
+  ],
+  Lessons: [
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Mathemathical analysis,
+      Type: practical class,
+      Teacher: Borodich S.M.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Fundamentals of software engineering,
+      Type: lecture,
+      Teacher: Zhuk T.D.,
+      Room: Academic building No. 1, room 408 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Musical compositions analysis,
+      Type: lecture,
+      Teacher: Sharando I.L.,
+      Room: Academic building No. 2, room 315 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Fundamentals of software engineering,
+      Type: lecture,
+      Teacher: Zhuk T.D.,
+      Room: Academic building No. 1, room 406 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Criminal law (general part),
+      Type: lecture,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 141 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Academic painting,
+      Type: laboratory,
+      Teacher: Bogdanova Yu.A.,
+      Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Academic drawing,
+      Type: laboratory,
+      Teacher: Kuzmich D.N.,
+      Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Harmony and polyphony,
+      Type: lecture,
+      Teacher: Hodchenkova-Dubina O.V.,
+      Room: Academic building No. 2, room 206 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Civil law (part 1),
+      Type: lecture,
+      Teacher: Borbotko P.V.,
+      Room: Academic building No. 1, room 616 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Academic painting,
+      Type: laboratory,
+      Teacher: Bogdanova Yu.A.,
+      Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Academic drawing,
+      Type: laboratory,
+      Teacher: Kuzmich D.N.,
+      Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Harmony and polyphony,
+      Type: practical class,
+      Teacher: Hodchenkova-Dubina O.V.,
+      Room: Academic building No. 2, room 213 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Civil law (part 2),
+      Type: lecture,
+      Teacher: Borbotko P.V.,
+      Room: Academic building No. 1, room 616 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Academic drawing,
+      Type: laboratory,
+      Teacher: Kuzmich D.N.,
+      Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Academic painting,
+      Type: laboratory,
+      Teacher: Bogdanova Yu.A.,
+      Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Methods of musical education,
+      Type: practical class,
+      Teacher: Krivets A.A.,
+      Room: Academic building No. 2, room 111 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-11-30,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Academic drawing,
+      Type: laboratory,
+      Teacher: Kuzmich D.N.,
+      Room: Academic building No. 4, room 306 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-11-30,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Academic painting,
+      Type: laboratory,
+      Teacher: Bogdanova Yu.A.,
+      Room: Academic building No. 4, room 307 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Pedagogy,
+      Type: lecture,
+      Teacher: Amasovich N.V.,
+      Room: Academic building No. 2, room 305 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Algebra and number theory,
+      Type: lecture,
+      Teacher: Grinevskaya A.A.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Color science and coloristics,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Musical and pedagogical design,
+      Type: lecture,
+      Teacher: Malashenko Ya.N.,
+      Room: Academic building No. 2, room 304 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Philosophy,
+      Type: lecture,
+      Teacher: Golubev V.A.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Discrete mathematics,
+      Type: lecture,
+      Teacher: Osipov A.V.,
+      Room: Academic building No. 1, room 124 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Plastic modeling,
+      Type: laboratory,
+      Teacher: Zhuk E.Yu.,
+      Room: Academic building No. 1, room 306 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Fundamentals of psychology and pedagogy,
+      Type: practical class,
+      Teacher: Shved M.V.,
+      Room: Academic building No. 2, room 205 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Curatorial hour,
+      Teacher: Lyubchenko O.A.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Databases,
+      Type: laboratory,
+      Teacher: Molodechkin N.A.,
+      Room: Academic building No. 1, room 321 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Professional culture of a specialist,
+      Type: practical class,
+      Teacher: Sorotokina E.V.,
+      Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Choral class,
+      Type: practical class,
+      Teacher: Orup T.V.,
+      Room: Academic building No. 2, room 212 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Analytical geometry,
+      Type: practical class,
+      Teacher: Podoksenov M.N.,
+      Room: Academic building No. 1, room 618 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Fundamentals of business and law in the field of information and communication technologies,
+      Type: lecture,
+      Teacher: Pavlysh E.V.,
+      Room: Academic building No. 1, room 301 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Constitutional law,
+      Type: lecture,
+      Teacher: Rayemskaya E.D.,
+      Room: Academic building No. 1, room 521 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Databases,
+      Type: credit,
+      Teacher: Molodechkin N.A.,
+      Room: Academic building No. 1, room 313 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Court organization,
+      Type: lecture,
+      Teacher: Stryk P.A.,
+      Room: Academic building No. 1, room 320 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Civil law (part 1),
+      Type: practical class,
+      Teacher: Borbotko P.V.,
+      Room: Academic building No. 1, room 630 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Computer techology in design-engineering,
+      Type: practical class,
+      Teacher: Sergeeva A.A.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Professional culture of a specialist,
+      Type: credit,
+      Teacher: Semenova N.S.,
+      Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-01,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Computer techology in design-engineering,
+      Type: practical class,
+      Teacher: Sergeeva A.A.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-01,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Professional culture of a specialist,
+      Type: credit,
+      Teacher: Sorotokina E.V.,
+      Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Algebra and number theory,
+      Type: practical class,
+      Teacher: Grinevskaya A.A.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Plastic anatomy,
+      Type: laboratory,
+      Teacher: Lollini A.D.,
+      Room: Academic building No. 4, room 311 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Composition,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 4, room 403 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Discrete mathematics and mathematical logic,
+      Type: lecture,
+      Teacher: Osipov A.V.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Physics,
+      Type: lecture,
+      Teacher: Sapelko T.I.,
+      Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Fundamentals of construction,
+      Type: laboratory,
+      Teacher: Gluschuk D.P.,
+      Room: Academic building No. 4, room 313 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Plastic anatomy,
+      Type: laboratory,
+      Teacher: Lollini A.D.,
+      Room: Academic building No. 4, room 410 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Working with gifted students,
+      Type: practical class,
+      Teacher: Bumazhenko N.I.,
+      Room: Academic building No. 2, room 213 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Philosophy,
+      Type: practical class,
+      Teacher: Golubev V.A.,
+      Room: Academic building No. 1, room 523 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Business foreign language,
+      Type: practical class,
+      Teacher: Ballo Yu.A.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Plastic anatomy,
+      Type: laboratory,
+      Teacher: Lollini A.D.,
+      Room: Academic building No. 4, room 313 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: A workshop on the musical and pedagogical repertoire,
+      Type: lecture,
+      Teacher: Sharando I.L.,
+      Room: Academic building No. 2, room 315 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Mathematical logic,
+      Type: lecture,
+      Teacher: Osipov A.V.,
+      Room: Academic building No. 1, room 138 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Composition,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 4, room 303 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Plastic anatomy,
+      Type: laboratory,
+      Teacher: Lollini A.D.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Working with gifted students,
+      Type: credit,
+      Teacher: Bumazhenko N.I.,
+      Room: Academic building No. 2, room 211 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Web technologies,
+      Type: laboratory,
+      Teacher: Stolyarenko A.Yu.,
+      Room: Academic building No. 1, room 309 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Audiovisual technology in music education,
+      Type: credit,
+      Teacher: Hodchenkova-Dubina O.V.,
+      Room: Academic building No. 2, room 211 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Criminal law (general part),
+      Type: lecture,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-02,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Criminal law (special part),
+      Type: lecture,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Composition,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 4, room 109 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Choral class,
+      Type: practical class,
+      Teacher: Orup T.V.,
+      Room: Academic building No. 2, room 313 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Intellectual property law,
+      Type: practical class,
+      Teacher: Moroz N.V.,
+      Room: Academic building No. 1, room 213 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1,
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Curatorial hour,
+      Teacher: Bulynia M.S.,
+      Room: Academic building No. 1, periodicals (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Curatorial hour,
+      Teacher: Morozhanova M.M.,
+      Room: Academic building No. 2, room 207 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Russian as a foreign language,
+      Type: practical class,
+      Teacher: Denisenko T.S.,
+      Room: Academic building No. 2a, room 5 (25/15 Suvorova street)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Curatorial hour,
+      Teacher: Semenova N.S.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Curatorial hour,
+      Teacher: Rayemskaya E.D.,
+      Room: Academic building No. 1, room 144 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Composition,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: History of the Belarusian statehood,
+      Type: practical class,
+      Teacher: Lyubchenko O.A.,
+      Room: Academic building No. 1, room 309 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Constitutional law,
+      Type: lecture,
+      Teacher: Rayemskaya E.D.,
+      Room: Academic building No. 1, room 617 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Fundamentals of construction,
+      Type: laboratory,
+      Teacher: Gluschuk D.P.,
+      Room: Academic building No. 4, room 302 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Physics,
+      Type: lecture,
+      Teacher: Sapelko T.I.,
+      Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Criminal law (special part),
+      Type: lecture,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 619 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Computer techology in design-engineering,
+      Type: practical class,
+      Teacher: Sergeeva A.A.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-03,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Computer techology in design-engineering,
+      Type: practical class,
+      Teacher: Sergeeva A.A.,
+      Room: Academic building No. 4, room 404 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Mathemathical analysis,
+      Type: lecture,
+      Teacher: Borodich S.M.,
+      Room: Academic building No. 1, room 211 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Fundamentals of software engineering,
+      Type: laboratory,
+      Teacher: Zhuk T.D.,
+      Room: Academic building No. 1, room 313 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Plastic modeling,
+      Type: laboratory,
+      Teacher: Zhuk E.Yu.,
+      Room: Academic building No. 4, room 410 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 4, room 408 (33-2 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Fundamentals and methodologies of programming,
+      Type: lecture,
+      Teacher: Soldatov D.A.,
+      Room: Academic building No. 1, room 301 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Russian as a foreign language,
+      Type: practical class,
+      Teacher: Nevedomskaya O.V.,
+      Room: Academic building No. 1, room 213 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Color science and coloristics,
+      Type: practical class,
+      Teacher: Baglay A.A.,
+      Room: Academic building No. 1, room 321 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ДЗ1д_АНГЛ,
+      Subgroups: [
+        26ДЗ1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Design-engineering,
+      Type: laboratory,
+      Teacher: Kolyazhnova P.V.,
+      Room: Academic building No. 1, reading hall (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26МО1д_АНГЛ,
+      Subgroups: [
+        26МО1д_АНГЛ_1,
+        26МО1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Choral class,
+      Type: practical class,
+      Teacher: Orup T.V.,
+      Room: Academic building No. 2, room 320 (Chekhov street 11/44)
+    },
+    {
+      Group: 26ПИ1д_АНГЛ,
+      Subgroups: [
+        26ПИ1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Discrete mathematics and mathematical logic,
+      Type: practical class,
+      Teacher: Osipov A.V.,
+      Room: Academic building No. 1, room 517 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПИнж1д_АНГЛ,
+      Subgroups: [
+        26ПИнж1д_АНГЛ_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Russian as a foreign language,
+      Type: practical class,
+      Teacher: Nevedomskaya O.V.,
+      Room: Academic building No. 1, room 216 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Sociology of law,
+      Type: practical class,
+      Teacher: Shashkova A.A.,
+      Room: Academic building No. 1, room 521 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Court organization,
+      Type: lecture,
+      Teacher: Stryk P.A.,
+      Room: Academic building No. 1, room 533 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Criminal law (general part),
+      Type: lecture,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
+    },
+    {
+      Group: 26ПР1д_АНГЛ,
+      Subgroups: [
+        26ПР1д_АНГЛ_1,
+        26ПР1д_АНГЛ_2
+      ],
+      Date: 2026-12-04,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Criminal law (general part),
+      Type: practical class,
+      Teacher: Shloma V.V.,
+      Room: Academic building No. 1, room 526 (33 Moskovsky Avenue)
+    }
+  ]
+}

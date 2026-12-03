@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Downloaded source files (see Archive and Manifest)
 raw/
+
+# Verify: snapshots that differ from the approved ones (see README, Testing)
+*.received.*

@@ -1,0 +1,1786 @@
+﻿{
+  From: 2026-11-30,
+  To: 2026-12-05,
+  Groups: [
+    {
+      Name: 26ДО1д,
+      Course: 1,
+      Specialty: Дошкольное образование,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ]
+    },
+    {
+      Name: 26МО1д,
+      Course: 1,
+      Specialty: Музыкальное образование,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ]
+    },
+    {
+      Name: 26НО1д,
+      Course: 1,
+      Specialty: Начальное образование,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ]
+    },
+    {
+      Name: 26НО2д,
+      Course: 1,
+      Specialty: Начальное образование,
+      Subgroups: [
+        26НО2д_1
+      ]
+    },
+    {
+      Name: 26СПиИО1д,
+      Course: 1,
+      Specialty: Специальное и инклюзивное образование,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ]
+    }
+  ],
+  Lessons: [
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Дошкольная педагогика,
+      Type: Лек,
+      Teacher: Слепцова Л. Ю.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Педагогика,
+      Type: Лек,
+      Teacher: Шарапова И. А.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Зарубежная детская литература,
+      Type: ПЗ,
+      Teacher: Сапего Д. А.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Философия,
+      Type: ПЗ,
+      Teacher: Коломийцева Ю. А.,
+      Room: ауд. 320 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Математика,
+      Type: ПЗ,
+      Teacher: Воробьев Н. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-11-30,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Тренажёрный зал (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Педагогика,
+      Type: ПЗ,
+      Teacher: Шарапова И. А.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Организация творческих проектов в школе,
+      Type: ПЗ,
+      Teacher: Сусед-Виличинская Ю. С.,
+      Room: ауд. 311 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Математика,
+      Type: ПЗ,
+      Teacher: Воробьев Н. Н.,
+      Room: ауд. 211 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Философия,
+      Type: ПЗ,
+      Teacher: Коломийцева Ю. А.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Философия,
+      Type: ПЗ,
+      Teacher: Коломийцева Ю. А.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Основы классического танца,
+      Type: ПЗ,
+      Teacher: Горбунов И. П.,
+      Room: ауд. Зал хореографии (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Безопасность жизнедеятельности человека,
+      Type: ПЗ,
+      Teacher: Кацнельсон Е. И.,
+      Room: ауд. 208 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Безопасность жизнедеятельности человека,
+      Type: ПЗ,
+      Teacher: Кацнельсон Е. И.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Основы изобразительной грамоты,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Тренажёрный зал (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-11-30,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Дошкольная педагогика,
+      Type: ПЗ,
+      Teacher: Слепцова Л. Ю.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Философия,
+      Type: ПЗ,
+      Teacher: Коломийцева Ю. А.,
+      Room: ауд. 209 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Белорусский язык,
+      Type: ПЗ,
+      Teacher: Коноплич О. И.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Изобразительное искусство и художественный труд,
+      Type: ПЗ,
+      Teacher: Киселева П. О.,
+      Room: ауд. 111 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Практикум по изобразительной деятельности,
+      Type: ПЗ,
+      Teacher: Щепеткова Н. В.,
+      Room: ауд. 208 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Белорусский язык,
+      Type: ПЗ,
+      Teacher: Коноплич О. И.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Философия,
+      Type: ПЗ,
+      Teacher: Коломийцева Ю. А.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Основы педагогики инклюзивного и специального образования,
+      Type: ПЗ,
+      Teacher: Швед М. В.,
+      Room: ауд. 111 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Психология,
+      Type: ПЗ,
+      Teacher: Гусева Д. И.,
+      Room: ауд. 208 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Хоровой класс,
+      Type: ПЗ,
+      Teacher: Жукова Т. В.,
+      Room: ауд. 320 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кондратова И.П.,
+      Room: ауд. 517 (главный корпус)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-01,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Основы психологии и педагогики,
+      Type: ПЗ,
+      Teacher: Швед М. В.,
+      Room: ауд. 315 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-01,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кондратова И.П.,
+      Room: ауд. 517 (главный корпус)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Основы естествознания,
+      Type: ПЗ,
+      Teacher: Шаматульская Е. В.,
+      Room: ауд. 212 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Теория музыки и сольфеджио,
+      Type: ПЗ,
+      Teacher: Оруп Т. В.,
+      Room: ауд. 314 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Белорусский язык,
+      Type: ПЗ,
+      Teacher: Коноплич О. И.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Основы естествознания,
+      Type: ПЗ,
+      Teacher: Шаматульская Е. В.,
+      Room: ауд. 212 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Тренажёрный зал (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Хоровой класс,
+      Type: ПЗ,
+      Teacher: Жукова Т. В.,
+      Room: ауд. 320 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Основы естествознания,
+      Type: ПЗ,
+      Teacher: Шаматульская Е. В.,
+      Room: ауд. 313 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Белорусский язык,
+      Type: ПЗ,
+      Teacher: Коноплич О. И.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Биологические основы психофизического развития,
+      Type: ПЗ,
+      Teacher: Ефременко И. И.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Основы педиатрии,
+      Type: ПЗ,
+      Teacher: Крестьянинова Т. Ю.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Тренажёрный зал (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Основы изобразительной грамоты,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Выразительное чтение,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 212 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Биологические основы психофизического развития,
+      Type: ПЗ,
+      Teacher: Ефременко И. И.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Основы педиатрии,
+      Type: ПЗ,
+      Teacher: Крестьянинова Т. Ю.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа),
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-02,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Физ.культура(спец.группа)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Педагогика,
+      Type: ПЗ,
+      Teacher: Баранок В. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Выразительное чтение,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Педагогика,
+      Type: ПЗ,
+      Teacher: Баранок В. Н.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Зарубежная музыка,
+      Type: ПЗ,
+      Teacher: Полозова Ф. В.,
+      Room: ауд. 213 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Основы естествознания,
+      Type: ПЗ,
+      Teacher: Шаматульская Е. В.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Основы изобразительной грамоты,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-03,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Организация взаимодействия и общения в образовательном процессе,
+      Type: Лаб,
+      Teacher: Вакушенко Т. Д.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Кураторский час,
+      Teacher: Салтанова О. Ю.,
+      Room: ауд. 313 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Кураторский час,
+      Teacher: Полозова Ф. В.,
+      Room: ауд. 311 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Кураторский час,
+      Teacher: Ходченкова-Дубина О. В.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Кураторский час,
+      Teacher: Киселева П. О.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Кураторский час,
+      Teacher: Белая В. И.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Практикум по изобразительной деятельности,
+      Type: ПЗ,
+      Teacher: Щепеткова Н. В.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Ритмическая организация элементов пластики,
+      Type: ПЗ,
+      Teacher: Горбунов И. П.,
+      Room: ауд. Зал хореографии (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Русский язык,
+      Type: ПЗ,
+      Teacher: Слесарева Т. П.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Физическая культура,
+      Type: ПЗ,
+      Teacher: Позняк В. Е.,
+      Room: ауд. Спортивный зал (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Основы педагогики инклюзивного и специального образования,
+      Type: ПЗ,
+      Teacher: Швед М. В.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Русский язык,
+      Type: ПЗ,
+      Teacher: Слесарева Т. П.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Основы педагогики,
+      Type: ПЗ,
+      Teacher: Слепцова Л. Ю.,
+      Room: ауд. 209 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1,
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Изобразительное искусство и художественный труд,
+      Type: ПЗ,
+      Teacher: Киселева П. О.,
+      Room: ауд. 208 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Русский язык,
+      Type: ПЗ,
+      Teacher: Слесарева Т. П.,
+      Room: ауд. 209 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-03,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Борисова А. С.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 6,
+      Start: 4:15 PM,
+      End: 5:40 PM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Гончарова В. В.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-03,
+      Number: 7,
+      Start: 6:00 PM,
+      End: 7:25 PM,
+      Subject: Русский язык,
+      Type: ПЗ,
+      Teacher: Слесарева Т. П.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-03,
+      Number: 7,
+      Start: 6:00 PM,
+      End: 7:25 PM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Борисова А. С.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-03,
+      Number: 7,
+      Start: 6:00 PM,
+      End: 7:25 PM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Гончарова В. В.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Толкачёва К. Ю.,
+      Room: ауд. 315 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Малышева К. И.,
+      Room: ауд. 313 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Грушова Л. Д.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Борисова А. С.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 1,
+      Start: 8:00 AM,
+      End: 9:25 AM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Гончарова В. В.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Толкачёва К. Ю.,
+      Room: ауд. 315 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Малышева К. И.,
+      Room: ауд. 313 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Грушова Л. Д.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Основы педагогики,
+      Type: ПЗ,
+      Teacher: Слепцова Л. Ю.,
+      Room: ауд. 311 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Общая психология,
+      Type: ПЗ,
+      Teacher: Иванова Т. Н.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Борисова А. С.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Информационные технологии в образовании,
+      Type: Лаб,
+      Teacher: Гончарова В. В.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Дошкольная педагогика,
+      Type: ПЗ,
+      Teacher: Слепцова Л. Ю.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26МО1д,
+      Subgroups: [
+        26МО1д_1,
+        26МО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Теория музыки и сольфеджио,
+      Type: ПЗ,
+      Teacher: Оруп Т. В.,
+      Room: ауд. 205 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Толкачёва К. Ю.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Малышева К. И.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Грушова Л. Д.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Алексеевич Е. В.,
+      Room: ауд. 212 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кац Я. С.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Практикум по изобразительной деятельности,
+      Type: ПЗ,
+      Teacher: Щепеткова Н. В.,
+      Room: ауд. 209 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Толкачёва К. Ю.,
+      Room: ауд. 304 (ПФ)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Малышева К. И.,
+      Room: ауд. 305 (ПФ)
+    },
+    {
+      Group: 26НО2д,
+      Subgroups: [
+        26НО2д_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Грушова Л. Д.,
+      Room: ауд. 119 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Алексеевич Е. В.,
+      Room: ауд. 210 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кац Я. С.,
+      Room: ауд. 206 (ПФ)
+    },
+    {
+      Group: 26ДО1д,
+      Subgroups: [
+        26ДО1д_1,
+        26ДО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кондратова И.П.,
+      Room: ауд. 517 (главный корпус)
+    },
+    {
+      Group: 26НО1д,
+      Subgroups: [
+        26НО1д_1,
+        26НО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Основы изобразительной грамоты,
+      Type: ПЗ,
+      Teacher: Карпенко Н. А.,
+      Room: ауд. 207 (ПФ)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_1
+      ],
+      Date: 2026-12-04,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Иностранный язык,
+      Type: ПЗ,
+      Teacher: Кондратова И.П.,
+      Room: ауд. 517 (главный корпус)
+    },
+    {
+      Group: 26СПиИО1д,
+      Subgroups: [
+        26СПиИО1д_2
+      ],
+      Date: 2026-12-04,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Организация взаимодействия и общения в образовательном процессе,
+      Type: Лаб,
+      Teacher: Вакушенко Т. Д.,
+      Room: ауд. 111 (ПФ)
+    }
+  ]
+}

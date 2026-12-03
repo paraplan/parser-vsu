@@ -1,0 +1,47 @@
+﻿[
+  {
+    Slug: matematiki-i-it,
+    Name: Факультет математики и информационных технологий,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/matematiki-i-it/raspisanie.html
+  },
+  {
+    Slug: obucheniya-inostrannykh-grazhdan,
+    Name: Факультет обучения иностранных граждан,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/obucheniya-inostrannykh-grazhdan/raspisanie.html
+  },
+  {
+    Slug: biologicheskij,
+    Name: Факультет химико-биологических и географических наук,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/biologicheskij/raspisanie.html
+  },
+  {
+    Slug: pedagogicheskij-fakultet,
+    Name: Педагогический факультет,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+  },
+  {
+    Slug: sotsialnoj-pedagogiki-i-psikhologii,
+    Name: Факультет социальной педагогики и психологии,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/sotsialnoj-pedagogiki-i-psikhologii/raspisanie.html
+  },
+  {
+    Slug: fizicheskoj-kultury-i-sporta,
+    Name: Факультет физической культуры и спорта,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/fizicheskoj-kultury-i-sporta/raspisanie.html
+  },
+  {
+    Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+    Name: Факультет гуманитарного знания и коммуникаций,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+  },
+  {
+    Slug: khudozhestvenno-graficheskij,
+    Name: Художественно-графический факультет,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/khudozhestvenno-graficheskij/raspisanie.html
+  },
+  {
+    Slug: yuridicheskij,
+    Name: Юридический факультет,
+    SchedulePage: https://www.vsu.by/universitet/fakultety/yuridicheskij/raspisanie.html
+  }
+]

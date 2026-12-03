@@ -1,0 +1,123 @@
+﻿[
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: График защиты курсовых работ ИО 4 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.27/График защиты курсовых работ_ИО_ 4 курс.xls,
+    StudyForm: FullTime,
+    Kind: Defenses
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: График защиты курсовых работ БФ 4 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.27/График защиты курсовых работ БФ 4 курс.xlsx,
+    StudyForm: FullTime,
+    Kind: Defenses
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание занятий БФ, РФ, ФО, ИО 30.11.2026-05.12.2026,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.27/2Изменения в расписании занятий _ РФ, БФ, ФО, ИО_30.11.2026-05.12.2026.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание занятий РГФ, ЛОМК 30.11.-05.12.2026,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.27/1Расписание занятий РГФ, ЛОМК 30.11.-05.12.2026.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачета по практике 22 ЛОМК.xlsx,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/Расписание зачета по практике_22 ЛОМК.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачетов 25РГФ,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/Расписание зачетов_25РГФ.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачетов 1 курс, ИО, БФ, РФ,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.27/1ФГЗиК_ Расписание зачетов_1 курс, ИО, БФ, РФ.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачетов 2 курс БФ, 2 курс РФ,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/Расписание зачетов_2 курс БФ, 2 курс РФ.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачетов 4 курс БФ, 4 курс ИО,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/Расписание зачетов_4 курс БФ, 4 курс ИО.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачета по практике 2 курс БФ,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/ФГЗиК_Расписание зачета по практике_ 2 курс БФ.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      Name: fakultet-gumanitarnogo-znaniya-i-kommunikacij,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/fakultet-gumanitarnogo-znaniya-i-kommunikacij/raspisanie.html
+    },
+    Title: Расписание зачета по практике 2 курс РФ,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/FGZiK/11.13/ФГЗиК_Расписание зачета по практике_ 2 курс РФ.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  }
+]

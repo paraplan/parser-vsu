@@ -1,0 +1,416 @@
+﻿{
+  Kind: Exam,
+  Title: РАСПИСАНИЕ ЭКЗАМЕНОВ,
+  Groups: [
+    {
+      Name: 26Пс1д,
+      Course: 1,
+      Specialty: Психология,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ]
+    },
+    {
+      Name: 26Пс2д,
+      Course: 1,
+      Specialty: Психология,
+      Subgroups: [
+        26Пс2д_1
+      ]
+    },
+    {
+      Name: 26СПиПО1д,
+      Course: 1,
+      Specialty: Социально-педагогическое и психологическое образование,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ]
+    }
+  ],
+  Assessments: [
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-04,
+      Start: 2:40 PM,
+      Subject: Деятельность практического психолога,
+      IsConsultation: true,
+      Teachers: [
+        Каратерзи В. А.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-04,
+      Start: 2:40 PM,
+      Subject: История белорусской государственности,
+      IsConsultation: true,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-05,
+      Start: 8:00 AM,
+      Subject: Деятельность практического психолога,
+      IsConsultation: false,
+      Teachers: [
+        Каратерзи В. А.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-05,
+      Start: 2:40 PM,
+      Subject: Деятельность практического психолога,
+      IsConsultation: true,
+      Teachers: [
+        Каратерзи В. А.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-05,
+      Start: 9:35 AM,
+      Subject: История белорусской государственности,
+      IsConsultation: false,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-06,
+      Start: 8:00 AM,
+      Subject: Деятельность практического психолога,
+      IsConsultation: false,
+      Teachers: [
+        Каратерзи В. А.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-08,
+      Start: 2:40 PM,
+      Subject: История белорусской государственности,
+      IsConsultation: true,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-08,
+      Start: 1:05 PM,
+      Subject: История белорусской государственности,
+      IsConsultation: true,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-08,
+      Start: 2:40 PM,
+      Subject: Общая психология,
+      IsConsultation: true,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-09,
+      Start: 8:00 AM,
+      Subject: История белорусской государственности,
+      IsConsultation: false,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-09,
+      Start: 8:00 AM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-11,
+      Start: 8:00 AM,
+      Subject: История белорусской государственности,
+      IsConsultation: false,
+      Teachers: [
+        Тимофеев Р. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-12,
+      Start: 2:40 PM,
+      Subject: Общая психология,
+      IsConsultation: true,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 37 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-12,
+      Start: 2:40 PM,
+      Subject: Современная политэкономия,
+      IsConsultation: true,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-13,
+      Start: 8:00 AM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 37 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-13,
+      Start: 8:00 AM,
+      Subject: Современная политэкономия,
+      IsConsultation: false,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-14,
+      Start: 2:40 PM,
+      Subject: Общая психология,
+      IsConsultation: true,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-15,
+      Start: 8:00 AM,
+      Subject: Современная политэкономия,
+      IsConsultation: true,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-15,
+      Start: 8:00 AM,
+      Subject: Общая психология,
+      IsConsultation: false,
+      Teachers: [
+        Бахмат Е. М.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-16,
+      Start: 9:35 AM,
+      Subject: Социальная политика,
+      IsConsultation: true,
+      Teachers: [
+        Шабашева И. В.
+      ],
+      Room: ауд. 39 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2027-01-18,
+      Start: 8:00 AM,
+      Subject: Современная политэкономия,
+      IsConsultation: false,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-18,
+      Start: 8:00 AM,
+      Subject: Социальная политика,
+      IsConsultation: false,
+      Teachers: [
+        Шабашева И. В.
+      ],
+      Room: ауд. 39 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-19,
+      Start: 2:40 PM,
+      Subject: Современная политэкономия,
+      IsConsultation: true,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 39 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2027-01-20,
+      Start: 8:00 AM,
+      Subject: Современная политэкономия,
+      IsConsultation: false,
+      Teachers: [
+        Акуневич В. В.
+      ],
+      Room: ауд. 39 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-21,
+      Start: 2:40 PM,
+      Subject: Педагогика,
+      IsConsultation: true,
+      Teachers: [
+        Савицкая Т. В.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2027-01-22,
+      Start: 8:00 AM,
+      Subject: Педагогика,
+      IsConsultation: false,
+      Teachers: [
+        Савицкая Т. В.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    }
+  ]
+}

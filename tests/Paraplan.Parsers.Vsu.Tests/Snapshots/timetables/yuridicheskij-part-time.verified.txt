@@ -1,0 +1,1798 @@
+﻿{
+  From: 2026-12-07,
+  To: 2026-12-12,
+  Groups: [
+    {
+      Name: 26Пр1зс,
+      Course: 1,
+      Specialty: Правоведение,
+      Subgroups: [
+        26Пр1зс_1,
+        26Пр1зс_2,
+        26Пр1зс_3
+      ]
+    },
+    {
+      Name: 26Пр2зс,
+      Course: 1,
+      Specialty: Правоведение,
+      Subgroups: [
+        26Пр2зс_1,
+        26Пр2зс_2
+      ]
+    },
+    {
+      Name: 25Пр1з,
+      Course: 2,
+      Specialty: Правоведение,
+      Subgroups: [
+        25Пр1з_1,
+        25Пр1з_2
+      ]
+    },
+    {
+      Name: 25Пр1зс,
+      Course: 2,
+      Specialty: Правоведение,
+      Subgroups: [
+        25Пр1зс_1,
+        25Пр1зс_2
+      ]
+    },
+    {
+      Name: 25Пр2з,
+      Course: 2,
+      Specialty: Правоведение,
+      Subgroups: [
+        25Пр2з_1,
+        25Пр2з_2
+      ]
+    },
+    {
+      Name: 25Пр2зс,
+      Course: 2,
+      Specialty: Правоведение,
+      Subgroups: [
+        25Пр2зс_1,
+        25Пр2зс_2
+      ]
+    },
+    {
+      Name: 24Пр1з,
+      Course: 3,
+      Specialty: Правоведение.,
+      Subgroups: [
+        24Пр1з_1,
+        24Пр1з_2
+      ]
+    },
+    {
+      Name: 24Пр1зс,
+      Course: 3,
+      Specialty: Правоведение,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ]
+    },
+    {
+      Name: 24Пр2з,
+      Course: 3,
+      Specialty: Правоведение.,
+      Subgroups: [
+        24Пр2з_1,
+        24Пр2з_2
+      ]
+    },
+    {
+      Name: 24Пр2зс,
+      Course: 3,
+      Specialty: Правоведение,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ]
+    },
+    {
+      Name: 23Пр1з,
+      Course: 4,
+      Specialty: Правоведение.,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ]
+    },
+    {
+      Name: 23Пр1зс,
+      Course: 4,
+      Specialty: Правоведение.,
+      Subgroups: [
+        23Пр1зс_1
+      ]
+    },
+    {
+      Name: 23Пр2з,
+      Course: 4,
+      Specialty: Правоведение.,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ]
+    },
+    {
+      Name: 23Пр2зс,
+      Course: 4,
+      Specialty: Правоведение,
+      Subgroups: [
+        23Пр2зс_1,
+        23Пр2зс_2
+      ]
+    },
+    {
+      Name: 22Пр1з,
+      Course: 5,
+      Specialty: Правоведение. Судебно-прокурорско-следственная деятельность,
+      Subgroups: [
+        22Пр1з_1,
+        22Пр1з_2
+      ]
+    },
+    {
+      Name: 22Пр2з,
+      Course: 5,
+      Specialty: Правоведение. Хозяйственное право,
+      Subgroups: [
+        22Пр2з_1,
+        22Пр2з_2
+      ]
+    }
+  ],
+  Lessons: [
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Земельное право,
+      Type: Конс,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1
+      ],
+      Date: 2026-12-07,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Европейское право,
+      Type: Куср,
+      Teacher: Шавров А. Л.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1
+      ],
+      Date: 2026-12-07,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-07,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Семейное право,
+      Type: Лек,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 143
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-07,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Семейное право,
+      Type: Лек,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 143
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Европейское право,
+      Type: Зач,
+      Teacher: Шавров А. Л.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1
+      ],
+      Date: 2026-12-07,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-07,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-07,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Участие специалиста в следственных действиях,
+      Type: Лек,
+      Teacher: Унукович Ж. Ю.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Финансовое право,
+      Type: Экз,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 517
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-07,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-07,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Квалификация преступлений,
+      Type: Лек,
+      Teacher: Добрынина М. В.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-07,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Финансовое право,
+      Type: Экз,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 517
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-07,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 143
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-07,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 143
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Семейное право,
+      Type: Лек,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 425
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Семейное право,
+      Type: Лек,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-08,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Прокурорский надзор,
+      Type: Лек,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-08,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Прокурорский надзор,
+      Type: Лек,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Прокурорский надзор,
+      Type: Экз,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 415
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Земельное право,
+      Type: Экз,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 412
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-08,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-08,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Прокурорский надзор,
+      Type: Экз,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 415
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Земельное право,
+      Type: Экз,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 412
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-08,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-08,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лек,
+      Teacher: Путова Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 425
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-08,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-08,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-08,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-08,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-08,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1
+      ],
+      Date: 2026-12-09,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Прокурорский надзор,
+      Type: Экз,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 517
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1
+      ],
+      Date: 2026-12-09,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Прокурорский надзор,
+      Type: Экз,
+      Teacher: Титкова И. Н.,
+      Room: ауд. 517
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-09,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Право интеллектуальной собственности,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-09,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Право интеллектуальной собственности,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Налоговое право,
+      Type: Зач,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1
+      ],
+      Date: 2026-12-09,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-09,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Право интеллектуальной собственности,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-09,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Право интеллектуальной собственности,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Договор в гражданском праве,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1
+      ],
+      Date: 2026-12-09,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-09,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-09,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-09,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Криминалистика,
+      Type: Конс,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-09,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-09,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Защита курсовой работы,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Защита курсовой работы,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-10,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-10,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Международное частное право,
+      Type: Лек,
+      Teacher: Бутримова Ю. С.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Экз,
+      Teacher: Путова Н. В.
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Защита курсовой работы,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-10,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Налоговое право,
+      Type: Лек,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-10,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Налоговое право,
+      Type: Лек,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Экз,
+      Teacher: Путова Н. В.,
+      Room: ауд. 138
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Исполнительное производство,
+      Type: Лек,
+      Teacher: Николичев Д. Н.,
+      Room: ауд. 128
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-10,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Налоговое право,
+      Type: Лек,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-10,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Налоговое право,
+      Type: Лек,
+      Teacher: Мороз Н. В.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 425
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-10,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Проблемы борьбы с организованной преступностью,
+      Type: Лек,
+      Teacher: Реут О. В.,
+      Room: ауд. 415
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-10,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Основы альтернативного разрешения споров,
+      Type: Лек,
+      Teacher: Мороз О. Л.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 425
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-10,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-10,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Проблемы борьбы с организованной преступностью,
+      Type: Лек,
+      Teacher: Реут О. В.,
+      Room: ауд. 415
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-10,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Основы альтернативного разрешения споров,
+      Type: Лек,
+      Teacher: Мороз О. Л.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Установочная конференция,
+      Room: ауд. 619
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Установочная конференция
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-11,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Тактика и методика расследования отдельных видов преступлений,
+      Type: Лек,
+      Teacher: Унукович Ж. Ю.,
+      Room: ауд. 317
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-11,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Спортивное право,
+      Type: Лек,
+      Teacher: Шашкова И. М.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Земельное право,
+      Type: Экз,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Конс,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-11,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Тактика и методика расследования отдельных видов преступлений,
+      Type: Лек,
+      Teacher: Унукович Ж. Ю.,
+      Room: ауд. 317
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-11,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Спортивное право,
+      Type: Лек,
+      Teacher: Шашкова И. М.,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Земельное право,
+      Type: Экз,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Криминалистика,
+      Type: Экз,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-11,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-11,
+      Number: 7,
+      Start: 6:10 PM,
+      End: 7:35 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Земельное право,
+      Type: Экз,
+      Teacher: Маркина Н. А.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-11,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Криминалистика,
+      Type: Экз,
+      Teacher: Путова Н. В.,
+      Room: ауд. 124
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-11,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-11,
+      Number: 8,
+      Start: 7:45 PM,
+      End: 9:10 PM,
+      Subject: Административно-деликтное и процессуально-исполнительное право,
+      Type: Лек,
+      Teacher: Сафонов А. И.,
+      Room: ауд. 141
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 2,
+      Start: 9:35 AM,
+      End: 11:00 AM,
+      Subject: Криминология,
+      Type: Конс,
+      Teacher: Путова Н. В.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Криминология,
+      Type: Экз,
+      Teacher: Путова Н. В.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Международное публичное право,
+      Type: Зач,
+      Teacher: Филимонова В. И.,
+      Room: ауд. 128
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-12,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Адвокатура и адвокатская деятельность,
+      Type: Лек,
+      Teacher: Наумик А. М.,
+      Room: ауд. 613
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-12,
+      Number: 3,
+      Start: 11:30 AM,
+      End: 12:55 PM,
+      Subject: Адвокатура и адвокатская деятельность,
+      Type: Лек,
+      Teacher: Наумик А. М.,
+      Room: ауд. 613
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Криминология,
+      Type: Экз,
+      Teacher: Путова Н. В.,
+      Room: ауд. 134
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Международное публичное право,
+      Type: Зач,
+      Teacher: Филимонова В. И.,
+      Room: ауд. 128
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1,
+        23Пр1з_2
+      ],
+      Date: 2026-12-12,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Защита курсовой работы,
+      Room: ауд. 412
+    },
+    {
+      Group: 23Пр2з,
+      Subgroups: [
+        23Пр2з_1,
+        23Пр2з_2
+      ],
+      Date: 2026-12-12,
+      Number: 4,
+      Start: 1:05 PM,
+      End: 2:30 PM,
+      Subject: Защита курсовой работы,
+      Room: ауд. 320
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 425
+    },
+    {
+      Group: 24Пр2зс,
+      Subgroups: [
+        24Пр2зс_1,
+        24Пр2зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Юридическая психология,
+      Type: Лек,
+      Teacher: Сухарев А. А.,
+      Room: ауд. 425
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1
+      ],
+      Date: 2026-12-12,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Бошукова Е. В.,
+      Room: ауд. 138
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_2
+      ],
+      Date: 2026-12-12,
+      Number: 5,
+      Start: 2:40 PM,
+      End: 4:05 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 124
+    },
+    {
+      Group: 24Пр1зс,
+      Subgroups: [
+        24Пр1зс_1,
+        24Пр1зс_2
+      ],
+      Date: 2026-12-12,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Проблемы борьбы с организованной преступностью,
+      Type: Лек,
+      Teacher: Реут О. В.,
+      Room: ауд. 134
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_1
+      ],
+      Date: 2026-12-12,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Бошукова Е. В.,
+      Room: ауд. 138
+    },
+    {
+      Group: 23Пр1з,
+      Subgroups: [
+        23Пр1з_2
+      ],
+      Date: 2026-12-12,
+      Number: 6,
+      Start: 4:35 PM,
+      End: 6:00 PM,
+      Subject: Криминалистика,
+      Type: Лаб,
+      Teacher: Раемская Е. Д.,
+      Room: ауд. 124
+    }
+  ]
+}

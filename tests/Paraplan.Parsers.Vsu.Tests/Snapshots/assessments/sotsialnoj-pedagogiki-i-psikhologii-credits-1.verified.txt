@@ -1,0 +1,383 @@
+﻿{
+  Title: РАСПИСАНИЕ ЗАЧЁТОВ,
+  Groups: [
+    {
+      Name: 26Пс1д,
+      Course: 1,
+      Specialty: Психология,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ]
+    },
+    {
+      Name: 26Пс2д,
+      Course: 1,
+      Specialty: Психология,
+      Subgroups: [
+        26Пс2д_1
+      ]
+    },
+    {
+      Name: 26СПиПО1д,
+      Course: 1,
+      Specialty: Социально-педагогическое и психологическое образование,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ]
+    }
+  ],
+  Assessments: [
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-15,
+      Start: 8:00 AM,
+      Subject: Физиологические основы поведения,
+      IsConsultation: false,
+      Teachers: [
+        Захарова Г. А.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-18,
+      Start: 8:00 AM,
+      Subject: Физиологические основы поведения,
+      IsConsultation: false,
+      Teachers: [
+        Захарова Г. А.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-18,
+      Start: 11:30 AM,
+      Subject: Белорусский язык (профессиональная лексика),
+      IsConsultation: false,
+      Teachers: [
+        Бабич Ю. М.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 1:05 PM,
+      Subject: Белорусский язык (профессиональная лексика),
+      IsConsultation: false,
+      Teachers: [
+        Бабич Ю. М.
+      ],
+      Room: ауд. 43 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-22,
+      Start: 8:00 AM,
+      Subject: Белорусский язык (профессиональная лексика),
+      IsConsultation: false,
+      Teachers: [
+        Бабич Ю. М.
+      ],
+      Room: ауд. 37 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-22,
+      Start: 11:30 AM,
+      Subject: Основы педагогики и современное образование,
+      IsConsultation: false,
+      Teachers: [
+        Савицкая Т. В.
+      ],
+      Room: ауд. 39 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 2:40 PM,
+      Subject: Анатомия нервной системы,
+      IsConsultation: false,
+      Teachers: [
+        Крестьянинова Т. Ю.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-23,
+      Start: 9:35 AM,
+      Subject: Анатомия нервной системы,
+      IsConsultation: false,
+      Teachers: [
+        Крестьянинова Т. Ю.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-23,
+      Start: 1:05 PM,
+      Subject: Академический практикум,
+      IsConsultation: false,
+      Teachers: [
+        Королькова Л. В.
+      ],
+      Room: ауд. 38 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1
+      ],
+      Date: 2026-12-24,
+      Start: 8:00 AM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Малышева К. И.
+      ],
+      Room: ауд. 35 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 8:00 AM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Толкачёва К. Ю.
+      ],
+      Room: ауд. 37 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-24,
+      Start: 8:00 AM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Тихонова Е. В.
+      ],
+      Room: ауд. 36 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 8:00 AM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Грушова Л. Д.
+      ],
+      Room: ауд. 13 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1
+      ],
+      Date: 2026-12-24,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Малышева К. И.
+      ],
+      Room: ауд. 35 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-24,
+      Start: 1:05 PM,
+      Subject: Иностранный язык,
+      IsConsultation: false,
+      Teachers: [
+        Толкачёва К. Ю.
+      ],
+      Room: ауд. 36 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-28,
+      Start: 11:30 AM,
+      Subject: История психологии,
+      IsConsultation: false,
+      Teachers: [
+        Космач В. А.
+      ],
+      Room: ауд. 44 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-28,
+      Start: 8:00 AM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Марцинович Л. И.
+      ],
+      Room: ауд. Зал спортивных игр (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 11:30 AM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Марцинович Л. И.
+      ],
+      Room: ауд. Зал спортивных игр (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-29,
+      Start: 1:05 PM,
+      Subject: Информационные технологии в образовании,
+      IsConsultation: false,
+      Teachers: [
+        Борисова А. С.
+      ],
+      Room: ауд. 200е (Гл.корп)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 1:05 PM,
+      Subject: Информационные технологии,
+      IsConsultation: false,
+      Teachers: [
+        Борисова А. С.
+      ],
+      Room: ауд. 28 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-30,
+      Start: 9:35 AM,
+      Subject: Информационные технологии,
+      IsConsultation: false,
+      Teachers: [
+        Борисова А. С.
+      ],
+      Room: ауд. 28 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26СПиПО1д,
+      Subgroups: [
+        26СПиПО1д_1,
+        26СПиПО1д_2
+      ],
+      Date: 2026-12-30,
+      Start: 1:05 PM,
+      Subject: Введение в профессию,
+      IsConsultation: false,
+      Teachers: [
+        Каратерзи В. А.,
+        Матюшкова С. Д.
+      ],
+      Room: ауд. 35 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс1д,
+      Subgroups: [
+        26Пс1д_1,
+        26Пс1д_2
+      ],
+      Date: 2026-12-31,
+      Start: 11:30 AM,
+      Subject: История психологии,
+      IsConsultation: false,
+      Teachers: [
+        Космач В. А.
+      ],
+      Room: ауд. 44 (ФСП, ФФКиС)
+    },
+    {
+      Group: 26Пс2д,
+      Subgroups: [
+        26Пс2д_1
+      ],
+      Date: 2026-12-31,
+      Start: 8:00 AM,
+      Subject: Физическая культура,
+      IsConsultation: false,
+      Teachers: [
+        Марцинович Л. И.
+      ],
+      Room: ауд. Зал спортивных игр (ФСП, ФФКиС)
+    }
+  ]
+}

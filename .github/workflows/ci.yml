@@ -21,3 +21,13 @@ jobs:
 
       - name: Test
         run: dotnet test --configuration Release
+
+      # When a snapshot test fails, Verify writes the new result next to the approved one.
+      # Download this artifact to compare them without running the tests locally.
+      - name: Upload snapshot differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: received-snapshots
+          path: "**/*.received.*"
+          if-no-files-found: ignore

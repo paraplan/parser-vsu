@@ -1,0 +1,145 @@
+﻿[
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание занятий 1 курса с 30.11.-5.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/дфпо/Расписание занятий 1 курса.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание занятий 2 курса с 30.11.-5.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/дфпо/Расписание занятий 2 курса.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание занятий 3 курса с 30.11.-5.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/дфпо/Расписание занятий 3 курса.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание занятий 4 курса с 30.11.-5.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/дфпо/Расписание занятий 4 курса.xlsx,
+    StudyForm: FullTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание зачётов 1 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/Расписание зачётов 1 курс.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание зачётов 2 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/Расписание зачётов 2 курс.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание зачётов 3 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/Расписание зачётов 3 курс.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание зачётов 4 курс,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/Расписание зачётов 4 курс.xlsx,
+    StudyForm: FullTime,
+    Kind: Credits
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание общее,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/зфпо/общее.xlsx,
+    StudyForm: PartTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание 23ДО2з с 30.11.-05.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/зфпо/ПФ ЗФО Расписание 23ДО2з с 30.11.-05.12.26.xlsx,
+    StudyForm: PartTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание 23НО2з с 30.11.-05.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/зфпо/ПФ ЗФО Расписание 23НО2з с 30.11.-05.12.26.xlsx,
+    StudyForm: PartTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание 24СПиИО1з с 30.11.-05.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/зфпо/ПФ ЗФО Расписание 24СПиИО1з с 30.11.-05.12.26.xlsx,
+    StudyForm: PartTime,
+    Kind: Classes
+  },
+  {
+    Faculty: {
+      Slug: pedagogicheskij-fakultet,
+      Name: pedagogicheskij-fakultet,
+      SchedulePage: https://www.vsu.by/universitet/fakultety/pedagogicheskij-fakultet/raspisanie.html
+    },
+    Title: Расписание 25МО1з с 30.11.-05.12.26,
+    Url: https://www.vsu.by/images/rasp/2026-2027/1sem/PF/11.27/зфпо/ПФ ЗФО Расписание 25МО1з с 30.11.-05.12.26.xlsx,
+    StudyForm: PartTime,
+    Kind: Classes
+  }
+]

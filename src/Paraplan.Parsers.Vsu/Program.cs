@@ -77,12 +77,16 @@ foreach (var result in results)
         switch (result.File.Kind)
         {
             case ScheduleKind.Classes:
-                lessons += TimetableSheet.Parse(Sheet.Load(result.Path)).Lessons.Count;
+                var timetable = TimetableSheet.Parse(Sheet.Load(result.Path));
+                Report(result, Plausibility.Check(timetable));
+                lessons += timetable.Lessons.Count;
                 timetables++;
                 break;
 
             case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
-                assessments += AssessmentSheet.Parse(Sheet.Load(result.Path)).Assessments.Count;
+                var schedule = AssessmentSheet.Parse(Sheet.Load(result.Path));
+                Report(result, Plausibility.Check(schedule));
+                assessments += schedule.Assessments.Count;
                 assessmentSchedules++;
                 break;
         }
@@ -92,6 +96,10 @@ foreach (var result in results)
         errors.Add($"{result.File.Url}: {ex.Message}");
     }
 }
+
+// Parsed but implausible data is an error too: most likely the layout changed in a way the parser did not notice.
+void Report(FetchResult result, IReadOnlyList<string> problems) =>
+    errors.AddRange(problems.Select(problem => $"{result.File.Url}: implausible data: {problem}"));
 
 foreach (var error in errors)
     Console.Error.WriteLine($"ERROR {error}");
