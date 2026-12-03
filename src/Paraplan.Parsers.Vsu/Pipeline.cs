@@ -12,7 +12,7 @@ namespace Paraplan.Parsers.Vsu;
 /// <summary>Discovery → Fetch → Parse → Merge with console output. The result is the process exit code.</summary>
 /// <param name="data">Where the archive and the manifest live.</param>
 /// <param name="offline">Skip Discovery and Fetch; parse what the last run downloaded.</param>
-/// <param name="includePast">Keep days before today; by default the output starts today (Minsk time).</param>
+/// <param name="includePast">Keep the past; by default the output starts yesterday.</param>
 /// <param name="output">Where to write the parsed data as JSON, if anywhere.</param>
 internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePast, FileInfo? output)
 {
@@ -25,6 +25,12 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
 
     private readonly List<string> _errors = [];
 
+    /// <summary>
+    /// Where the output starts by default. A day of margin instead of a time zone: wherever the parser runs,
+    /// today in Vitebsk is never cut off.
+    /// </summary>
+    private static DateOnly Yesterday() => DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-1);
+
     public async Task<int> RunAsync(CancellationToken cancellationToken)
     {
         var started = Stopwatch.GetTimestamp();
@@ -36,7 +42,7 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, bool includePas
             : await FromSiteAsync(manifest, archive, cancellationToken);
 
         var parsed = Parse(files);
-        var from = includePast ? (DateOnly?)null : Site.Today();
+        var from = includePast ? (DateOnly?)null : Yesterday();
         var merged = Merge(parsed, from);
 
         if (output is not null)

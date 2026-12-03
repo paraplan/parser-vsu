@@ -44,7 +44,8 @@ up to three times with growing delays, so a single hiccup of the site does not f
      too, and when the session is rescheduled the two disagree, so the **newer file** wins: a newer session schedule
      drops the class schedule's exams, credit tests and consultations of the same subject on other days. An entry at
      the same time as a class of the same group is the same event if the subject matches; otherwise the newer file stays;
-   - **the past** is dropped by default: the output starts today, Minsk time (`--include-past` keeps it).
+   - **the past** is dropped by default: the output starts yesterday, a day of margin so that today is never cut off,
+     whatever the time zone (`--include-past` keeps everything).
 
    Every choice is printed and written to the JSON as `decisions`.
 
@@ -61,7 +62,7 @@ Options (`dotnet run --project src/Paraplan.Parsers.Vsu -- --help`):
 |---|---|
 | `-d`, `--data <dir>` | Directory with downloaded files and the manifest. Default: `raw/` in the repository root. |
 | `--offline` | Parse the files downloaded by the last run, without going online. Handy when working on a parser. |
-| `--include-past` | Keep days before today. By default the output starts today, Minsk time. |
+| `--include-past` | Keep the past. By default the output starts yesterday, so today is never cut off. |
 | `-o`, `--output <file>` | Write the merged schedule (and where it came from) to a JSON file. |
 
 ```bash

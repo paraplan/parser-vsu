@@ -14,7 +14,7 @@ var offline = new Option<bool>("--offline")
 
 var includePast = new Option<bool>("--include-past")
 {
-    Description = "Keep days before today. By default the output starts today, Minsk time.",
+    Description = "Keep the past. By default the output starts yesterday, so today is never cut off.",
 };
 
 var output = new Option<FileInfo?>("--output", "-o")
