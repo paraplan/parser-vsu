@@ -53,11 +53,12 @@ public sealed class Manifest
         new Uri(url),
         entry.Kind);
 
-    /// <summary>Records that <paramref name="file"/> was downloaded, with its current ETag and content hash.</summary>
-    public void Record(ScheduleFile file, string? etag, string sha256, DateTimeOffset now)
+    /// <summary>Records that <paramref name="file"/> was downloaded, with its current ETag, Last-Modified and content hash.</summary>
+    public void Record(ScheduleFile file, string? etag, DateTimeOffset? lastModified, string sha256, DateTimeOffset now)
     {
         var entry = Touch(file, now);
         entry.ETag = etag;
+        entry.LastModified = lastModified;
         if (entry.History.LastOrDefault() != sha256)
         {
             entry.History.Add(sha256);
@@ -97,6 +98,10 @@ public sealed class ManifestEntry
     public string Title { get; set; } = "";
     public ScheduleKind Kind { get; set; }
     public string? ETag { get; set; }
+
+    /// <summary>When the file was last changed on the server, from its <c>Last-Modified</c> header.</summary>
+    public DateTimeOffset? LastModified { get; set; }
+
     public DateTimeOffset FirstSeen { get; set; }
     public DateTimeOffset LastSeen { get; set; }
 
@@ -110,7 +115,10 @@ public sealed class ManifestEntry
     [JsonIgnore]
     public string? Latest => History.LastOrDefault();
 
-    /// <summary>When the current version was published, as far as we know: when we first saw it.</summary>
+    /// <summary>
+    /// When the current version was published: the server's date if it gave one, otherwise when we first saw the version.
+    /// Ours can be weeks late: a file uploaded in October is "new" to a fresh archive in December.
+    /// </summary>
     [JsonIgnore]
-    public DateTimeOffset Published => UpdatedAt != default ? UpdatedAt : FirstSeen;
+    public DateTimeOffset Published => LastModified ?? (UpdatedAt != default ? UpdatedAt : FirstSeen);
 }

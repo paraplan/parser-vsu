@@ -22,7 +22,8 @@ up to three times with growing delays, so a single hiccup of the site does not f
 2. **Fetch** — downloads the files into `raw/`, skipping unchanged ones:
    - requests carry `If-None-Match`, so an unchanged file costs a bodiless `304`;
    - files are stored once under their SHA-256 (`raw/objects/ab/ab12….xlsx`);
-   - `raw/manifest.json` keeps each URL's ETag and the history of its content hashes.
+   - `raw/manifest.json` keeps each URL's ETag, its `Last-Modified` date (which of two files is newer) and the history
+     of its content hashes.
 3. **Parse** — one parser per layout; every faculty exports both from the same system:
    - `TimetableSheet` — weekly class schedules: groups and lessons with time, type, teacher and room,
      including part-time and the English-language schedules of the Faculty for Foreign Citizens;
@@ -39,8 +40,10 @@ up to three times with growing delays, so a single hiccup of the site does not f
      **narrower period** wins (a weekly change beats a monthly schedule), then the **newer version**. Identical files,
      like one export uploaded under several names, simply merge; two different files that cannot be told apart are
      flagged as `AMBIGUOUS`;
-   - **sessions:** entries from all files are combined without duplicates; an entry at the same time as a class of the
-     same group is dropped, since the class schedule covers a narrower period;
+   - **sessions:** entries from all files are combined without duplicates. Class schedules list exams and credit tests
+     too, and when the session is rescheduled the two disagree, so the **newer file** wins: a newer session schedule
+     drops the class schedule's exams, credit tests and consultations of the same subject on other days. An entry at
+     the same time as a class of the same group is the same event if the subject matches; otherwise the newer file stays;
    - **the past** is dropped by default: the output starts today, Minsk time (`--include-past` keeps it).
 
    Every choice is printed and written to the JSON as `decisions`.

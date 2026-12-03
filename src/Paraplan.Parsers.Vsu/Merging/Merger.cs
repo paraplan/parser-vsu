@@ -11,7 +11,7 @@ namespace Paraplan.Parsers.Vsu.Merging;
 /// </para>
 /// <list type="number">
 /// <item>the narrower period: a weekly change beats a schedule for the month;</item>
-/// <item>then the newer version: the one that appeared on the site later.</item>
+/// <item>then the newer version: the one published on the site later.</item>
 /// </list>
 /// <para>
 /// File names are not used: «Изменения в расписании» is sometimes the full schedule.
@@ -19,9 +19,15 @@ namespace Paraplan.Parsers.Vsu.Merging;
 /// </para>
 /// <para>
 /// <b>Sessions.</b> A session schedule lists only some days, so entries from all files are combined, without duplicates.
-/// An entry at the same time as a class of the same group and subgroup is the same event (or a conflict) and is
-/// dropped: the class schedule covers a narrower period, so it wins.
+/// Class schedules list exams and credit tests too («Экз», «Зач», «Конс»), and the two disagree when the session is
+/// rescheduled, so between them the newer file wins:
 /// </para>
+/// <list type="bullet">
+/// <item>a newer session schedule moves a subject's exam, credit test or consultation to its own dates,
+/// and the class schedule's ones on other days are dropped;</item>
+/// <item>an entry at the same time as a class of the same group and subgroup is the same event if the subject
+/// matches, and a conflict otherwise, where the newer file stays.</item>
+/// </list>
 /// </remarks>
 public static class Merger
 {
@@ -30,25 +36,45 @@ public static class Merger
 
     private const string Identical = "identical";
 
+    /// <summary>Lesson types the session schedules also cover, in Russian and English files.</summary>
+    private static readonly Dictionary<string, Slot> SlotTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Зач"] = Slot.Credit,
+        ["credit"] = Slot.Credit,
+        ["Экз"] = Slot.Exam,
+        ["exam"] = Slot.Exam,
+        ["Конс"] = Slot.Consultation,
+        ["consultation"] = Slot.Consultation,
+    };
+
     /// <param name="from">Drop everything before this day; null keeps the past.</param>
     public static MergedSchedule Merge(IReadOnlyList<ParsedFile> files, DateOnly? from = null)
     {
         var decisions = new List<string>();
-        var days = MergeDays(files, decisions);
-        var sessions = MergeSessions(files, days, decisions);
+        var sources = files.DistinctBy(f => f.File.Url).ToDictionary(f => f.File.Url);
+
+        var days = MergeDays(files, decisions).ToDictionary(d => (d.Group, d.Date));
+        var entries = CombineSessions(files, decisions);
+        DropRescheduled(entries, days, sources, decisions);
+        var sessions = ResolveClashes(entries, days, sources, decisions);
+
+        var merged = days.Values
+            .OrderBy(d => d.Group, StringComparer.Ordinal)
+            .ThenBy(d => d.Date)
+            .ToList();
 
         if (from is { } start)
         {
-            var pastDays = days.Count(d => d.Date < start);
+            var pastDays = merged.Count(d => d.Date < start);
             var pastSessions = sessions.Count(s => s.Assessment.Date < start);
-            days = days.Where(d => d.Date >= start).ToList();
+            merged = merged.Where(d => d.Date >= start).ToList();
             sessions = sessions.Where(s => s.Assessment.Date >= start).ToList();
 
             if (pastDays + pastSessions > 0)
                 decisions.Add(Format($"Skipped {pastDays} group days and {pastSessions} session entries before {start:yyyy-MM-dd}."));
         }
 
-        return new MergedSchedule(MergeGroups(files), days, sessions, decisions);
+        return new MergedSchedule(MergeGroups(files), merged, sessions, decisions);
     }
 
     private static List<GroupDay> MergeDays(IReadOnlyList<ParsedFile> files, List<string> decisions)
@@ -103,49 +129,124 @@ public static class Merger
         : winner.Published - loser.Published >= SameTime ? "newer version"
         : "AMBIGUOUS: same period, published at the same time, different content";
 
-    private static List<SessionEntry> MergeSessions(IReadOnlyList<ParsedFile> files, List<GroupDay> days, List<string> decisions)
+    /// <summary>Entries of all session files, each once; of two identical entries the one from the newer file stays.</summary>
+    private static List<(SessionEntry Entry, ParsedFile File)> CombineSessions(IReadOnlyList<ParsedFile> files, List<string> decisions)
     {
-        var dayIndex = days.ToDictionary(d => (d.Group, d.Date));
-
-        // Newest first, so of two identical entries the one from the newer file stays.
         var entries = files
             .Where(f => f.Assessments is not null)
             .OrderByDescending(f => f.Published)
             .ThenBy(f => f.File.Url.AbsoluteUri, StringComparer.Ordinal)
-            .SelectMany(f => f.Assessments!.Assessments.Select(a => new SessionEntry(f.Assessments.Kind, a, f.File.Url)));
+            .SelectMany(f => f.Assessments!.Assessments.Select(a => (Entry: new SessionEntry(f.Assessments.Kind, a, f.File.Url), File: f)))
+            .ToList();
 
-        var sessions = new List<SessionEntry>();
         var seen = new HashSet<string>();
-        var duplicates = 0;
-        var sameAsClass = 0;
+        var combined = entries.Where(e => seen.Add(Key(e.Entry.Assessment))).ToList();
 
-        foreach (var entry in entries)
-        {
-            var assessment = entry.Assessment;
-            if (!seen.Add(Key(assessment)))
-            {
-                duplicates++;
-                continue;
-            }
-
-            if (dayIndex.TryGetValue((assessment.Group, assessment.Date), out var day) &&
-                day.Lessons.FirstOrDefault(l => Collides(l, assessment)) is { } lesson)
-            {
-                if (SameSubject(lesson.Subject, assessment.Subject))
-                    sameAsClass++;
-                else
-                    decisions.Add(
-                        Format($"{assessment.Group} {assessment.Date:yyyy-MM-dd} {assessment.Start:HH:mm}: ") +
-                        $"the session schedule says «{assessment.Subject}», the class schedule says «{lesson.Subject}»; " +
-                        "the class schedule wins (narrower period).");
-                continue;
-            }
-
-            sessions.Add(entry);
-        }
-
+        var duplicates = entries.Count - combined.Count;
         if (duplicates > 0)
             decisions.Add($"{duplicates} session entries appeared in several files; kept once.");
+
+        return combined;
+    }
+
+    /// <summary>
+    /// Drops the class schedule's exams, credit tests and consultations that a newer session schedule has moved
+    /// to other days. The newer file knows about the rescheduling; the older one still shows the old dates.
+    /// </summary>
+    private static void DropRescheduled(
+        List<(SessionEntry Entry, ParsedFile File)> entries,
+        Dictionary<(string Group, DateOnly Date), GroupDay> days,
+        Dictionary<Uri, ParsedFile> sources,
+        List<string> decisions)
+    {
+        var daysOfGroup = days.Keys.ToLookup(k => k.Group);
+
+        foreach (var subject in entries
+                     .Where(e => SlotOf(e.Entry) is not null)
+                     .GroupBy(e => (e.Entry.Assessment.Group, Subject: e.Entry.Assessment.Subject.ToLowerInvariant(), Slot: SlotOf(e.Entry)!.Value)))
+        {
+            var (group, _, slot) = subject.Key;
+            var newest = subject.MaxBy(e => e.File.Published);
+            var dates = subject.Select(e => e.Entry.Assessment.Date).ToHashSet();
+            var moved = new SortedSet<DateOnly>();
+            string? type = null;
+
+            foreach (var key in daysOfGroup[group])
+            {
+                var day = days[key];
+                if (dates.Contains(day.Date) || newest.File.Published - sources[day.Source].Published < SameTime)
+                    continue;
+
+                bool IsStale(Lesson l) =>
+                    l.Type is { } t && SlotTypes.TryGetValue(t, out var lessonSlot) && lessonSlot == slot &&
+                    SameSubject(l.Subject, newest.Entry.Assessment.Subject);
+
+                var stale = day.Lessons.FirstOrDefault(IsStale);
+                if (stale is null)
+                    continue;
+
+                type ??= stale.Type;
+                days[key] = day with { Lessons = day.Lessons.Where(l => !IsStale(l)).ToList() };
+                moved.Add(day.Date);
+            }
+
+            if (moved.Count > 0)
+                decisions.Add(
+                    $"{group}: «{newest.Entry.Assessment.Subject}» ({type}) moved from {Dates(moved)} to {Dates(dates)} " +
+                    $"by the newer {KindName(newest.Entry.Kind)} schedule «{newest.File.File.Title}».");
+        }
+    }
+
+    /// <summary>
+    /// Settles entries at the same time as a class: the same subject is the same event and stays a class;
+    /// a different one is a conflict, where the newer file stays.
+    /// </summary>
+    private static List<SessionEntry> ResolveClashes(
+        List<(SessionEntry Entry, ParsedFile File)> entries,
+        Dictionary<(string Group, DateOnly Date), GroupDay> days,
+        Dictionary<Uri, ParsedFile> sources,
+        List<string> decisions)
+    {
+        var sessions = new List<SessionEntry>();
+        var sameAsClass = 0;
+
+        foreach (var (entry, file) in entries)
+        {
+            var assessment = entry.Assessment;
+            var clashing = days.TryGetValue((assessment.Group, assessment.Date), out var day)
+                ? day.Lessons.Where(l => Collides(l, assessment)).ToList()
+                : [];
+
+            if (day is null || clashing.Count == 0)
+            {
+                sessions.Add(entry);
+                continue;
+            }
+
+            if (clashing.Any(l => SameSubject(l.Subject, assessment.Subject)))
+            {
+                sameAsClass++;
+                continue;
+            }
+
+            var classes = sources[day.Source];
+            var conflict =
+                Format($"{assessment.Group} {assessment.Date:yyyy-MM-dd} {assessment.Start:HH:mm}: ") +
+                $"the session schedule says «{assessment.Subject}», the class schedule says «{clashing[0].Subject}»; ";
+
+            if (file.Published - classes.Published >= SameTime)
+            {
+                days[(day.Group, day.Date)] = day with { Lessons = day.Lessons.Where(l => !clashing.Contains(l)).ToList() };
+                sessions.Add(entry);
+                decisions.Add(conflict + "the session schedule wins (newer version).");
+            }
+            else
+            {
+                var reason = classes.Published - file.Published >= SameTime ? "newer version" : "AMBIGUOUS: published at the same time";
+                decisions.Add(conflict + $"the class schedule wins ({reason}).");
+            }
+        }
+
         if (sameAsClass > 0)
             decisions.Add($"{sameAsClass} session entries are also in the class schedules; kept there.");
 
@@ -155,6 +256,25 @@ public static class Merger
             .ThenBy(s => s.Assessment.Start)
             .ToList();
     }
+
+    /// <summary>What a session entry is, in the terms of a class schedule's lesson type.</summary>
+    private enum Slot { Credit, Exam, Consultation }
+
+    private static Slot? SlotOf(SessionEntry entry) =>
+        entry.Kind == AssessmentKind.Defense ? null
+        : entry.Assessment.IsConsultation ? Slot.Consultation
+        : entry.Kind == AssessmentKind.Credit ? Slot.Credit
+        : Slot.Exam;
+
+    private static string KindName(AssessmentKind kind) => kind switch
+    {
+        AssessmentKind.Credit => "credit",
+        AssessmentKind.Exam => "exam",
+        _ => "defense",
+    };
+
+    private static string Dates(IEnumerable<DateOnly> dates) =>
+        string.Join(", ", dates.Order().Select(d => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
 
     /// <summary>One entry per group name; class schedules describe groups best, then newer files.</summary>
     private static List<Group> MergeGroups(IReadOnlyList<ParsedFile> files) =>

@@ -78,31 +78,91 @@ public class MergerTests
     public void Drops_session_entry_that_is_already_a_class()
     {
         var classes = Synthetic("week.xlsx", Monday, Lesson("Криминология", "Экз"));
-        var exams = Session("exams.xlsx", Entry("Криминология", ["26ДО1д_1", "26ДО1д_2"]));
+        var exams = Session("exams.xlsx", Monday.AddDays(2), Entry("Криминология", ["26ДО1д_1", "26ДО1д_2"]));
 
         var merged = Merger.Merge([classes, exams]);
 
         Assert.Empty(merged.Sessions);
+        Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
         Assert.Contains(merged.Decisions, d => d.Contains("also in the class schedules"));
     }
 
     [Fact]
-    public void Class_schedule_wins_a_conflict_and_says_so()
+    public void Newer_session_schedules_move_exams_and_credit_tests()
     {
-        var classes = Synthetic("week.xlsx", Monday, Lesson("Международное частное право", "Экз"));
-        var exams = Session("exams.xlsx", Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
+        // Real files of the Faculty of Law. The class schedules (October) still have the old session of 23Пр2з:
+        // the credit test in sports law on 21.12, the consultation on 24.12 and the exam in private international
+        // law on 28.12. The session schedules (1 December) swap them: the exam on 19.12, the credit test on 28.12.
+        var week21 = Timetable("yuridicheskij-part-time-from-21-12", Minsk(2026, 10, 27, 13, 56));
+        var week28 = Timetable("yuridicheskij-part-time-from-28-12", Minsk(2026, 10, 16, 15, 18));
+        var credits = Assessments("yuridicheskij-part-time-credits-4", Minsk(2026, 12, 1, 15, 20));
+        var exams = Assessments("yuridicheskij-part-time-exams-4", Minsk(2026, 12, 1, 15, 26));
+
+        var merged = Merger.Merge([week21, week28, credits, exams]);
+
+        var lessons = merged.Days.Where(d => d.Group == "23Пр2з").SelectMany(d => d.Lessons).ToList();
+        Assert.DoesNotContain(lessons, l => l.Subject == "Спортивное право" && l.Type == "Зач");
+        Assert.DoesNotContain(lessons, l => l.Subject == "Международное частное право" && l.Type is "Экз" or "Конс");
+        Assert.Contains(lessons, l => l.Subject == "Спортивное право" && l.Type == "Куср"); // Not a session entry.
+
+        var sessions = merged.Sessions.Where(s => s.Assessment.Group == "23Пр2з").ToList();
+        Assert.Contains(sessions, s => s.Assessment is { Subject: "Спортивное право", Date.Day: 28 });
+        Assert.Contains(sessions, s => s.Assessment is { Subject: "Международное частное право", Date.Day: 19, IsConsultation: false });
+
+        Assert.Contains(merged.Decisions, d => d.StartsWith("23Пр2з: «Спортивное право» (Зач) moved from 2026-12-21 to 2026-12-28"));
+    }
+
+    [Fact]
+    public void Older_session_schedule_moves_nothing()
+    {
+        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Криминология", "Экз"));
+        var exams = Session("exams.xlsx", Monday, Entry("Криминология", ["26ДО1д_1", "26ДО1д_2"], Day.AddDays(3)));
+
+        var merged = Merger.Merge([classes, exams]);
+
+        Assert.Single(merged.Days.Single(d => d.Date == Day).Lessons);
+        Assert.DoesNotContain(merged.Decisions, d => d.Contains("moved"));
+    }
+
+    [Fact]
+    public void Newer_class_schedule_wins_a_conflict()
+    {
+        var classes = Synthetic("week.xlsx", Monday.AddDays(2), Lesson("Международное частное право", "Экз"));
+        var exams = Session("exams.xlsx", Monday, Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
 
         var merged = Merger.Merge([classes, exams]);
 
         Assert.Empty(merged.Sessions);
-        Assert.Contains(merged.Decisions, d => d.Contains("«Спортивное право»") && d.Contains("the class schedule wins"));
+        Assert.Contains(merged.Decisions, d => d.Contains("«Спортивное право»") && d.Contains("the class schedule wins (newer version)"));
+    }
+
+    [Fact]
+    public void Newer_session_schedule_wins_a_conflict()
+    {
+        var classes = Synthetic("week.xlsx", Monday, Lesson("Педагогика"));
+        var exams = Session("exams.xlsx", Monday.AddDays(2), Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
+
+        var merged = Merger.Merge([classes, exams]);
+
+        Assert.Single(merged.Sessions);
+        Assert.Empty(merged.Days.Single(d => d.Date == Day).Lessons);
+        Assert.Contains(merged.Decisions, d => d.Contains("the session schedule wins (newer version)"));
+    }
+
+    [Fact]
+    public void Flags_a_conflict_between_files_of_the_same_age()
+    {
+        var classes = Synthetic("week.xlsx", Monday, Lesson("Педагогика"));
+        var exams = Session("exams.xlsx", Monday, Entry("Спортивное право", ["26ДО1д_1", "26ДО1д_2"]));
+
+        Assert.Contains(Merger.Merge([classes, exams]).Decisions, d => d.Contains("AMBIGUOUS"));
     }
 
     [Fact]
     public void Keeps_session_entry_for_another_subgroup()
     {
         var classes = Synthetic("week.xlsx", Monday, Lesson("Иностранный язык", "ПЗ", ["26ДО1д_2"]));
-        var exams = Session("exams.xlsx", Entry("Лыжный спорт", ["26ДО1д_1"]));
+        var exams = Session("exams.xlsx", Monday, Entry("Лыжный спорт", ["26ДО1д_1"]));
 
         Assert.Single(Merger.Merge([classes, exams]).Sessions);
     }
@@ -110,8 +170,8 @@ public class MergerTests
     [Fact]
     public void Keeps_one_copy_of_repeated_session_entries()
     {
-        var first = Session("credits-1.xlsx", Entry("Арттерапия", ["26ДО1д_1"]));
-        var second = Session("credits-2.xlsx", Entry("Арттерапия", ["26ДО1д_1"]));
+        var first = Session("credits-1.xlsx", Monday, Entry("Арттерапия", ["26ДО1д_1"]));
+        var second = Session("credits-2.xlsx", Monday, Entry("Арттерапия", ["26ДО1д_1"]));
 
         Assert.Single(Merger.Merge([first, second]).Sessions);
     }
@@ -120,7 +180,7 @@ public class MergerTests
     public void Skips_the_past_when_asked()
     {
         var file = Synthetic("week.xlsx", Monday, Lesson("Педагогика"));
-        var exams = Session("exams.xlsx", Entry("Арттерапия", ["26ДО1д_1"]));
+        var exams = Session("exams.xlsx", Monday, Entry("Арттерапия", ["26ДО1д_1"]));
 
         var merged = Merger.Merge([file, exams], from: Day.AddDays(2));
 
@@ -143,8 +203,15 @@ public class MergerTests
         new(File(name, ScheduleKind.Classes), name, published,
             new Timetable("Педагогический", StudyForm.FullTime, Day, Day.AddDays(5), [TestGroup], lessons), null, [], null);
 
-    private static ParsedFile Session(string name, params Assessment[] entries) =>
-        new(File(name, ScheduleKind.Exams), name, Monday, null,
+    private static DateTimeOffset Minsk(int year, int month, int day, int hour, int minute) =>
+        new(year, month, day, hour, minute, 0, TimeSpan.FromHours(3));
+
+    private static ParsedFile Assessments(string fixture, DateTimeOffset published) =>
+        new(File(fixture + ".xlsx", ScheduleKind.Exams), fixture, published, null,
+            AssessmentSheet.Parse(Sheet.Load(Fixture.Assessment(fixture))), [], null);
+
+    private static ParsedFile Session(string name, DateTimeOffset published, params Assessment[] entries) =>
+        new(File(name, ScheduleKind.Exams), name, published, null,
             new AssessmentSchedule("Педагогический", StudyForm.FullTime, AssessmentKind.Exam, "РАСПИСАНИЕ ЭКЗАМЕНОВ", [TestGroup], entries),
             [], null);
 
@@ -152,8 +219,8 @@ public class MergerTests
         new("26ДО1д", subgroups ?? ["26ДО1д_1", "26ДО1д_2"], Day, 1, new TimeOnly(8, 0), new TimeOnly(9, 25),
             subject, type, "Слепцова Л. Ю.", "ауд. 210 (ПФ)");
 
-    private static Assessment Entry(string subject, IReadOnlyList<string> subgroups) =>
-        new("26ДО1д", subgroups, Day, new TimeOnly(8, 0), subject, false, ["Слепцова Л. Ю."], "ауд. 210 (ПФ)", null);
+    private static Assessment Entry(string subject, IReadOnlyList<string> subgroups, DateOnly? date = null) =>
+        new("26ДО1д", subgroups, date ?? Day, new TimeOnly(8, 0), subject, false, ["Слепцова Л. Ю."], "ауд. 210 (ПФ)", null);
 
     private static ScheduleFile File(string name, ScheduleKind kind) =>
         new(Pedagogy, name, new Uri($"https://www.vsu.by/images/rasp/{name}"), kind);
