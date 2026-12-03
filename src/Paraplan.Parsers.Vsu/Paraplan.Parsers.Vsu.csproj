@@ -7,11 +7,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Paraplan.Parsers.Vsu</RootNamespace>
     <Version>0.1.0</Version>
+    <!--
+      Dates, times and numbers read and print the same on every machine: «09:25», «3.8 s», «2026-12-03»,
+      whatever the system language. Cyrillic case-insensitive matching does not depend on it.
+    -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.5.0" />
     <PackageReference Include="ExcelDataReader" Version="3.9.0" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.10.0" />
+    <PackageReference Include="Spectre.Console" Version="0.50.0" />
     <PackageReference Include="System.CommandLine" Version="2.0.13" />
   </ItemGroup>
 

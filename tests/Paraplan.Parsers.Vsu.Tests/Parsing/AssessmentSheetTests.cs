@@ -58,7 +58,7 @@ public class AssessmentSheetTests
             .Single(a => a.Group == "25РГФ2д");
 
         Assert.Equal("Основы научно-исследовательской деятельности (языкознание/ литературоведение)", credit.Subject);
-        Assert.Equal(new[] { "Зайцева И. П.", "Кунтыш М.Ф." }, credit.Teachers);
+        Assert.Equal(new[] { "Зайцева И. П.", "Кунтыш М. Ф." }, credit.Teachers);
         Assert.Equal(new TimeOnly(14, 40), credit.Start);
     }
 
@@ -82,7 +82,7 @@ public class AssessmentSheetTests
         Assert.Empty(credit.Subgroups);
         Assert.Equal(new DateOnly(2026, 11, 24), credit.Date);
         Assert.Equal("Адаптационно-педагогическая", credit.Subject);
-        Assert.Equal(new[] { "Дедова Е.С." }, credit.Teachers);
+        Assert.Equal(new[] { "Дедова Е. С." }, credit.Teachers);
         Assert.Equal("ауд. 607", credit.Room);
     }
 
@@ -164,11 +164,65 @@ public class AssessmentSheetTests
     }
 
     [Fact]
+    public void Trusts_group_name_over_file_header()
+    {
+        // The header says «Дневная форма получения образования», but 23ПИнж1з is a part-time group.
+        var schedule = Parse("matematiki-i-it-practice-part-time");
+
+        Assert.Equal("Математики и информационных технологий", schedule.Faculty);
+        Assert.Equal(StudyForm.FullTime, schedule.StudyForm);
+        Assert.Equal(StudyForm.PartTime, schedule.Groups.Single(g => g.Name == "23ПИнж1з").StudyForm);
+    }
+
+    [Fact]
     public void Rejects_class_schedule()
     {
         Assert.Throws<InvalidDataException>(() =>
             AssessmentSheet.Parse(Sheet.Load(Fixture.Timetable("pedagogicheskij-full-time-1"))));
     }
+
+    [Fact]
+    public void Takes_a_date_in_a_note_for_a_date_not_a_time()
+    {
+        // «31.12» looks like a time, but there is no 31 o'clock: the start is 14:40, the rest is a note.
+        var schedule = AssessmentSheet.Parse(Exams("04.01.2027 Понедельник",
+            "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40, отчёты сдать до 31.12"));
+
+        var exam = Assert.Single(schedule.Assessments);
+        Assert.Equal(new TimeOnly(14, 40), exam.Start);
+        Assert.Equal("отчёты сдать до 31.12", exam.Note);
+    }
+
+    [Fact]
+    public void Reports_a_date_that_does_not_exist()
+    {
+        var error = Assert.Throws<InvalidDataException>(() =>
+            AssessmentSheet.Parse(Exams("31.02.2027 Среда", "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40")));
+
+        Assert.Contains("31.02.2027", error.Message);
+    }
+
+    [Fact]
+    public void Reads_a_real_excel_date_and_goes_on()
+    {
+        // A date typed in by hand is not text: it must neither be lost nor end the table like a signature does.
+        var schedule = AssessmentSheet.Parse(Exams(
+            new DateTime(2027, 1, 4), "Общая психология доц. Бахмат Е. М. ауд. 38, 14:40",
+            new object?[] { "05.01.2027 Вторник", "Консульт. Возрастная психология доц. Бахмат Е. М. ауд. 38, 11:30" }));
+
+        Assert.Equal(new[] { new DateOnly(2027, 1, 4), new DateOnly(2027, 1, 5) }, schedule.Assessments.Select(a => a.Date));
+    }
+
+    /// <summary>The smallest exam schedule: one group, one day, and more rows if needed.</summary>
+    private static Sheet Exams(object date, string cell, params object?[][] more) => Sheet.FromRows(
+    [
+        ["РАСПИСАНИЕ ЭКЗАМЕНОВ"],
+        ["Дата", "1 курс"],
+        ["", "Психология"],
+        ["", "26Пс1д"],
+        [date, cell],
+        .. more,
+    ]);
 
     private static AssessmentSchedule Parse(string fixture) => AssessmentSheet.Parse(Sheet.Load(Fixture.Assessment(fixture)));
 }

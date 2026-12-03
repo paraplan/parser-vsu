@@ -1,26 +1,40 @@
+using System.Diagnostics;
 using ExcelDataReader.Exceptions;
 using Paraplan.Parsers.Vsu.Discovery;
 using Paraplan.Parsers.Vsu.Fetching;
+using Paraplan.Parsers.Vsu.Merging;
 using Paraplan.Parsers.Vsu.Parsing;
+using Paraplan.Parsers.Vsu.Views;
+using Polly.Timeout;
 
 namespace Paraplan.Parsers.Vsu;
 
-/// <summary>Discovery → Fetch → Parse with console output. The result is the process exit code.</summary>
+/// <summary>Discovery → Fetch → Parse → Merge. The result is the process exit code.</summary>
+/// <param name="view">Shows the run; the pipeline itself never writes to the console.</param>
 /// <param name="data">Where the archive and the manifest live.</param>
 /// <param name="offline">Skip Discovery and Fetch; parse what the last run downloaded.</param>
+/// <param name="includePast">Keep the past; by default the output starts yesterday.</param>
 /// <param name="output">Where to write the parsed data as JSON, if anywhere.</param>
-internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? output)
+internal sealed class Pipeline(IView view, DirectoryInfo data, bool offline, bool includePast, FileInfo? output)
 {
-    private const string UserAgent = "ParaplanParser/0.1 (+https://github.com/paraplan/parser-vsu)";
+    // The client's own timeout stops at response headers; this one also covers reading the body, retries included.
+    private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(3);
 
-    // HttpClient.Timeout stops at response headers; the per-file timeout also covers reading the body.
-    private static readonly TimeSpan PageTimeout = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan FileTimeout = TimeSpan.FromMinutes(1);
+    // Files slower than this to parse are pointed out: usually a sign of trouble in a parser.
+    private static readonly TimeSpan SlowParse = TimeSpan.FromSeconds(1);
 
     private readonly List<string> _errors = [];
 
+    /// <summary>
+    /// Where the output starts by default. A day of margin instead of a time zone: wherever the parser runs,
+    /// today in Vitebsk is never cut off.
+    /// </summary>
+    private static DateOnly Yesterday() => DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-1);
+
     public async Task<int> RunAsync(CancellationToken cancellationToken)
     {
+        view.Start();
+        var started = Stopwatch.GetTimestamp();
         var manifest = Manifest.Load(Path.Combine(data.FullName, "manifest.json"));
         var archive = new Archive(data.FullName);
 
@@ -28,18 +42,20 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             ? FromArchive(manifest, archive)
             : await FromSiteAsync(manifest, archive, cancellationToken);
 
-        var parsed = Parse(files);
+        var parseStarted = Stopwatch.GetTimestamp();
+        var (parsed, slow) = await view.StageAsync("Parsing", files.Count, progress => Task.FromResult(Parse(files, progress)));
+        view.Parsed(parsed, slow, Stopwatch.GetElapsedTime(parseStarted));
+
+        var from = includePast ? (DateOnly?)null : Yesterday();
+        var merged = Merge(parsed, from);
 
         if (output is not null)
         {
-            Report.Write(output, parsed);
-            Console.WriteLine($"Parsed data written to {output.FullName}.");
+            Report.Write(output, parsed, merged, from);
+            view.Written(output);
         }
 
-        foreach (var error in _errors)
-            Console.Error.WriteLine($"ERROR {error}");
-
-        Console.WriteLine($"{_errors.Count} errors.");
+        view.Finished(_errors, Stopwatch.GetElapsedTime(started));
 
         // A non-zero exit code tells CI that something is wrong with the source.
         return _errors.Count == 0 && files.Count > 0 ? 0 : 1;
@@ -47,50 +63,34 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
 
     private async Task<List<LocalFile>> FromSiteAsync(Manifest manifest, Archive archive, CancellationToken cancellationToken)
     {
-        using var http = new HttpClient { Timeout = PageTimeout };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+        using var http = Http.Create(onRetry: view.Retry);
 
-        Stage("Discovering schedules on vsu.by");
-        var crawl = await new Crawler(http).CrawlAsync(step => Console.WriteLine(step switch
-        {
-            { Error: { } error } => $"  {step.Faculty?.Name ?? "Faculty list"}: failed — {error}",
-            { Faculty: { } faculty } => $"  {faculty.Name}: {step.Found} files",
-            _ => $"  Faculty list: {step.Found} faculties",
-        }), cancellationToken);
+        var discoveryStarted = Stopwatch.GetTimestamp();
+        var crawl = await view.StageAsync("Discovering schedules on vsu.by", null, progress =>
+            new Crawler(http).CrawlAsync(step => progress.Advance(step.Faculty?.Name ?? "faculty list"), cancellationToken));
         _errors.AddRange(crawl.Errors.Select(e => $"{e.Page}: {e.Message}"));
-        Console.WriteLine();
+        view.Discovered(crawl, Stopwatch.GetElapsedTime(discoveryStarted));
 
-        Stage("Fetching files");
+        var fetchStarted = Stopwatch.GetTimestamp();
         var fetcher = new Fetcher(http, archive, manifest);
-        var results = new List<FetchResult>();
+        var fetched = new List<FetchedFile>();
+        var files = new List<LocalFile>();
 
         try
         {
-            foreach (var faculty in crawl.Faculties)
+            await view.StageAsync("Fetching files", crawl.Files.Count, async progress =>
             {
-                Console.WriteLine(faculty.Name);
-                foreach (var file in crawl.Files.Where(f => f.Faculty == faculty))
+                // Page by page, so the output follows the site.
+                foreach (var file in crawl.Faculties.SelectMany(faculty => crawl.Files.Where(f => f.Faculty == faculty)))
                 {
-                    string status;
-                    try
-                    {
-                        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                        timeout.CancelAfter(FileTimeout);
-                        var result = await fetcher.FetchAsync(file, timeout.Token);
-                        results.Add(result);
-                        status = result.Status.ToString();
-                    }
-                    catch (Exception ex) when (ex is HttpRequestException ||
-                                               (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
-                    {
-                        _errors.Add($"{file.Url}: {ex.Message}");
-                        status = "Error";
-                    }
-
-                    Console.WriteLine($"  {status,-11} [{file.StudyForm,-8}] [{file.Kind,-8}] {file.Title}");
+                    var fileStarted = Stopwatch.GetTimestamp();
+                    var outcome = await FetchAsync(fetcher, manifest, archive, file, files, cancellationToken);
+                    fetched.Add(new FetchedFile(file, outcome, Stopwatch.GetElapsedTime(fileStarted)));
+                    progress.Advance(file.Title);
                 }
-                Console.WriteLine();
-            }
+
+                return fetched;
+            });
         }
         finally
         {
@@ -98,63 +98,125 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
             manifest.Save();
         }
 
-        var counts = string.Join(", ", results.GroupBy(r => r.Status).Select(g => $"{g.Count()} {g.Key}"));
-        Console.WriteLine($"{crawl.Faculties.Count} faculties, {crawl.Files.Count} files ({counts}).");
-        Console.WriteLine();
+        view.Fetched(crawl.Faculties, fetched, Stopwatch.GetElapsedTime(fetchStarted));
+        return files;
+    }
 
-        return results.Select(r => new LocalFile(r.File, r.Path)).ToList();
+    /// <summary>Downloads one file and adds it to <paramref name="files"/>, or its archived version if the download fails.</summary>
+    private async Task<FetchOutcome> FetchAsync(
+        Fetcher fetcher, Manifest manifest, Archive archive, ScheduleFile file, List<LocalFile> files, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(FileTimeout);
+            var result = await fetcher.FetchAsync(file, timeout.Token);
+            files.Add(new LocalFile(file, result.Path, manifest.Find(file.Url)?.Published ?? DateTimeOffset.UtcNow));
+
+            return result.Status switch
+            {
+                FetchStatus.New => FetchOutcome.New,
+                FetchStatus.Changed => FetchOutcome.Changed,
+                _ => FetchOutcome.Unchanged,
+            };
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TimeoutRejectedException ||
+                                   (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        {
+            _errors.Add($"{file.Url}: {ex.Message}");
+
+            // Without the file, a weekly change would silently lose to the monthly schedule:
+            // the version from the last run is better than nothing, and the merge says it is used.
+            if (Archived(manifest, archive, file) is not { } path)
+                return FetchOutcome.Failed;
+
+            manifest.Touch(file, DateTimeOffset.UtcNow); // Still linked on the site.
+            files.Add(new LocalFile(file, path, manifest.Find(file.Url)!.Published, ex.Message));
+            return FetchOutcome.Kept;
+        }
+    }
+
+    /// <summary>Where the archive keeps the last downloaded version of <paramref name="file"/>; null when it has none.</summary>
+    private static string? Archived(Manifest manifest, Archive archive, ScheduleFile file)
+    {
+        if (manifest.Find(file.Url)?.Latest is not { } sha256)
+            return null;
+
+        var path = archive.PathOf(sha256, Path.GetExtension(file.Url.AbsolutePath).ToLowerInvariant());
+        return File.Exists(path) ? path : null;
     }
 
     private List<LocalFile> FromArchive(Manifest manifest, Archive archive)
     {
-        Stage($"Reading downloaded files from {data.FullName}");
-
         var files = new List<LocalFile>();
-        foreach (var (file, sha256) in manifest.LatestRun())
+        foreach (var (file, sha256, published) in manifest.LatestRun())
         {
-            var path = archive.PathOf(sha256, Path.GetExtension(file.Url.AbsolutePath).ToLowerInvariant());
-            if (File.Exists(path))
-                files.Add(new LocalFile(file, path));
+            if (Archived(manifest, archive, file) is { } path)
+                files.Add(new LocalFile(file, path, published));
             else
-                _errors.Add($"{file.Url}: {path} is missing from the archive.");
+                _errors.Add($"{file.Url}: version {sha256} is missing from the archive.");
         }
 
         if (files.Count == 0)
             _errors.Add("Nothing downloaded yet: run once without --offline.");
 
-        Console.WriteLine($"{files.Count} files from the last run.");
-        Console.WriteLine();
+        view.ReadArchive(data, files.Count);
         return files;
     }
 
-    private List<ParsedFile> Parse(IReadOnlyList<LocalFile> files)
+    private (List<ParsedFile> Parsed, List<SlowFile> Slow) Parse(IReadOnlyList<LocalFile> files, IStageProgress progress)
     {
-        Stage("Parsing");
         var parsed = new List<ParsedFile>();
+        var slow = new List<SlowFile>();
 
-        foreach (var (file, path) in files)
+        foreach (var (file, path, published, fetchError) in files)
         {
+            progress.Advance(file.Title);
+
+            // The academic calendar is a big sheet and certainly not a schedule: not worth loading.
+            if (file.Kind == ScheduleKind.Calendar)
+                continue;
+
+            var fileStarted = Stopwatch.GetTimestamp();
             var sha256 = Path.GetFileNameWithoutExtension(path); // The archive names files by their hash.
             try
             {
-                switch (file.Kind)
+                // The parser is chosen by the file's layout, not by the link text.
+                var sheet = Sheet.Load(path);
+                switch (Layouts.Detect(sheet))
                 {
-                    case ScheduleKind.Classes:
-                        var timetable = TimetableSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, sha256, timetable, null, Plausibility.Check(timetable), Error: null));
+                    case Layout.Classes:
+                        var timetable = TimetableSheet.Parse(sheet);
+                        parsed.Add(new ParsedFile(file, sha256, published, timetable, null, Plausibility.Check(timetable), null, fetchError));
                         break;
 
-                    case ScheduleKind.Credits or ScheduleKind.Exams or ScheduleKind.Defenses:
-                        var schedule = AssessmentSheet.Parse(Sheet.Load(path));
-                        parsed.Add(new ParsedFile(file, sha256, null, schedule, Plausibility.Check(schedule), Error: null));
+                    case Layout.Session:
+                        var schedule = AssessmentSheet.Parse(sheet);
+                        parsed.Add(new ParsedFile(file, sha256, published, null, schedule, Plausibility.Check(schedule), null, fetchError));
                         break;
+
+                    // A link that does not say what it is («Подгруппы по кандидатскому») and is not a schedule: fine.
+                    case Layout.Unknown when file.Kind == ScheduleKind.Unknown:
+                        break;
+
+                    // A link that promises a schedule, but the file is not one we know: most likely the layout changed.
+                    default:
+                        throw new InvalidDataException(
+                            $"Unexpected layout: the link says {file.Kind}, but the file is neither a class schedule nor a session schedule.");
                 }
             }
-            catch (Exception ex) when (ex is InvalidDataException or IOException or ExcelReaderException)
+            catch (Exception ex)
             {
+                // One broken file must not stop the others: anything a parser throws is this file's error.
                 // Keep the file in the report too, so a broken one is visible there and not only in the log.
-                parsed.Add(new ParsedFile(file, sha256, null, null, [], ex.Message));
+                var error = ex is InvalidDataException or IOException or ExcelReaderException
+                    ? ex.Message
+                    : $"{ex.GetType().Name}: {ex.Message}"; // Unexpected: most likely a parser bug, worth the type.
+                parsed.Add(new ParsedFile(file, sha256, published, null, null, [], error, fetchError));
             }
+
+            if (Stopwatch.GetElapsedTime(fileStarted) is var took && took > SlowParse)
+                slow.Add(new SlowFile(file, took));
         }
 
         _errors.AddRange(parsed.Where(p => p.Error is not null).Select(p => $"{p.File.Url}: {p.Error}"));
@@ -162,22 +224,18 @@ internal sealed class Pipeline(DirectoryInfo data, bool offline, FileInfo? outpu
         // Parsed but implausible data is an error too: most likely the layout changed in a way the parser did not notice.
         _errors.AddRange(parsed.SelectMany(p => p.Problems.Select(problem => $"{p.File.Url}: implausible data: {problem}")));
 
-        var timetables = parsed.Where(p => p.Timetable is not null).ToList();
-        var assessments = parsed.Where(p => p.Assessments is not null).ToList();
-        Console.WriteLine(
-            $"{timetables.Count} class schedules ({timetables.Sum(p => p.Timetable!.Lessons.Count)} lessons), " +
-            $"{assessments.Count} credit, exam and defense schedules ({assessments.Sum(p => p.Assessments!.Assessments.Count)} entries).");
-
-        return parsed;
+        return (parsed, slow);
     }
 
-    private static void Stage(string title)
+    private MergedSchedule Merge(IReadOnlyList<ParsedFile> parsed, DateOnly? from)
     {
-        Console.ForegroundColor = ConsoleColor.Cyan;
-        Console.WriteLine($"▸ {title}");
-        Console.ResetColor();
+        var started = Stopwatch.GetTimestamp();
+        var merged = Merger.Merge(parsed.Where(p => p.Error is null).ToList(), from);
+        view.Merged(merged, from, Stopwatch.GetElapsedTime(started));
+        return merged;
     }
 
-    /// <summary>A schedule file and where its content is on disk.</summary>
-    private sealed record LocalFile(ScheduleFile File, string Path);
+    /// <summary>A schedule file, where its content is on disk and when that version appeared on the site.</summary>
+    /// <param name="FetchError">Why this run could not download it, when the archived version stands in.</param>
+    private sealed record LocalFile(ScheduleFile File, string Path, DateTimeOffset Published, string? FetchError = null);
 }

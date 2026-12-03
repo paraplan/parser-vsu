@@ -1,8 +1,11 @@
 ﻿{
+  Faculty: Гуманитарного знания и коммуникаций,
+  StudyForm: FullTime,
   Title: РАСПИСАНИЕ ДИФФЕРЕНЦИРОВАННОГО ЗАЧЕТА ПО ПРАКТИКЕ,
   Groups: [
     {
       Name: 25БФ1д,
+      StudyForm: FullTime,
       Course: 2,
       Specialty: Белорусская филология
     }
@@ -11,11 +14,11 @@
     {
       Group: 25БФ1д,
       Date: 2026-11-24,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Адаптационно-педагогическая,
       IsConsultation: false,
       Teachers: [
-        Дедова Е.С.
+        Дедова Е. С.
       ],
       Room: ауд. 607
     }

@@ -1,36 +1,80 @@
 # Crawls the live site to catch layout changes early.
 # Unlike CI, this depends on vsu.by being reachable, so it runs on a schedule rather than on every push.
+#
+# While the check is failing, one issue labeled `source-check` stays open: the first failure opens it,
+# every next one adds a comment, and the first successful run closes it.
 name: Source check
 
 on:
   schedule:
     - cron: "17 5 * * *" # Daily at 08:17 Minsk time (UTC+3).
   workflow_dispatch:
+    inputs:
+      simulate-failure:
+        description: Fail on purpose, to try the issue reporting
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  issues: write
+
+# A run started by hand while the daily one is going waits for it: otherwise both could open an issue.
+concurrency:
+  group: source-check
 
 jobs:
   source:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      LABEL: source-check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      # raw/ is the manifest and the archive of downloaded files. Kept between runs, it lets the parser
+      # skip unchanged files (304), tell new files from changed ones, and fall back to the archive
+      # when a file fails to download. Each run saves a new cache; the next one restores the latest.
+      - name: Restore downloaded files
+        uses: actions/cache/restore@v5
+        with:
+          path: raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: raw-
 
       # `shell: bash` adds pipefail: without it the step takes tee's exit code and never fails.
       # `2>&1` puts errors (written to stderr) into the log file and the summary too.
       - name: Crawl, fetch and parse vsu.by
         shell: bash
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate-failure }}
         run: |
           dotnet run --project src/Paraplan.Parsers.Vsu --configuration Release -- --output parsed.json 2>&1 | tee run.log
+          if [ "$SIMULATE_FAILURE" = "true" ]; then
+            echo "ERROR Simulated failure, started by hand to try the issue reporting." | tee -a run.log
+            exit 1
+          fi
+
+      # Also after a failure, so files that did download are not fetched again.
+      # Not when the run stopped before the parser wrote a manifest: an empty cache would replace the archive.
+      - name: Save downloaded files
+        if: always() && hashFiles('raw/manifest.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload parsed data
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: parsed
           path: parsed.json
@@ -45,3 +89,56 @@ jobs:
             cat run.log 2>/dev/null || echo 'No output.'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Only the steps that call `gh` get the token: the parser and its packages have no use for it.
+      # Values from the event go through env, never straight into the script.
+      - name: Report failure in an issue
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          gh label create "$LABEL" --color D93F0B --description "The daily source check is failing" --force
+
+          {
+            echo "**Run:** $RUN_URL"
+            echo "**Branch:** \`$BRANCH\` · **Trigger:** \`$TRIGGER\`"
+            echo
+            if [ -f run.log ]; then
+              errors=$(grep '^ERROR' run.log | cut -c1-400 | head -n 50)
+              if [ -n "$errors" ]; then
+                echo "#### Errors"
+                echo '```'
+                echo "$errors"
+                echo '```'
+              fi
+              echo "<details><summary>Last lines of the log</summary>"
+              echo
+              echo '```'
+              tail -n 40 run.log | cut -c1-400
+              echo '```'
+              echo "</details>"
+            else
+              echo "The run failed before the parser started; see the run log."
+            fi
+          } > body.md
+
+          issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file body.md
+          else
+            gh issue create --title "Source check is failing" --label "$LABEL" --body-file body.md
+          fi
+
+      - name: Close the issue once the check passes
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "The source check passes again: $RUN_URL"
+          fi

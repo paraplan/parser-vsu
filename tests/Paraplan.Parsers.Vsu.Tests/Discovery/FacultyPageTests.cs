@@ -14,7 +14,6 @@ public class FacultyPageTests
         Assert.Equal(
             "/images/rasp/2026-2027/1sem/FMiIT/11.27/РасписаниеФМиИТ30.11.2026-05.12.2026.xlsx",
             Uri.UnescapeDataString(file.Url.AbsolutePath));
-        Assert.Equal(StudyForm.FullTime, file.StudyForm);
         Assert.Equal(ScheduleKind.Classes, file.Kind);
     }
 
@@ -32,22 +31,25 @@ public class FacultyPageTests
     }
 
     [Fact]
-    public void Detects_study_form_with_header_in_thead()
+    public void Reads_the_masters_page()
     {
-        var files = Parse("pedagogicheskij-fakultet");
+        // Laid out like a faculty page: a calendar, two subgroup lists and ten schedules, some links with spaces.
+        var files = FacultyPage.Parse(Faculty.Masters, Fixture.Faculty("magistratura"));
 
-        Assert.Equal(8, files.Count(f => f.StudyForm == StudyForm.FullTime));
-        Assert.Equal(5, files.Count(f => f.StudyForm == StudyForm.PartTime));
-        Assert.DoesNotContain(files, f => f.StudyForm == StudyForm.Unknown);
+        Assert.Equal(13, files.Count);
+        Assert.All(files, f => Assert.Same(Faculty.Masters, f.Faculty));
+        Assert.Equal(10, files.Count(f => f.Kind == ScheduleKind.Classes));
+        Assert.Equal(2, files.Count(f => f.Kind == ScheduleKind.Unknown)); // «Подгруппы по кандидатскому».
+        Assert.Contains(files, f => Uri.UnescapeDataString(f.Url.AbsolutePath) == "/images/rasp/2026-2027/1sem/Mag/11.27/1 курс_ДФПО.xlsx");
     }
 
     [Fact]
-    public void Detects_study_form_with_header_in_first_row()
+    public void Restores_the_masters_page_from_its_slug()
     {
-        var files = Parse("yuridicheskij");
-
-        Assert.Equal(2, files.Count(f => f.StudyForm == StudyForm.FullTime));
-        Assert.Equal(15, files.Count(f => f.StudyForm == StudyForm.PartTime));
+        Assert.Same(Faculty.Masters, Faculty.Of("magistratura", "Магистратура"));
+        Assert.Equal(
+            new Uri("https://www.vsu.by/universitet/fakultety/yuridicheskij/raspisanie.html"),
+            Faculty.Of("yuridicheskij", "Юридический факультет").SchedulePage);
     }
 
     [Fact]

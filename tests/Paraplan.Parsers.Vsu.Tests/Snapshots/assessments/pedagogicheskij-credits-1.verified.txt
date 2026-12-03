@@ -1,8 +1,11 @@
 ﻿{
+  Faculty: Педагогический,
+  StudyForm: FullTime,
   Title: РАСПИСАНИЕ ЗАЧЁТОВ,
   Groups: [
     {
       Name: 26ДО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Дошкольное образование,
       Subgroups: [
@@ -12,6 +15,7 @@
     },
     {
       Name: 26МО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Музыкальное образование,
       Subgroups: [
@@ -21,6 +25,7 @@
     },
     {
       Name: 26НО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Начальное образование,
       Subgroups: [
@@ -30,6 +35,7 @@
     },
     {
       Name: 26НО2д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Начальное образование,
       Subgroups: [
@@ -38,6 +44,7 @@
     },
     {
       Name: 26СПиИО1д,
+      StudyForm: FullTime,
       Course: 1,
       Specialty: Специальное и инклюзивное образование,
       Subgroups: [
@@ -54,7 +61,7 @@
         26НО1д_2
       ],
       Date: 2026-10-27,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Возрастная физиология и школьная гигиена,
       IsConsultation: false,
       Teachers: [
@@ -69,7 +76,7 @@
         26НО1д_2
       ],
       Date: 2026-10-27,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Возрастная физиология и школьная гигиена,
       IsConsultation: false,
       Teachers: [
@@ -82,7 +89,7 @@
         26НО2д_1
       ],
       Date: 2026-10-28,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Возрастная физиология и школьная гигиена,
       IsConsultation: false,
       Teachers: [
@@ -97,7 +104,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-11-24,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Общая и социальная психология,
       IsConsultation: false,
       Teachers: [
@@ -111,7 +118,7 @@
         26СПиИО1д_1
       ],
       Date: 2026-11-24,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Общая и социальная психология,
       IsConsultation: false,
       Teachers: [
@@ -124,7 +131,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-11-24,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Общая и социальная психология,
       IsConsultation: false,
       Teachers: [
@@ -137,7 +144,7 @@
         26НО2д_1
       ],
       Date: 2026-12-08,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Основы педагогики,
       IsConsultation: false,
       Teachers: [
@@ -152,7 +159,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-09,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Основы педиатрии,
       IsConsultation: false,
       Teachers: [
@@ -167,7 +174,7 @@
         26НО1д_2
       ],
       Date: 2026-12-16,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Основы педагогики,
       IsConsultation: false,
       Teachers: [
@@ -182,7 +189,7 @@
         26НО1д_2
       ],
       Date: 2026-12-16,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Основы педагогики,
       IsConsultation: false,
       Teachers: [
@@ -196,7 +203,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-17,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Организация взаимодействия и общения в образовательном процессе,
       IsConsultation: false,
       Teachers: [
@@ -211,7 +218,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-22,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -225,7 +232,7 @@
         26МО1д_2
       ],
       Date: 2026-12-22,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Зарубежная музыка,
       IsConsultation: false,
       Teachers: [
@@ -240,7 +247,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-22,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Безопасность жизнедеятельности человека,
       IsConsultation: false,
       Teachers: [
@@ -255,7 +262,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-22,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Безопасность жизнедеятельности человека,
       IsConsultation: false,
       Teachers: [
@@ -270,7 +277,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-22,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Безопасность жизнедеятельности человека,
       IsConsultation: false,
       Teachers: [
@@ -284,7 +291,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-23,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Практикум по изобразительной деятельности,
       IsConsultation: false,
       Teachers: [
@@ -299,7 +306,7 @@
         26МО1д_2
       ],
       Date: 2026-12-23,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -314,7 +321,7 @@
         26НО1д_2
       ],
       Date: 2026-12-23,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -329,7 +336,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-23,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Практикум по изобразительной деятельности,
       IsConsultation: false,
       Teachers: [
@@ -343,7 +350,7 @@
         26НО1д_2
       ],
       Date: 2026-12-23,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -357,7 +364,7 @@
         26МО1д_2
       ],
       Date: 2026-12-24,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Основы психологии и педагогики,
       IsConsultation: false,
       Teachers: [
@@ -372,7 +379,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-24,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -387,7 +394,7 @@
         26МО1д_2
       ],
       Date: 2026-12-24,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Основы психологии и педагогики,
       IsConsultation: false,
       Teachers: [
@@ -401,7 +408,7 @@
         26МО1д_2
       ],
       Date: 2026-12-28,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Организация творческих проектов в школе,
       IsConsultation: false,
       Teachers: [
@@ -415,7 +422,7 @@
         26НО2д_1
       ],
       Date: 2026-12-28,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Общая психология,
       IsConsultation: false,
       Teachers: [
@@ -428,7 +435,7 @@
         26СПиИО1д_1
       ],
       Date: 2026-12-28,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Информационные технологии в образовании,
       IsConsultation: false,
       Teachers: [
@@ -442,7 +449,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-28,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Информационные технологии в образовании,
       IsConsultation: false,
       Teachers: [
@@ -457,7 +464,7 @@
         26МО1д_2
       ],
       Date: 2026-12-28,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Организация творческих проектов в школе,
       IsConsultation: false,
       Teachers: [
@@ -470,7 +477,7 @@
         26ДО1д_1
       ],
       Date: 2026-12-29,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -484,7 +491,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -498,7 +505,7 @@
         26МО1д_1
       ],
       Date: 2026-12-29,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -512,7 +519,7 @@
         26МО1д_2
       ],
       Date: 2026-12-29,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -526,7 +533,7 @@
         26НО1д_1
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -540,7 +547,7 @@
         26НО1д_2
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -554,7 +561,7 @@
         26НО2д_1
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false
     },
@@ -564,7 +571,7 @@
         26СПиИО1д_1
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -578,7 +585,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-29,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -592,7 +599,7 @@
         26МО1д_2
       ],
       Date: 2026-12-29,
-      Start: 6:10 PM,
+      Start: 18:10,
       Subject: Иностранный язык,
       IsConsultation: false,
       Teachers: [
@@ -606,7 +613,7 @@
         26ДО1д_2
       ],
       Date: 2026-12-30,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Безопасность жизнедеятельности человека,
       IsConsultation: false,
       Teachers: [
@@ -620,7 +627,7 @@
         26МО1д_2
       ],
       Date: 2026-12-30,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Теория музыки и сольфеджио,
       IsConsultation: false,
       Teachers: [
@@ -635,7 +642,7 @@
         26НО1д_2
       ],
       Date: 2026-12-30,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -649,7 +656,7 @@
         26НО2д_1
       ],
       Date: 2026-12-30,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -664,7 +671,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-30,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Изобразительное искусство и художественный труд,
       IsConsultation: false,
       Teachers: [
@@ -678,7 +685,7 @@
         26МО1д_2
       ],
       Date: 2026-12-30,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Теория музыки и сольфеджио,
       IsConsultation: false,
       Teachers: [
@@ -691,7 +698,7 @@
         26НО2д_1
       ],
       Date: 2026-12-30,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Физическая культура,
       IsConsultation: false,
       Teachers: [
@@ -705,7 +712,7 @@
         26СПиИО1д_2
       ],
       Date: 2026-12-30,
-      Start: 4:35 PM,
+      Start: 16:35,
       Subject: Изобразительное искусство и художественный труд,
       IsConsultation: false,
       Teachers: [
@@ -720,7 +727,7 @@
         26НО1д_2
       ],
       Date: 2027-01-04,
-      Start: 2:40 PM,
+      Start: 14:40,
       Subject: Выразительное чтение,
       IsConsultation: false,
       Teachers: [
@@ -734,7 +741,7 @@
         26НО2д_1
       ],
       Date: 2027-01-04,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Основы естествознания,
       IsConsultation: false,
       Teachers: [
@@ -748,7 +755,7 @@
         26НО2д_1
       ],
       Date: 2027-01-04,
-      Start: 1:05 PM,
+      Start: 13:05,
       Subject: Основы естествознания,
       IsConsultation: false,
       Teachers: [
@@ -762,7 +769,7 @@
         26НО1д_2
       ],
       Date: 2027-01-05,
-      Start: 8:00 AM,
+      Start: 08:00,
       Subject: Основы естествознания,
       IsConsultation: false,
       Teachers: [
@@ -776,7 +783,7 @@
         26НО2д_1
       ],
       Date: 2027-01-05,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Выразительное чтение,
       IsConsultation: false,
       Teachers: [
@@ -791,7 +798,7 @@
         26НО1д_2
       ],
       Date: 2027-01-05,
-      Start: 9:35 AM,
+      Start: 09:35,
       Subject: Основы естествознания,
       IsConsultation: false,
       Teachers: [
@@ -805,7 +812,7 @@
         26НО2д_1
       ],
       Date: 2027-01-05,
-      Start: 11:30 AM,
+      Start: 11:30,
       Subject: Выразительное чтение,
       IsConsultation: false,
       Teachers: [

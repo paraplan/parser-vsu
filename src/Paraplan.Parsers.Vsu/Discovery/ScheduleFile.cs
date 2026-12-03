@@ -1,24 +1,21 @@
 namespace Paraplan.Parsers.Vsu.Discovery;
 
 /// <summary>A link to a schedule spreadsheet found on a faculty page.</summary>
+/// <param name="Faculty">The faculty whose page links to the file; the file itself names its faculty too.</param>
 /// <param name="Title">Link text.</param>
-/// <param name="StudyForm">Taken from the table column the link is in.</param>
-/// <param name="Kind">Taken from the link text.</param>
+/// <param name="Kind">
+/// Taken from the link text, so only a hint: calendars are skipped by it, but the parser is chosen by the file's layout
+/// (see <c>Parsing.Layouts</c>).
+/// </param>
+/// <remarks>
+/// The form of study is not taken from the page: faculties put part-time files into the full-time column and back.
+/// It is read from the file instead, see <c>Parsing.StudyForm</c>.
+/// </remarks>
 public sealed record ScheduleFile(
     Faculty Faculty,
     string Title,
     Uri Url,
-    StudyForm StudyForm,
     ScheduleKind Kind);
-
-public enum StudyForm
-{
-    Unknown,
-    /// <summary>ДФПО, «дневная форма получения образования».</summary>
-    FullTime,
-    /// <summary>ЗФПО, «заочная форма получения образования».</summary>
-    PartTime,
-}
 
 public enum ScheduleKind
 {

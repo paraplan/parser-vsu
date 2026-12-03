@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace Paraplan.Parsers.Vsu.Parsing;
@@ -25,17 +24,19 @@ public static partial class AssessmentSheet
     private const int FirstGroupColumn = 2;
     private const string Consultation = "Консульт.";
 
+    /// <summary>Whether the sheet looks like a session schedule: it has a «Дата» header.</summary>
+    public static bool Fits(Sheet sheet) => HeaderRow(sheet) is not null;
+
     public static AssessmentSchedule Parse(Sheet sheet)
     {
-        var headerRow = sheet.FindRow(1, row => sheet[row, DateColumn] == "Дата")
-            ?? throw Invalid("Header row («Дата») not found.");
+        var headerRow = HeaderRow(sheet) ?? throw Invalid("Header row («Дата») not found.");
 
         var title = Enumerable.Range(1, headerRow - 1)
             .Select(row => sheet[row, DateColumn])
             .FirstOrDefault(text => text.StartsWith("РАСПИСАНИЕ", StringComparison.OrdinalIgnoreCase))
             ?? throw Invalid("Title («РАСПИСАНИЕ …») not found.");
 
-        var firstRow = sheet.FindRow(headerRow + 1, row => DateOf(sheet[row, DateColumn]) is not null)
+        var firstRow = sheet.FindRow(headerRow + 1, row => Dates.Read(sheet, row, DateColumn) is not null)
             ?? throw Invalid("No dates found.");
 
         // Course, specialty, group and, if present, subgroup rows.
@@ -46,11 +47,15 @@ public static partial class AssessmentSheet
             var rows => throw Invalid($"Expected 3 or 4 header rows, found {rows}."),
         };
 
+        var header = FileHeader.Read(sheet, headerRow);
         var (groups, slots) = GroupHeader.Read(
-            sheet, FirstGroupColumn, headerRow, headerRow + 1, headerRow + 2, subgroupRow);
+            sheet, FirstGroupColumn, headerRow, headerRow + 1, headerRow + 2, subgroupRow, header.StudyForm);
 
-        return new AssessmentSchedule(KindOf(title), title, groups, ReadAssessments(sheet, firstRow, slots));
+        return new AssessmentSchedule(
+            header.Faculty, header.StudyForm, KindOf(title), title, groups, ReadAssessments(sheet, firstRow, slots));
     }
+
+    private static int? HeaderRow(Sheet sheet) => sheet.FindRow(1, row => sheet[row, DateColumn] == "Дата");
 
     private static List<Assessment> ReadAssessments(Sheet sheet, int firstRow, SortedDictionary<int, Slot> slots)
     {
@@ -59,10 +64,9 @@ public static partial class AssessmentSheet
 
         for (var row = firstRow; row <= sheet.RowCount; row++)
         {
-            var dateText = sheet[row, DateColumn];
-            if (DateOf(dateText) is { } day)
+            if (Dates.Read(sheet, row, DateColumn) is { } day)
                 date = day;
-            else if (dateText.Length > 0)
+            else if (sheet[row, DateColumn].Length > 0)
                 break; // Signatures below the table.
 
             foreach (var column in slots.Keys)
@@ -100,7 +104,7 @@ public static partial class AssessmentSheet
         {
             var time = times[^1];
             start = new TimeOnly(int.Parse(time.Groups["hour"].Value), int.Parse(time.Groups["minute"].Value));
-            note = rest[(time.Index + time.Length)..].Squash().TrimStart(',', ' ');
+            note = Text.Clean(rest[(time.Index + time.Length)..]).TrimStart(',', ' ');
             note = note.Length > 0 ? note : null;
             rest = rest[..time.Index];
         }
@@ -109,7 +113,7 @@ public static partial class AssessmentSheet
         var roomAt = rest.LastIndexOf("ауд.", StringComparison.OrdinalIgnoreCase);
         if (roomAt >= 0)
         {
-            room = rest[roomAt..].Squash().TrimEnd(',', ' ');
+            room = Text.Room(rest[roomAt..]).TrimEnd(',', ' ');
             room = room.Length > 0 ? room : null;
             rest = rest[..roomAt];
         }
@@ -124,19 +128,13 @@ public static partial class AssessmentSheet
             subject = subject[Consultation.Length..].Squash();
 
         return new Entry(
-            subject.TrimEnd(',', ' '),
+            Text.Clean(subject).TrimEnd(',', ' '),
             isConsultation,
-            teachers.Select(m => m.Groups["name"].Value.Squash()).ToList(),
+            teachers.Select(m => Text.People(m.Groups["name"].Value)).ToList(),
             room,
             start,
             note);
     }
-
-    /// <summary>«04.01.2027 Понедельник» or «9.12.2026 Среда» → a date.</summary>
-    private static DateOnly? DateOf(string text) =>
-        Date().Match(text) is { Success: true } match
-            ? DateOnly.ParseExact(match.Value, "d.MM.yyyy", CultureInfo.InvariantCulture)
-            : null;
 
     private static AssessmentKind KindOf(string title) =>
         title.Contains("ЗАЩИТ", StringComparison.OrdinalIgnoreCase) ? AssessmentKind.Defense
@@ -149,11 +147,8 @@ public static partial class AssessmentSheet
     private sealed record Entry(
         string Subject, bool IsConsultation, IReadOnlyList<string> Teachers, string? Room, TimeOnly? Start, string? Note);
 
-    [GeneratedRegex(@"^\d{1,2}\.\d{2}\.\d{4}")]
-    private static partial Regex Date();
-
-    // «14:40» or «11.30», not part of a longer number.
-    [GeneratedRegex(@"(?<!\d)(?<hour>\d{1,2})[:.](?<minute>\d{2})(?!\d)")]
+    // «14:40» or «11.30», not part of a longer number and only a real time: «до 31.12» is not one.
+    [GeneratedRegex(@"(?<!\d)(?<hour>[01]?\d|2[0-3])[:.](?<minute>[0-5]\d)(?!\d)")]
     private static partial Regex Time();
 
     // An optional academic title, then «Фамилия И. О.»; the second initial is sometimes lowercase («М.ф.»).
